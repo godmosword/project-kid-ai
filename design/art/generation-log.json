@@ -108,7 +108,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d1/dian-expressions",
@@ -124,7 +124,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d1/hat-turnaround",
@@ -140,7 +140,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d1/hat-expressions",
@@ -156,7 +156,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_box_peek_cat_ear",
@@ -172,7 +172,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_box_reveal_cat",
@@ -188,7 +188,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_slot_weather",
@@ -204,7 +204,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_slot_breakfast",
@@ -220,7 +220,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_slot_animal",
@@ -236,7 +236,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_card_toy",
@@ -252,7 +252,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_box_reveal_car",
@@ -268,7 +268,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_box_reveal_banana",
@@ -284,7 +284,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_card_family",
@@ -300,7 +300,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_hint_bed",
@@ -316,7 +316,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_hint_bag",
@@ -332,7 +332,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_hint_bath",
@@ -348,7 +348,7 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     },
     {
       "id": "d3/img_sticker_can_guess",
@@ -364,13 +364,13 @@
       "approved": true,
       "approved_by": "Michael",
       "approved_on": "2026-10-03",
-      "commercial_terms": "pending"
+      "commercial_terms": "confirmed-2026-12-20"
     }
   ],
   "selected": {
     "style": "style-a",
     "by": "Michael",
     "date": "2026-10-03",
-    "note": "Style direction only; assets remain drafts until commercial terms are confirmed and each image is approved."
+    "note": "Style direction only; Michael confirmed commercial terms for the approved D1/D3 images on 2026-12-20."
   }
 }

@@ -10,27 +10,27 @@
 
 兒童內容仍須遵守 OpenAI Usage Policies。
 
-**2026-12-20 補登。** 下列各列只抄 [generation-log.json](../../design/art/generation-log.json) 裡可核對的欄位。`approved: true` 只代表 Michael 做過造型／畫面核准；`commercial_terms` 目前仍是 `pending`。圖已進 App，不因此改寫成商用條款已確認。
+**2026-12-20 補登。** 下列各列只抄 [generation-log.json](../../design/art/generation-log.json) 裡可核對的欄位。`approved: true` 只代表 Michael 做過造型／畫面核准。同日 Michael 確認已進 App 的 D1／D3 圖商用條款通過。
 
 | 檔名（key） | 工具 | 日期 | 風格方向 | 參考圖 | Michael 核准 | 商用條款 |
 |---|---|---|---|---|---|---|
-| `d1/dian-turnaround` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/characters.png` | Michael 2026-10-03 | pending |
-| `d1/dian-expressions` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/characters.png` | Michael 2026-10-03 | pending |
-| `d1/hat-turnaround` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/characters.png` | Michael 2026-10-03 | pending |
-| `d1/hat-expressions` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/characters.png` | Michael 2026-10-03 | pending |
-| `d3/img_box_peek_cat_ear` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_box_reveal_cat` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_slot_weather` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_slot_breakfast` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_slot_animal` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_card_toy` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_box_reveal_car` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_box_reveal_banana` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_card_family` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_hint_bed` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_hint_bag` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_hint_bath` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | pending |
-| `d3/img_sticker_can_guess` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/d1/hat-turnaround.png` | Michael 2026-10-03 | pending |
+| `d1/dian-turnaround` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/characters.png` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d1/dian-expressions` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/characters.png` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d1/hat-turnaround` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/characters.png` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d1/hat-expressions` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/characters.png` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_box_peek_cat_ear` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_box_reveal_cat` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_slot_weather` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_slot_breakfast` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_slot_animal` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_card_toy` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_box_reveal_car` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_box_reveal_banana` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_card_family` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_hint_bed` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_hint_bag` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_hint_bath` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/style-a/` | Michael 2026-10-03 | 2026-12-20 確認通過 |
+| `d3/img_sticker_can_guess` | built-in image_gen via Codex (codex exec) | 2026-10-03 | A 扁平圓角 | `design/art/d1/hat-turnaround.png` | Michael 2026-10-03 | 2026-12-20 確認通過 |
 
 App 執行期衍生檔（不是另一次生圖）：
 

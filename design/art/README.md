@@ -1,6 +1,6 @@
 # 美術風格預覽
 
-**2026-10-03 Michael 選定 A（扁平圓角）。** 角色表情照 [art-spec](../../docs/art/art-spec.md) 第 3 節；生圖工具的商用條款還沒確認，所以這些圖仍是 draft。B、C 只留作紀錄。
+**2026-10-03 Michael 選定 A（扁平圓角）。** 角色表情照 [art-spec](../../docs/art/art-spec.md) 第 3 節。2026-12-20 Michael 確認已進 App 的 D1／D3 圖商用條款通過。B、C 只留作紀錄。
 
 2026-10-03 依 [生圖規格](../../docs/art/generation-prompts.md)用內建 image_gen 產生三個方向，每個方向各有地圖、兩個角色和天氣圖卡，共 9 張 PNG。
 
@@ -10,7 +10,7 @@
 
 打開 [風格樣張](../style-tile/index.html) 第 6 節即可比較。完整 prompts、日期、尺寸和 SHA-256 記在 [generation-log.json](generation-log.json)。這 9 張是選風格用的樣本，不打包進 App（2026-10-03 選定 A）。
 
-天氣圖卡是比較風格用的晴天樣本，不是正式單元 1 的 img_slot_weather；正式圖需要保留不完整的天氣線索。設定圖、表情、透明背景、教學線索驗收和商用授權確認仍待做；定稿後才登錄 docs/art/provenance.md。
+天氣圖卡是比較風格用的晴天樣本，不是正式單元 1 的 img_slot_weather；正式圖需要保留不完整的天氣線索。D1／D3 來源已登錄 [provenance.md](../../docs/art/provenance.md)。
 
 ## D1 角色設定稿（draft，2026-10-03）
 
@@ -25,7 +25,7 @@
 
 - 都是透明背景（alpha 輪廓乾淨；透明區殘留的顏色在 App 合成時看不到）。
 - 縮成 App 大小（28pt、52pt、140pt）檢查過，兩個角色一眼分得出來。
-- **2026-10-03 Michael 核准角色造型（D1）。** 商用條款是否確認仍待 Michael。P2 已合併進 App；來源見 [provenance.md](../../docs/art/provenance.md)。
+- **2026-10-03 Michael 核准角色造型（D1）。** 2026-12-20 商用條款確認通過。P2 已合併進 App；來源見 [provenance.md](../../docs/art/provenance.md)。
 
 ## App 用的角色圖（P2）
 
@@ -36,7 +36,7 @@
 | `char_diandian.png` | `d1/dian-turnaround.png` 正面 | 478×600 | `d09f03348d99f5b882a34d1a0df6181235908b86d92dbb5b80795a2cfdb140d0` |
 | `char_guesshat.png` | `d1/hat-turnaround.png` 正面 | 578×600 | `5e61bd17cddcbd9eab2b31396ee6e4ccaa7ed16a3a7b3c9bf60a46ff7b53e9c0` |
 
-猜猜帽小牌子的位置量自 `char_guesshat.png`（中心 47.8%、39.5%，大小 15.6%×11.8%），「AI」字由 App 疊上。來源已補進 provenance；商用條款是否確認仍待 Michael。
+猜猜帽小牌子的位置量自 `char_guesshat.png`（中心 47.8%、39.5%，大小 15.6%×11.8%），「AI」字由 App 疊上。來源已補進 provenance；2026-12-20 商用條款確認通過。
 
 ## D3 單元 1 內容圖（draft，2026-10-03）
 
@@ -45,7 +45,7 @@
 - 早餐、動物影子、貼紙各重生一次：早餐第一版只剩角落一小片、動物影子太像狐狸也沒模糊、貼紙的帽子不是猜猜帽。
 - 圖卡多是透明背景；箱子（4:3 場景）、早餐（放大照片的一角）、動物影子（模糊）有底色。
 - 13 張並排的總覽：[d3-overview.png](d3-overview.png)。
-- **2026-10-03 Michael 全部核准（D3）。** 商用條款是否確認仍待 Michael。P4 已合併進 App；來源見 [provenance.md](../../docs/art/provenance.md)。
+- **2026-10-03 Michael 全部核准（D3）。** 2026-12-20 商用條款確認通過。P4 已合併進 App；來源見 [provenance.md](../../docs/art/provenance.md)。
 
 ## App 用的單元 1 內容圖（P4）
 

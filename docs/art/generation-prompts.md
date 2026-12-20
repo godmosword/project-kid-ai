@@ -76,7 +76,7 @@ Expression sheet of "Guess Hat" (same design as the reference image), five expre
 
 - 猜猜帽上的小牌子最後由 App 疊上「AI」字樣；生圖時只要一塊空白的小牌子。
 - 生完先縮成 App 裡的大小（28pt、52pt、120–140pt）看輪廓清不清楚，再給 Michael 核准（[next-stage-plan.md](next-stage-plan.md) 的 D1 門檻）。
-- 商用條款還沒確認之前，生出來的圖都只是 draft：不記入 provenance.md，也不放進 App。
+- 2026-12-20 Michael 確認已進 App 的 D1／D3 圖商用條款通過。之後新產生的圖仍要逐張核准，並記入 provenance.md。
 
 ## 第 3 步以後：素材圖
 

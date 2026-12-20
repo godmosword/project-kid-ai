@@ -12,7 +12,7 @@
 | 4 合規 | 🟡 Checklist v1；隱私權政策草稿、送審資料、Privacy Manifest 完成（#16）；律師、聯絡資訊、網址待定 |
 | 5 技術骨架 | ✅ Milestone 0；CI 每次 PR 建置 App、跑 87 個 App 單元測試與 106 個驗證工具測試（#11） |
 | 6 關卡引擎 | 🟡 引擎 v2，單元 1–4 可在模擬器從頭玩到尾；版面掃描（iPhone SE、大字級）的問題已修（#8、#13）；語音辨識 spike 與實機試玩等 iPhone 配對 |
-| 7 美術 | 🟡 風格 A、D1 角色、D3 單元 1 的 13 張內容圖已核准並接入 App（P2／P4）；`img_card_ai` 仍由猜猜帽渲染；單元 2–4 仍是暫代圖；地圖高保真未做。商用條款是否確認仍待 Michael（[下一階段計畫](docs/art/next-stage-plan.md)、[接續計畫](docs/continuation-plan.md)） |
+| 7 美術 | 🟡 風格 A、D1 角色、D3 單元 1 的 13 張內容圖已核准並接入 App（P2／P4）；`img_card_ai` 仍由猜猜帽渲染；單元 2–4 仍是暫代圖；地圖高保真未做。2026-12-20 Michael 確認已進 App 的圖商用條款通過（[下一階段計畫](docs/art/next-stage-plan.md)、[接續計畫](docs/continuation-plan.md)） |
 | 驗證層（agent 用） | ✅ V1–V4（#3–#6）：23 支真實點擊流程（原 17＋單元 1 美術入口新增 6 支，新增皆通過並完成本機錄製審查）、證據 repo、每日自動維護（#18 補強被中斷時的紀錄） |
 | 8–12 | ⬜ |
 
@@ -36,7 +36,7 @@
 - [x] 選定風格方向：A 扁平圓角；角色表情照 art-spec（2026-10-03）
 - [x] 核准點點、猜猜帽的三視圖與表情（D1，2026-10-03，`design/art/d1/`）；每張定稿圖都要通過 [教學線索與驗收](docs/art/asset-cues.md)，並記到 [provenance.md](docs/art/provenance.md)
 - [x] 核准單元 1 的 13 張內容圖（D3，2026-10-03，總覽 [design/art/d3-overview.png](design/art/d3-overview.png)；箱子耳朵、天氣、早餐、動物影子是教學關鍵圖）
-- [ ] 確認 Codex、Grok（含內建 image_gen）的使用條款允許商用；確認前所有生出來的圖都只是 draft，不放進 App
+- [x] 確認 Codex、Grok（含內建 image_gen）的使用條款允許商用（2026-12-20；已進 App 的 D1／D3 圖）
 - [ ] 決定旁白要用系統語音、AI 配音（在電腦上先錄好）還是真人配音；點點和猜猜帽要聽得出是不同角色。比較與建議見 [配音方式的決策表](docs/voice-options.md)（建議：單元 1 試玩先用系統語音，看結果再定）
 
 ### 上架前（步驟 4 合規）
@@ -50,7 +50,7 @@
 - [ ] 請 Grok 依 [首版範圍](docs/first-release-scope.md) 同步 Notion
 - [ ] 把 Notion 路線圖狀態的更新 prompt 貼給 Grok（如果還沒貼）
 - [ ] 請 Grok 修正 Notion 線框裡已過時的地方：家長閘、Sign in with Apple、按住說話、「給點點猜」、垃圾桶
-- [ ] 請 Grok 把 mid-fi 04／04b 的反應改成內容 v1 的三個鈕「好像對／好像錯／不知道」（2026-09-28 定，見 [design-map](.claude/skills/verify-kidsai/references/design-map.md)）
+- [x] 請 Grok 把 mid-fi 04／04b 的反應改成內容 v1 的三個鈕「好像對／好像錯／不知道」（2026-12-20，見 [design-map](.claude/skills/verify-kidsai/references/design-map.md)）
 - [x] 請 Grok 在 [風格樣張](design/style-tile/index.html) 補上新色票 `card-stroke`、`speaking`（已在 `design/tokens/kidsai.tokens.json`）（2026-12-20，#26）
 
 ### 其他

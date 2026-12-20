@@ -17,7 +17,7 @@
 - 單元 1 試玩彙總仍空白。ASR spike、配音方式、商店聯絡資料都還沒完成。
 - 實機阻礙目前有兩處記載，尚未重新核對：`TODOS.md` 寫 CoreDeviceError 4001；`docs/release/verification-baseline.md` 寫裝置已配對，但 Developer Mode 關閉、tunnel 不可用。M1 要先核對現況，再解鎖安裝與執行。
 - 驗證基準線在 2026-12-20 只重跑建置、單元測試、工具測試與內容驗證。UI 流程仍是 2026-10-03／`af48ad0` 的 17 條舊結果；目前 Feature Map 已是 23 條，這 23 條還沒在目前 `main` 重跑。
-- 文件落後（C0 前）：`TODOS.md` 美術列仍寫「下一步 D1」；`docs/art/next-stage-plan.md` 仍停在 2026-10-03 的舊現況；`docs/art/provenance.md` 表格是空的。C0 已對齊這些敘述；商用條款仍待確認。
+- 文件落後（C0 前）：`TODOS.md` 美術列仍寫「下一步 D1」；`docs/art/next-stage-plan.md` 仍停在 2026-10-03 的舊現況；`docs/art/provenance.md` 表格是空的。C0 已對齊這些敘述。2026-12-20 Michael 確認已進 App 的圖商用條款通過。
 
 ### 規格衝突（先列出，不自行裁定）
 
@@ -163,8 +163,9 @@ git rev-parse HEAD   # 從 77decfe 或更新的 main 開始
 
 ## 收尾
 
-- 本計畫：C0 已做；C1 以後仍待另一次指示。
-- 衝突 1–3 與決策 1–4：**待決策**。
+- 本計畫：C0、C1 已做；C2 進行中。
+- 2026-12-20 Michael 決定：商用條款確認通過；單元 1 試玩前要先做地圖高保真；本輪做 C6、不做 C7。
+- 決策 4（試玩後事項）仍待試玩後再定。
 - 不要一次做完整條 DAG。
 - 各 UI／L3 項仍要各自的 Plan。
 
