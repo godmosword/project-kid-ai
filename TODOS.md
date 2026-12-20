@@ -1,6 +1,6 @@
 # 待辦事項
 
-更新：2026-10-03。首版範圍見 [docs/first-release-scope.md](docs/first-release-scope.md)。依 Notion「開發路線圖 v1」的步驟排列；做完就打勾，並在後面註明日期或 commit／PR。
+更新：2026-12-20。首版範圍見 [docs/first-release-scope.md](docs/first-release-scope.md)。依 Notion「開發路線圖 v1」的步驟排列；做完就打勾，並在後面註明日期或 commit／PR。
 
 ## 進度
 
@@ -10,7 +10,7 @@
 | 2 關卡腳本 | ✅ 單元 1–4 JSON 通過驗證，AI 猜測已核准 |
 | 3 低保真原型＋孩子試玩 | 🟡 mid-fi 有（01、02 已對齊 App）；試玩步驟與彙總表完成（#10）；等 iPhone 配對後找孩子試玩 |
 | 4 合規 | 🟡 Checklist v1；隱私權政策草稿、送審資料、Privacy Manifest 完成（#16）；律師、聯絡資訊、網址待定 |
-| 5 技術骨架 | ✅ Milestone 0；CI 每次 PR 建置 App、跑 69 個 App 單元測試與 103 個驗證工具測試（#11） |
+| 5 技術骨架 | ✅ Milestone 0；CI 每次 PR 建置 App、跑 87 個 App 單元測試與 106 個驗證工具測試（#11） |
 | 6 關卡引擎 | 🟡 引擎 v2，單元 1–4 可在模擬器從頭玩到尾；版面掃描（iPhone SE、大字級）的問題已修（#8、#13）；語音辨識 spike 與實機試玩等 iPhone 配對 |
 | 7 美術 | 🟡 規格書、token、教學線索與驗收表（#17）完成；風格選定 A 扁平圓角、表情照 art-spec（2026-10-03）；圖片載入與缺圖檢查已接好（#19）；下一步 D1 角色定稿（[下一階段計畫](docs/art/next-stage-plan.md)） |
 | 驗證層（agent 用） | ✅ V1–V4（#3–#6）：23 支真實點擊流程（原 17＋單元 1 美術入口新增 6 支，新增皆通過並完成本機錄製審查）、證據 repo、每日自動維護（#18 補強被中斷時的紀錄） |
@@ -51,7 +51,7 @@
 - [ ] 把 Notion 路線圖狀態的更新 prompt 貼給 Grok（如果還沒貼）
 - [ ] 請 Grok 修正 Notion 線框裡已過時的地方：家長閘、Sign in with Apple、按住說話、「給點點猜」、垃圾桶
 - [ ] 請 Grok 把 mid-fi 04／04b 的反應改成內容 v1 的三個鈕「好像對／好像錯／不知道」（2026-09-28 定，見 [design-map](.claude/skills/verify-kidsai/references/design-map.md)）
-- [ ] 請 Grok 在 [風格樣張](design/style-tile/index.html) 補上新色票 `card-stroke`、`speaking`（已在 `design/tokens/kidsai.tokens.json`）
+- [x] 請 Grok 在 [風格樣張](design/style-tile/index.html) 補上新色票 `card-stroke`、`speaking`（已在 `design/tokens/kidsai.tokens.json`）（2026-12-20，#26）
 
 ### 其他
 - [ ] 修正電腦的全域 git 身分（目前是範本預設值「你的名稱」）；本 repo 已單獨設好
@@ -85,6 +85,7 @@
 - [x] 首版範圍與設計稿差異狀態（#9）；單元 1 試玩步驟與彙總表（#10）
 - [x] 發布準備：隱私權政策草稿、送審資料、Privacy Manifest、加密申報（#16）
 - [x] 美術教學線索驗收表、配音方式決策表（#17）
+- [x] GitHub Actions 的 action 鎖到 commit SHA、XcodeGen 鎖版本（2026-12-20，#28）
 
 ## 之後再議（已記錄，不擋目前進度）
 
@@ -98,4 +99,4 @@
 - 單元 2 第 2 關難度偏低（格式不能放干擾卡）；單元 4 點子與結局方向的對應沒有欄位
 - 單元 3 的錯誤猜測換成真模型的真實錯誤（S4，步驟 8；需要先定網路白名單）
 - 排序格要不要念出「第 1 格」這類引擎文字（目前只給 VoiceOver，引擎只寫死「我不確定」）
-- GitHub Actions 的 action 鎖到 commit SHA、XcodeGen 鎖版本（#11 Codex 審的 LOW）
+- GitHub Actions 的 action 鎖到 commit SHA、XcodeGen 鎖版本（#11 Codex 審的 LOW；已完成，見 #28）
