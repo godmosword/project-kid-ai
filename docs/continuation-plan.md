@@ -163,8 +163,9 @@ git rev-parse HEAD   # 從 77decfe 或更新的 main 開始
 
 ## 收尾
 
-- 本計畫：C0、C1、C2 已做；C6 的 repo mid-fi 已改，Notion 這次無法連上。
-- 2026-12-20 Michael 決定：商用條款確認通過；單元 1 試玩前要先做地圖高保真；本輪做 C6、不做 C7。
+- 本計畫：C0、C1、C2 已做；C6 的 repo mid-fi 已改，Notion 仍無法連上。
+- 2026-12-20 Michael 決定：商用條款確認通過；單元 1 試玩前要先做地圖高保真；本輪做 C6，其後也開始 C7。
+- C7 設計稿在 `design/map-hifi/`。2026-12-20 Michael 已核准這份設計稿。接入 App 仍要另提 L2 計畫，這次不改 `MapView.swift`。
 - 決策 4（試玩後事項）仍待試玩後再定。
 - 不要一次做完整條 DAG。
 - 各 UI／L3 項仍要各自的 Plan。

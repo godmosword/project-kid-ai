@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KidsAI 地圖高保真設計稿 D2</title>
+<!--
+  參考用，不打包進 App。保留 App 現況：四島左右交錯、鎖、完成星星、下方問句。
+  插畫只做背景，不是按鈕。狀態與文字不烘焙進背景。
+-->
+<style>
+  :root {
+    --bg: #FFF8EC; --ink: #2B2B3A; --muted: #5C5C7A;
+    --i1: #F5B82E; --i2: #3BAA6E; --i3: #F08A3C; --i4: #A98BF0;
+    --sea: #B9E3F2; --sand: #F3E0B5; --path: #E2C48A;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "PingFang TC", -apple-system, sans-serif; background: #d9d3c7; color: var(--ink); }
+  h1 { font-size: 22px; margin: 20px 20px 8px; }
+  .note { margin: 0 20px 16px; color: var(--muted); font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; padding: 0 20px 32px; }
+  .phone { width: 390px; height: 844px; background: var(--bg); border-radius: 36px; overflow: hidden;
+           position: relative; box-shadow: 0 8px 24px rgba(43,43,58,.12); }
+  .phone.se { width: 375px; height: 667px; }
+  .status { height: 50px; padding: 14px 22px 0; display: flex; justify-content: space-between; font-weight: 700; }
+  .scene { position: absolute; inset: 50px 0 0; }
+  .scene svg { width: 100%; height: 100%; display: block; }
+  .islands { position: absolute; inset: 70px 24px 150px; display: flex; flex-direction: column; justify-content: space-between; }
+  .island { min-height: 72px; min-width: 168px; border: 0; border-radius: 999px; padding: 0 24px;
+            display: inline-flex; align-items: center; gap: 10px; font: 700 22px/1 "PingFang TC", sans-serif;
+            color: var(--ink); }
+  .island.left { align-self: flex-start; }
+  .island.right { align-self: flex-end; }
+  .island.lock { opacity: .5; }
+  .bubble { position: absolute; left: 24px; right: 24px; bottom: 28px; background: #fff; border: 2px solid #8C8475;
+            border-radius: 20px; padding: 14px 16px; display: flex; gap: 10px; align-items: center; }
+  .dot { width: 44px; height: 44px; border-radius: 50%; background: #F2877A; flex: none; }
+  .who { color: var(--muted); font-size: 13px; }
+  .ask { font-size: 22px; font-weight: 700; }
+  .ax2 .island { font-size: 28px; min-height: 84px; }
+  .ax2 .ask { font-size: 28px; }
+  .caption { width: 390px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .se + .caption, .caption.se { width: 375px; }
+</style>
+</head>
+<body>
+  <h1>地圖高保真設計稿（D2，未接入 App）</h1>
+  <p class="note">保留四島、鎖、完成星星、下方問句。背景插畫不可點。這份還要 Michael 核准，核准前不改 MapView。</p>
+  <div class="row" id="frames"></div>
+<script>
+  const scene = `
+    <svg viewBox="0 0 390 794" aria-hidden="true">
+      <rect width="390" height="794" fill="#FFF8EC"/>
+      <ellipse cx="195" cy="720" rx="240" ry="90" fill="#B9E3F2"/>
+      <path d="M70 150 C 150 190, 250 210, 300 280 S 120 390, 90 470 S 250 560, 300 640"
+            fill="none" stroke="#E2C48A" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="92" cy="168" rx="78" ry="46" fill="#F3E0B5"/>
+      <ellipse cx="292" cy="292" rx="78" ry="46" fill="#F3E0B5"/>
+      <ellipse cx="96" cy="430" rx="78" ry="46" fill="#F3E0B5"/>
+      <ellipse cx="292" cy="568" rx="78" ry="46" fill="#F3E0B5"/>
+    </svg>`;
+
+  function phone({ title, locked, doneFirst, se, ax2 }) {
+    const wrap = document.createElement("div");
+    const el = document.createElement("div");
+    el.className = "phone" + (se ? " se" : "") + (ax2 ? " ax2" : "");
+    const islands = [
+      ["❓", "認識島", "var(--i1)", "left"],
+      ["💬", "提問島", "var(--i2)", "right"],
+      ["🔍", "檢查島", "var(--i3)", "left"],
+      ["🎬", "創作島", "var(--i4)", "right"],
+    ].map((item, i) => {
+      const open = !locked || i === 0 || (doneFirst && i === 1);
+      const star = doneFirst && i === 0 ? " ⭐" : "";
+      const icon = open ? item[0] : "🔒";
+      return `<button class="island ${item[3]}${open ? "" : " lock"}" style="background:${item[2]}" ${open ? "" : "disabled"}>${icon} ${item[1]}${star}</button>`;
+    }).join("");
+    el.innerHTML = `<div class="status"><span>9:41</span><span>‧‧‧</span></div>
+      <div class="scene">${scene}</div>
+      <div class="islands">${islands}</div>
+      <div class="bubble"><div class="dot"></div><div><div class="who">點點</div><div class="ask">我們去哪個島？</div></div></div>`;
+    const cap = document.createElement("div");
+    cap.className = "caption" + (se ? " se" : "");
+    cap.textContent = title;
+    wrap.appendChild(el);
+    wrap.appendChild(cap);
+    return wrap;
+  }
+
+  const frames = document.getElementById("frames");
+  frames.appendChild(phone({ title: "一般字級：只有認識島可進，其餘上鎖", locked: true }));
+  frames.appendChild(phone({ title: "完成認識島：星星出現，提問島解鎖", locked: true, doneFirst: true }));
+  frames.appendChild(phone({ title: "iPhone SE：同一版面", locked: true, se: true }));
+  frames.appendChild(phone({ title: "輔助使用大字級預覽", locked: true, ax2: true }));
+</script>
+</body>
+</html>
