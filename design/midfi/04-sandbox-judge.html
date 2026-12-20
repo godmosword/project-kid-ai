@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 沙盒 B｜判斷｜猜對示範</title>
+<style>
+  :root { --bg:#FFF8EC; --ink:#2B2B3A; --muted:#5C5C7A; --ai:#1E6FC2; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d9d3c7; font-family: "PingFang TC", -apple-system, sans-serif; }
+  .phone { width: 390px; height: 844px; margin: 0 auto; background: var(--bg); position: relative; overflow: hidden; }
+  .status { height: 54px; padding: 14px 22px 0; display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+  .back, .pause { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .chip { background: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 700; }
+  .narr { margin: 16px; background: #fff; border-radius: 20px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; }
+  .dot { width: 44px; height: 44px; border-radius: 50%; background: #F2877A; flex: none; }
+  .who { color: var(--muted); font-size: 13px; }
+  .say { font-size: 20px; font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 0 12px; }
+  .card { background: #fff; border-radius: 18px; min-height: 168px; padding: 10px 6px; text-align: center; }
+  .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+  .pic { height: 72px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .mosaic { width: 64px; height: 64px; margin: 0 auto; border-radius: 12px; background:
+    linear-gradient(90deg,#f5b82e 25%,#bbb 0 50%,#f5b82e 0 75%,#bbb 0); background-size: 16px 16px; }
+  .hat { color: var(--ai); font-size: 12px; font-weight: 700; }
+  .ask { text-align: center; font-size: 22px; font-weight: 700; margin: 18px 0 12px; }
+  .btns { display: flex; flex-direction: column; gap: 10px; padding: 0 20px; }
+  .btn { height: 60px; border: 0; border-radius: 28px; font-size: 22px; font-weight: 700; }
+  .ok { background: #1A7A4B; color: #fff; }
+  .bad { background: #E9E4DA; color: var(--ink); }
+  .unsure { background: #fff; color: var(--ink); border: 2px solid #8C8475; }
+</style>
+</head>
+<body>
+<main class="phone" id="phone">
+  <div class="status"><span>9:41</span><span>‧‧‧</span></div>
+  <div class="top"><div class="back">←</div><div class="chip">🎩 猜完了</div><div class="pause">Ⅱ</div></div>
+  <div class="narr"><div class="dot"></div><div><div class="who">點點・旁白</div><div class="say">你覺得 AI 猜得怎樣？</div></div></div>
+  <div class="cols">
+    <div class="card"><h2>你選的</h2><div class="pic">☀️</div><div>晴天</div></div>
+    <div class="card"><h2>AI 看到的</h2><div class="mosaic"></div><div>只看到一點點</div></div>
+    <div class="card"><h2>AI 猜的</h2><div class="pic">🎩</div><div class="hat">猜猜帽</div><div>☀️</div><div>晴天</div></div>
+  </div>
+  <div class="ask">你覺得 AI 猜得怎樣？</div>
+  <div class="btns">
+    <button class="btn ok">好像對</button>
+    <button class="btn bad">好像錯</button>
+    <button class="btn unsure">不知道</button>
+  </div>
+</main>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# mid-fi 參考圖（v1.2.2，01／02 於 2026-10-01 對齊 App）
+# mid-fi 參考圖（v1.2.2，01／02 於 2026-10-01 對齊 App；04／04b 於 2026-12-20 改成三鈕）
 
 七張 390×844 的設計稿截圖，給驗證層對照 App 畫面用（[design-map.md](../../.claude/skills/verify-kidsai/references/design-map.md)）。只是參考，不打包進 App。
 
@@ -12,7 +12,7 @@
 | `01-map.png` | 01 地圖首頁 | 2026-10-01 對齊 App |
 | `02-readalong.png` | 02 單元 1 跟讀 | 2026-10-01 對齊 App |
 | `03-sandbox-hat.png` | 03 沙盒 A｜猜猜帽 | v1.2 |
-| `04-sandbox-judge.png` | 04 沙盒 B｜判斷｜猜對示範 | v1.2.2 |
-| `04b-sandbox-judge-wrong.png` | 04b 沙盒 B｜判斷｜猜錯變體 | v1.2.2 |
+| `04-sandbox-judge.png` | 04 沙盒 B｜判斷｜猜對示範 | 2026-12-20 改成三鈕（來源 `04-sandbox-judge.html`） |
+| `04b-sandbox-judge-wrong.png` | 04b 沙盒 B｜判斷｜猜錯變體 | 2026-12-20 改成三鈕（來源 `04b-sandbox-judge-wrong.html`） |
 | `05-parent-gate.png` | 05 家長閘 | v1.2 |
 | `06-parent-week.png` | 06 家長本週摘要＋匯出 | v1.2.2 |
