@@ -66,7 +66,9 @@ struct CharacterArtTests {
     }
 }
 
+/// `@MainActor` 只是讓測試能呼叫 `ArtView.isOpaque`（SwiftUI View 在 Swift 6 屬 MainActor），iOS 17 可用。
 @Suite("正式內容圖（P4）")
+@MainActor
 struct UnitOneArtTests {
     @Test("不透明的方圖才裁圓角：早餐、動物影子是；有透明背景的不是", arguments: [
         ("img_slot_breakfast", true), ("img_slot_animal", true),
