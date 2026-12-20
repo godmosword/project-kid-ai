@@ -2,6 +2,8 @@
 
 日期：2026-10-03。分支 `art/p1-art-catalog`，基準 `0e1b793`（已含 E1 新增的六條流程）。對應 [下一階段開發計畫](next-stage-plan.md) 的 **P1**（Asset Catalog 接入與素材完整性檢查）。
 
+**2026-12-20：** 這份仍是 P1 當時的紀錄。其後 P1 已合併；P2／P4 已把角色與單元 1 內容圖接入。目前清單以 `app/KidsAI/Art/ArtResources.swift` 為準。
+
 **這一輪只有工程接入，沒有任何美術素材。** 風格 A／B／C、表情規格、角色與地圖定稿、35 張內容圖、App 圖示全部仍待製作與 Michael 核准；畫面上看到的仍是原本的 `PlaceholderArt` 暫代圖，外觀、尺寸、字級、間距、動畫與 `widthScale` 都沒有改。
 
 ## 已實作
