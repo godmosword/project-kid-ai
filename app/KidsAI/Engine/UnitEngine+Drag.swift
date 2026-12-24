@@ -31,8 +31,13 @@ extension UnitEngine {
     }
 
     /// 全部放好、沒有選起的卡、還沒結算，才可以檢查。
+    /// 排序題只要格子都放滿即可，干擾卡可以留在卡片區。
     func dragReadyToCheck(_ d: DragState) -> Bool {
         guard let drag = dragBeat, d.outcome == nil, d.selected == nil else { return false }
+        if case .order = drag.mode {
+            let slots = Set(dragTargets.map(\.id))
+            return slots.isSubset(of: Set(d.placements.values))
+        }
         return drag.items.allSatisfy { d.placements[$0.id] != nil }
     }
 
@@ -109,7 +114,7 @@ extension UnitEngine {
         let allItems = Set(drag.items.map(\.id))
         if accepted(d.placements, drag) {
             n.outcome = .success
-            n.fixed = allItems
+            n.fixed = Set(canonicalPlacements(drag).keys)
             return (n, say([drag.feedback.success].compactMap { $0 }))
         }
         n.attempts += 1
@@ -121,10 +126,15 @@ extension UnitEngine {
         }
         // 放對的固定住、放錯的回卡片區，接著重播退回的有聲卡
         let expected = closestAnswer(d.placements, drag)
-        let wrong = allItems.filter { d.placements[$0] != expected[$0] }
-        n.fixed.formUnion(allItems.subtracting(wrong))
+        let wrong = allItems.filter { item in
+            let placed = d.placements[item]
+            let want = expected[item]
+            if want == nil { return placed != nil }
+            return placed != want
+        }
+        n.fixed.formUnion(Set(expected.keys).subtracting(wrong))
         for item in wrong { n.placements[item] = nil }
-        n.returned = wrong
+        n.returned = Set(wrong)
         let replay = soundLines(drag.items.filter { wrong.contains($0.id) })
         return (n, say([drag.feedback.notYet].compactMap { $0 }) + replay)
     }
@@ -134,7 +144,11 @@ extension UnitEngine {
         case .match(_, let pairs): return placements == pairs
         case .group(_, let assignments): return placements == assignments
         case .order(let correct, let alternatives):
-            return ([correct] + alternatives).contains { placements == orderPlacements($0) }
+            return ([correct] + alternatives).contains { order in
+                let expected = orderPlacements(order)
+                let extras = placements.filter { expected[$0.key] == nil }
+                return extras.isEmpty && expected.allSatisfy { placements[$0.key] == $0.value }
+            }
         }
     }
 

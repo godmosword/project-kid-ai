@@ -72,14 +72,18 @@ struct DragCard: View {
         case .tile(let width):
             VStack(spacing: 4) {
                 if item.image != nil { ArtView(key: item.image, size: width * 0.55) }
-                Text(item.label.zhHant).font(width < 120 ? .headline : .title3.bold()).foregroundStyle(Theme.ink)
+                Text(item.label.zhHant)
+                    .font(item.label.zhHant.count <= 2 ? Theme.zhuyinFont(size: width < 120 ? 32 : 40) : (width < 120 ? .headline : .title3.bold()))
+                    .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center).minimumScaleFactor(0.8)
             }
             .frame(width: width - 16, height: width - 16)
         case .row:
             HStack(spacing: 10) {
                 if item.image != nil { ArtView(key: item.image, size: 44) }
-                Text(item.label.zhHant).font(.title3.bold()).foregroundStyle(Theme.ink)
+                Text(item.label.zhHant)
+                    .font(item.label.zhHant.count <= 2 ? Theme.zhuyinFont(size: 36) : .title3.bold())
+                    .foregroundStyle(Theme.ink)
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
@@ -97,7 +101,9 @@ struct DragCard: View {
     }
 
     @ViewBuilder private var stripText: some View {
-        Text(item.label.zhHant).font(.title3.bold()).foregroundStyle(Theme.ink)
+        Text(item.label.zhHant)
+            .font(item.label.zhHant.count <= 2 ? Theme.zhuyinFont(size: 32) : .title3.bold())
+            .foregroundStyle(Theme.ink)
         if heard, let script = item.soundScript {
             Text("「\(script)」").font(.body).foregroundStyle(Theme.ink)
         }

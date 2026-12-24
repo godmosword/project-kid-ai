@@ -1,19 +1,19 @@
 # 拖曳
 
-三模式拖曳元件仍保留，注音拼讀畫面留到後續 PR。
+沿用既有三模式拖曳：排序（拼讀）、配對、分組。注音卡以大字顯示，沒有例字圖時仍是大方塊。
 
 ## Sub-features
 
-- `spell-drag`：二拼／三拼排序（尚未實作畫面）。
-- `match-drag`、`group-drag`：配對與分組（尚未實作畫面）。
+- `spell-drag`：二拼／三拼排序。
+- `match-drag`、`group-drag`：配對與分組。
 
 ## How to get to it (user POV)
 
-- 尚未開放。
+- L3／L4 課程中的拖曳活動。
 
 ## Driving it with control-kidsai
 
-- needs-flow：拼讀畫面還沒接上。引擎規則由單元測試覆蓋。
+- `record --flow drag-order`。引擎規則由單元測試覆蓋。
 
 ## Gotchas
 

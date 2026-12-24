@@ -165,7 +165,9 @@ struct DragView: View {
 
     /// 有圖的卡用圖卡；最大字級改成「左圖右字」的長條。
     private func usesTiles(_ drag: DragBeat) -> Bool {
-        drag.items.contains { $0.image != nil } && !typeSize.isAccessibilitySize
+        if typeSize.isAccessibilitySize { return false }
+        if drag.items.contains(where: { $0.image != nil }) { return true }
+        return drag.items.allSatisfy { $0.label.zhHant.count <= 2 }
     }
 
     // MARK: - 卡片

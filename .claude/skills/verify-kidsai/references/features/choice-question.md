@@ -1,18 +1,20 @@
 # 選擇題
 
-聽音選注音與看圖選注音留到後續 PR。目前沒有可走的流程。
+聽音選注音、看圖選注音與聲調聽辨都用大按鈕作答。答對出現「答對了」，答錯出現「再試一次」並可重選。
 
 ## Sub-features
 
-- `listen-pick`：聽音選注音（尚未實作畫面）。
+- `listen-pick`：聽音選注音。
+- `tone-pick`：聲調聽辨。
 
 ## How to get to it (user POV)
 
-- 尚未開放。
+- 進入含聽選或聲調的課程。
 
 ## Driving it with control-kidsai
 
-- needs-flow：題目畫面還沒接上。
+- `record --flow listen-pick`
+- `record --flow tone-pick`
 
 ## Gotchas
 
