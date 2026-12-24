@@ -1,13 +1,13 @@
-# KidsAI 隱私權政策
+# ㄅㄆㄇ冒險島 隱私權政策
 
 生效日期：＜上架日期＞
-適用範圍：KidsAI 0.1 起、直到本政策下次更新前的所有版本
+適用範圍：ㄅㄆㄇ冒險島 0.1 起、直到本政策下次更新前的所有版本
 
-KidsAI 由＜開發者名稱＞開發與提供（以下稱「我們」），是給 3–8 歲孩子的注音學習 App。我們把這個 App 設計成不收集任何個人資料。
+ㄅㄆㄇ冒險島 由＜開發者名稱＞開發與提供（以下稱「我們」），是給 3–8 歲孩子的注音學習 App。我們把這個 App 設計成不收集任何個人資料。
 
 ## 我們收集什麼
 
-**App 本身不收集個人資料。** KidsAI 不收集、不分享孩子或家長的姓名、年齡、聲音、照片、位置、聯絡資訊或裝置識別碼。
+**App 本身不收集個人資料。** ㄅㄆㄇ冒險島 不收集、不分享孩子或家長的姓名、年齡、聲音、照片、位置、聯絡資訊或裝置識別碼。
 
 ## App 怎麼運作
 
@@ -18,7 +18,7 @@ KidsAI 由＜開發者名稱＞開發與提供（以下稱「我們」），是�
 
 ## 沒有其他公司的程式
 
-KidsAI 沒有廣告，沒有分析或追蹤工具，沒有當機回報工具，也沒有其他公司的程式（第三方套件）。App 裡沒有通往外部網站或其他 App 的連結，也沒有 App 內購買。
+ㄅㄆㄇ冒險島 沒有廣告，沒有分析或追蹤工具，沒有當機回報工具，也沒有其他公司的程式（第三方套件）。App 裡沒有通往外部網站或其他 App 的連結，也沒有 App 內購買。
 
 ## Apple 提供給我們的統計
 
@@ -26,7 +26,7 @@ Apple 會提供我們 App Store 下載次數等彙總統計。如果家長在裝
 
 ## 兒童隱私
 
-KidsAI 是為兒童設計的 App。App 不收集孩子的個人資料，因此沒有可供查閱、更正或匯出的個人檔案。家長若要清除學習進度，刪除 App 即可。
+ㄅㄆㄇ冒險島 是為兒童設計的 App。App 不收集孩子的個人資料，因此沒有可供查閱、更正或匯出的個人檔案。家長若要清除學習進度，刪除 App 即可。
 
 ## 政策變更
 
@@ -38,16 +38,16 @@ KidsAI 是為兒童設計的 App。App 不收集孩子的個人資料，因此�
 
 ---
 
-# KidsAI Privacy Policy
+# ㄅㄆㄇ冒險島 Privacy Policy
 
 Effective date: <release date>
-Applies to: KidsAI 0.1 and all later versions until this policy is next updated
+Applies to: ㄅㄆㄇ冒險島 0.1 and all later versions until this policy is next updated
 
-KidsAI is developed and provided by <developer name> ("we"). It is a Zhuyin learning app for children aged 3–8. We designed the app so that it does not collect personal data.
+ㄅㄆㄇ冒險島 is developed and provided by <developer name> ("we"). It is a Zhuyin learning app for children aged 3–8. We designed the app so that it does not collect personal data.
 
 ## What we collect
 
-**The app itself does not collect personal data.** KidsAI does not collect or share names, ages, voices, photos, location, contact information, or device identifiers of children or parents.
+**The app itself does not collect personal data.** ㄅㄆㄇ冒險島 does not collect or share names, ages, voices, photos, location, contact information, or device identifiers of children or parents.
 
 ## How the app works
 
@@ -58,7 +58,7 @@ KidsAI is developed and provided by <developer name> ("we"). It is a Zhuyin lear
 
 ## No code from other companies
 
-KidsAI has no ads, no analytics or tracking tools, no crash-reporting tools, and no code from other companies (third-party libraries). The app has no links to outside websites or other apps, and no in-app purchases.
+ㄅㄆㄇ冒險島 has no ads, no analytics or tracking tools, no crash-reporting tools, and no code from other companies (third-party libraries). The app has no links to outside websites or other apps, and no in-app purchases.
 
 ## Statistics Apple provides to us
 
@@ -66,7 +66,7 @@ Apple provides us with aggregate App Store statistics such as download counts. I
 
 ## Children's privacy
 
-KidsAI is made for children. Because the app does not collect children's personal data, there is no personal profile to review, correct, or export. A parent can clear learning progress by deleting the app.
+ㄅㄆㄇ冒險島 is made for children. Because the app does not collect children's personal data, there is no personal profile to review, correct, or export. A parent can clear learning progress by deleting the app.
 
 ## Changes to this policy
 

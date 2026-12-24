@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kidsai.invalid/schema/zhuyin_symbols.schema.json",
+  "$id": "https://kideducation.invalid/schema/zhuyin_symbols.schema.json",
   "title": "注音符號定義表 v1",
   "description": "37 個注音符號、聲調與結合韻。物件封閉，id 用小寫英數與底線。",
   "type": "object",

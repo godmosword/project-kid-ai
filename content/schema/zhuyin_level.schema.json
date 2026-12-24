@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kidsai.invalid/schema/zhuyin_level.schema.json",
+  "$id": "https://kideducation.invalid/schema/zhuyin_level.schema.json",
   "title": "注音分級課程 v1",
   "description": "L1–L4 課程與題庫。物件封閉；題型含認讀、聽選、聲調、拖曳拼讀。",
   "type": "object",

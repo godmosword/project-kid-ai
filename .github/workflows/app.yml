@@ -1,5 +1,5 @@
-# 每次 push／PR 建置 App 並跑單元測試，也跑驗證 skill（verify-kidsai）的工具測試。
-# UI 流程測試（KidsAIUITests）只編譯不跑：它們給 control-kidsai 錄證據用，要在 Mac 上跑。
+# 每次 push／PR 建置 App 並跑單元測試，也跑驗證 skill（verify-kideducation）的工具測試。
+# UI 流程測試（KidEducationUITests）只編譯不跑：它們給 control-kideducation 錄證據用，要在 Mac 上跑。
 name: app
 
 on:
@@ -21,8 +21,8 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: verify-kidsai 工具測試（純 Python＋git，不需要 Xcode）
-        run: python3 -m unittest discover .claude/skills/verify-kidsai/tests
+      - name: verify-kideducation 工具測試（純 Python＋git，不需要 Xcode）
+        run: python3 -m unittest discover .claude/skills/verify-kideducation/tests
 
   ios:
     runs-on: macos-latest
@@ -69,16 +69,16 @@ jobs:
       - name: 建置並跑 App 單元測試
         working-directory: app
         run: |
-          xcodebuild -project KidsAI.xcodeproj -scheme KidsAI \
+          xcodebuild -project KidEducation.xcodeproj -scheme KidEducation \
             -destination "id=${{ steps.sim.outputs.udid }}" \
-            -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/kidsai.xcresult" \
+            -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/kideducation.xcresult" \
             CODE_SIGNING_ALLOWED=NO \
-            test -skip-testing:KidsAIUITests
+            test -skip-testing:KidEducationUITests
 
       - name: 失敗時留下測試結果
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: kidsai-xcresult
-          path: ${{ runner.temp }}/kidsai.xcresult
+          name: kideducation-xcresult
+          path: ${{ runner.temp }}/kideducation.xcresult
           retention-days: 7
