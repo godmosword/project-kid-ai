@@ -1,5 +1,5 @@
-# XcodeGen 由此產生 KidsAI.xcodeproj（不進 git）。專案設定只改這個檔。
-name: KidsAI
+# XcodeGen 由此產生 KidEducation.xcodeproj（不進 git）。專案設定只改這個檔。
+name: KidEducation
 
 options:
   deploymentTarget:
@@ -11,61 +11,62 @@ settings:
     SWIFT_VERSION: "6.0"
 
 targets:
-  KidsAI:
+  KidEducation:
     type: application
     platform: iOS
     sources:
-      - KidsAI
+      - KidEducation
       # 注音課程內容（唯讀）：以資料夾打包成 App 內的 zhuyin/，內容只改 content/，不在這裡複製
       - path: ../content/zhuyin
         type: folder
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.godmosword.kidsai
+        PRODUCT_BUNDLE_IDENTIFIER: com.godmosword.kideducation
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "1"  # 首版只做 iPhone
         ENABLE_PREVIEWS: "YES"
         GENERATE_INFOPLIST_FILE: "YES"
         # XcodeGen 給 iOS app target 的預設值是 ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon。
-        # 加入 KidsAI/Assets.xcassets 之後 actool 才真的跑，找不到 AppIcon 就讓 Debug／Release build 失敗。
+        # 加入 KidEducation/Assets.xcassets 之後 actool 才真的跑，找不到 AppIcon 就讓 Debug／Release build 失敗。
         # 還沒有已核准的圖示；先宣告「這個 target 不指定圖示」。
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
         # 正式 App 沒有麥克風／語音辨識，不得加任何 *UsageDescription。
         # 只用系統提供的加密，上傳時不再問出口合規
+        INFOPLIST_KEY_CFBundleDisplayName: "ㄅㄆㄇ冒險島"
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"  # 鎖直向
     scheme:
       testTargets:
-        - KidsAITests
-        # 驗證 skill（verify-kidsai）用的真實點擊流程；只在測試時編譯，不進 App
-        - KidsAIUITests
+        - KidEducationTests
+        # 驗證 skill（verify-kideducation）用的真實點擊流程；只在測試時編譯，不進 App
+        - KidEducationUITests
 
-  KidsAITests:
+  KidEducationTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - KidsAITests
+      - KidEducationTests
     dependencies:
-      - target: KidsAI
+      - target: KidEducation
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.godmosword.kidsai.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.godmosword.kideducation.tests
         GENERATE_INFOPLIST_FILE: "YES"
 
-  # 真實點擊的流程測試（XCUITest）：給 .claude/skills/verify-kidsai 錄證據用
-  KidsAIUITests:
+  # 真實點擊的流程測試（XCUITest）：給 .claude/skills/verify-kideducation 錄證據用
+  KidEducationUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - KidsAIUITests
+      - KidEducationUITests
     dependencies:
-      - target: KidsAI
+      - target: KidEducation
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.godmosword.kidsai.uitests
-        TEST_TARGET_NAME: KidsAI
+        PRODUCT_BUNDLE_IDENTIFIER: com.godmosword.kideducation.uitests
+        TEST_TARGET_NAME: KidEducation
         GENERATE_INFOPLIST_FILE: "YES"

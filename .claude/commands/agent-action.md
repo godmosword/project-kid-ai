@@ -1,5 +1,5 @@
 ---
-description: KidsAI Agent Action：依 docs/AGENT-WORKFLOW.md 執行已核准的 Plan 並驗證
+description: KidEducation Agent Action：依 docs/AGENT-WORKFLOW.md 執行已核准的 Plan 並驗證
 ---
 
 # Agent Action（Claude Code 適配）

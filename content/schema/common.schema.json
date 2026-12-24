@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kidsai.invalid/schema/common.schema.json",
-  "title": "KidsAI 內容共用定義 v1",
+  "$id": "https://kideducation.invalid/schema/common.schema.json",
+  "title": "ㄅㄆㄇ冒險島內容共用定義 v1",
   "description": "單元檔與猜測庫共用的 id、文字、選項定義。所有物件皆封閉（unevaluatedProperties: false），沒定義的欄位一律不得出現。v1 只允許 zh-Hant；長度上限以 NFC 正規化後的 Unicode 字元數計算。",
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 48 },

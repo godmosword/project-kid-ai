@@ -1,22 +1,22 @@
-# KidsAI
+# ㄅㄆㄇ冒險島
 
 給 3–8 歲孩子的 iOS 注音學習 App。依程度分成 L1 符號認讀、L2 聲調與結合韻、L3 拖曳拼讀、L4 聽音闖關。協作規則見 [AGENTS.md](AGENTS.md)。
 
-目前仍使用既有專案名稱與 Bundle ID（`KidsAI`／`com.godmosword.kidsai`）；更名留到後續 PR。
+App 顯示名稱是「ㄅㄆㄇ冒險島」。Xcode 專案名稱是 `KidEducation`，Bundle ID 是 `com.godmosword.kideducation`。
 
 ## 在模擬器執行
 
 需要 Xcode 16 以上與 [XcodeGen](https://github.com/yonaskolb/XcodeGen)（`brew install xcodegen`）。
 
 1. `cd app && xcodegen generate`
-2. 打開產生的 `app/KidsAI.xcodeproj`（接續上一步可用 `open KidsAI.xcodeproj`）
+2. 打開產生的 `app/KidEducation.xcodeproj`（接續上一步可用 `open KidEducation.xcodeproj`）
 3. 在 Xcode 上方選一台 iOS 模擬器，按 Run（⌘R）
 
 `.xcodeproj` 由 XcodeGen 產生、不進 git。專案設定只改 `app/project.yml`，改完重跑第 1 步。
 
 ## 驗證層（agent 用）
 
-改到孩子或家長看得到的畫面時，agent 照 [verify-kidsai](.claude/skills/verify-kidsai/SKILL.md) 在專用模擬器上真的點過一遍，錄下縮時影片與最終截圖，推到公開的證據 repo [project-kid-ai-evidence](https://github.com/godmosword/project-kid-ai-evidence)，再放進 PR 描述。每個功能怎麼走、哪些還驗證不到，見 [Feature Map](.claude/skills/verify-kidsai/references/features/README.md)。
+改到孩子或家長看得到的畫面時，agent 照 [verify-kideducation](.claude/skills/verify-kideducation/SKILL.md) 在專用模擬器上真的點過一遍，錄下縮時影片與最終截圖，推到公開的證據 repo [project-kid-education-evidence](https://github.com/godmosword/project-kid-education-evidence)，再放進 PR 描述。每個功能怎麼走、哪些還驗證不到，見 [Feature Map](.claude/skills/verify-kideducation/references/features/README.md)。
 
 ## 授權
 

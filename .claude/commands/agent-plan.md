@@ -1,5 +1,5 @@
 ---
-description: KidsAI Agent Plan：依 docs/AGENT-WORKFLOW.md 風險分級產生 Plan，只規劃不實作
+description: KidEducation Agent Plan：依 docs/AGENT-WORKFLOW.md 風險分級產生 Plan，只規劃不實作
 ---
 
 # Agent Plan（Claude Code 適配）
