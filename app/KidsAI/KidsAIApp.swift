@@ -8,8 +8,8 @@ struct KidsAIApp: App {
     var body: some Scene {
         WindowGroup {
             RootView(model: model)
+                .environment(\.locale, Locale(identifier: "zh-Hant-TW"))
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-                // 進背景時遮住畫面：多工切換的縮圖不留下孩子的選擇與家長卡
                 .overlay { if scenePhase != .active { PrivacyCover() } }
         }
     }
@@ -21,9 +21,8 @@ struct RootView: View {
     var body: some View {
         if let error = model.loadError {
             ContentUnavailableView("內容載入失敗（請大人處理）", systemImage: "exclamationmark.triangle", description: Text(error))
-        } else if let store = model.active {
-            UnitView(store: store, onFinish: model.finishActive, onExit: { model.active = nil })
-                .id(ObjectIdentifier(store))
+        } else if let level = model.activeLevel {
+            LevelPreviewView(model: model, level: level)
         } else {
             MapView(model: model)
         }
@@ -34,7 +33,10 @@ private struct PrivacyCover: View {
     var body: some View {
         ZStack {
             Theme.bg.ignoresSafeArea()
-            DianDian(size: 96)
+            Image(systemName: "character.book.closed.fill")
+                .font(.system(size: 72))
+                .foregroundStyle(Theme.action)
+                .accessibilityHidden(true)
         }
     }
 }

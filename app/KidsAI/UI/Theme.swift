@@ -15,8 +15,13 @@ enum Theme {
     static let parent = Color(hex: 0x3D4A5C)
 
     static let islands: [Color] = [Color(hex: 0xF5B82E), Color(hex: 0x3BAA6E), Color(hex: 0xF08A3C), Color(hex: 0xA98BF0)]
-    static let islandIcons = ["questionmark.circle.fill", "bubble.left.fill", "magnifyingglass", "film.fill"]
-    static let islandNames = ["認識島", "提問島", "檢查島", "創作島"]
+    static let islandIcons = ["book.fill", "waveform", "square.grid.3x3.fill", "flag.checkered"]
+
+    /// 注音符號要走支援注音的中文字型，避免模擬器或缺字時畫成方框。
+    static func zhuyinFont(size: CGFloat, weight: Font.Weight = .bold) -> Font {
+        .custom("PingFangTC-Semibold", size: size).weight(weight)
+    }
+    static let islandNames = ["符號認讀", "聲調結合", "拼讀練習", "聽音闖關"]
 
     /// 兒童可點物件最小 60pt、選項卡最小 140pt。
     static let touch: CGFloat = 60

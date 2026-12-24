@@ -19,28 +19,7 @@ from kidsai_evidence import *  # noqa: F401,F403
 # 流程名稱 → XCUITest 類別（-only-testing:KidsAIUITests/<類別>）
 FLOWS = {
     "map-to-unit1": "FlowMapToUnit1",
-    "say-together": "FlowSayTogether",
-    "sandbox-pick-and-react": "FlowSandboxPickAndReact",
-    "drag-tap-to-place": "FlowDragTapToPlace",
-    "story-branch": "FlowStoryBranch",
-    "sticker": "FlowSticker",
-    "choice-answer": "FlowChoiceAnswer",
-    "sandbox-graded": "FlowSandboxGraded",
     "hold-to-exit": "FlowHoldToExit",
-    "background-resume": "FlowBackgroundResume",
-    "sandbox-compare": "FlowSandboxCompare",
-    "drag-group": "FlowDragGroup",
-    "choice-reveal": "FlowChoiceReveal",
-    "sandbox-open": "FlowSandboxOpen",
-    "story-ending": "FlowStoryEnding",
-    "review-answer": "FlowReviewAnswer",
-    "drag-order": "FlowDragOrder",
-    "choice-box": "FlowChoiceBox",
-    "sandbox-ritual": "FlowSandboxRitual",
-    "sandbox-breakfast": "FlowSandboxBreakfast",
-    "sandbox-animal": "FlowSandboxAnimal",
-    "story-hint-bag": "FlowStoryHintBag",
-    "story-hint-bath": "FlowStoryHintBath",
 }
 FLAG_POLLS = 900        # ×0.2 秒＝180 秒：等測試寫 done／failed（安裝 runner、啟動 App、旁白）
 EXIT_AFTER_FLAG = 150   # ×0.2 秒＝30 秒：旗標出現後等 xcodebuild 收尾；還沒結束就視為卡住

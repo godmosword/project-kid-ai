@@ -59,7 +59,7 @@ L0／L1 是 AGENTS.md「先計畫再動手」的例外：可直接做，但做�
   - 有測試 target 之後：加跑 `xcodebuild test`（App 單元測試用 `-skip-testing:KidsAIUITests`）。
   - 改到 UI（定義見 AGENTS.md「UI 證據」）：照 `.claude/skills/verify-kidsai/SKILL.md` 用 `record --flow` 錄受影響功能的證據，逐張審查後 `evidence publish`，把證據放進 PR 描述；同步更新 Feature Map 與 `design-map.md`。
   - L3 或發布：另在模擬器實際啟動並截圖確認。
-- **commit／push**：預設不做。Michael 明確要求時，只 stage 本次相關的檔案，不用 `git add -A`。
+- **commit／push**：一律在新分支 commit 並開草稿 PR；禁止直接推 `main`。只 stage 本次相關的檔案，不用 `git add -A`。合併只由 Michael 決定。
 
 ## 模型（Claude Code 這邊）
 

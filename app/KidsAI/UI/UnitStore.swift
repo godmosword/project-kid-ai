@@ -74,8 +74,6 @@ final class UnitStore {
     var screenKey: String {
         switch phase {
         case .question(let q): "\(engine.beatIndex)-q\(q.index)"
-        case .sandbox(let s): "\(engine.beatIndex)-s\(s.slotIndex)-\(s.played.count)\(s.closing ? "c" : "")"
-        case .story(let id): "\(engine.beatIndex)-\(id)"
         default: "\(engine.beatIndex)"
         }
     }
@@ -127,10 +125,6 @@ final class UnitStore {
             play(lines)
         case .select, .dragCheck:
             play(lines, lock: answered ? .all : .firstLine)
-        case .sayTogether:
-            play(lines, lock: .all, userInitiated: true)
-        case .pickCard, .react, .chooseStory:
-            play(lines, lock: .all)
         case .dragSelect, .dragTapTarget:
             // 點卡片聽一聽是孩子自己按的：不上鎖，下一個動作可以打斷
             play(lines, userInitiated: true)
@@ -292,7 +286,7 @@ final class UnitStore {
                 heardSounds.insert("\(key)|\(id)")
             }
         case .word(let range):
-            if caption?.role == .readAlong { readAlongProgress = range.upperBound }
+            if caption?.role == .pronunciation { readAlongProgress = range.upperBound }
         }
     }
 
@@ -347,12 +341,8 @@ enum DebugEvents {
             let parts = token.split(separator: ":").map(String.init)
             switch (parts.first, parts.count) {
             case ("next", 1): return .next
-            case ("say", 1): return .sayTogether
             case ("check", 1): return .dragCheck
             case ("select", 2): return .select(parts[1])
-            case ("pick", 2): return .pickCard(parts[1])
-            case ("react", 2): return .react(parts[1])
-            case ("story", 2): return .chooseStory(parts[1])
             case ("dsel", 2): return .dragSelect(parts[1])
             case ("ret", 2): return .dragReturn(parts[1])
             case ("tap", 2): return .dragTapTarget(parts[1])

@@ -376,20 +376,7 @@ class FlowTests(Base):
     def test_new_flows_run_their_own_test_class(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done", "exit": "0"}
-        for flow, test_class in {"choice-answer": "FlowChoiceAnswer", "sandbox-graded": "FlowSandboxGraded",
-                                 "hold-to-exit": "FlowHoldToExit", "background-resume": "FlowBackgroundResume",
-                                 "sandbox-compare": "FlowSandboxCompare", "drag-group": "FlowDragGroup",
-                                 "choice-reveal": "FlowChoiceReveal",
-                                 "sandbox-open": "FlowSandboxOpen",
-                                 "story-ending": "FlowStoryEnding",
-                                 "review-answer": "FlowReviewAnswer",
-                                 "drag-order": "FlowDragOrder",
-                                 "choice-box": "FlowChoiceBox",
-                                 "sandbox-ritual": "FlowSandboxRitual",
-                                 "sandbox-breakfast": "FlowSandboxBreakfast",
-                                 "sandbox-animal": "FlowSandboxAnimal",
-                                 "story-hint-bag": "FlowStoryHintBag",
-                                 "story-hint-bath": "FlowStoryHintBath"}.items():
+        for flow, test_class in {"hold-to-exit": "FlowHoldToExit"}.items():
             code, out = self.call("drive", "--flow", flow)
             self.assertEqual(code, 0, out)
             self.assertTrue(any(f"-only-testing:KidsAIUITests/{test_class}" in " ".join(c) for c in self.runner.calls), flow)

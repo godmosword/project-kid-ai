@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kidsai.invalid/schema/zhuyin_level.schema.json",
+  "title": "注音分級課程 v1",
+  "description": "L1–L4 課程與題庫。物件封閉；題型含認讀、聽選、聲調、拖曳拼讀。",
+  "type": "object",
+  "required": ["kind", "schema_version", "level", "level_id", "title", "unlock_requires", "lessons"],
+  "properties": {
+    "kind": { "const": "zhuyin_level" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "level": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "level_id": { "$ref": "common.schema.json#/$defs/id" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "unlock_requires": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/id" }
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/lesson" }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "lesson": {
+      "type": "object",
+      "required": ["id", "title", "required", "activities"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "required": { "type": "boolean" },
+        "activities": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/activity" }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "audio": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["symbol", "tone", "compound", "syllable", "word"] },
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 8 }
+      },
+      "unevaluatedProperties": false
+    },
+    "dragItem": {
+      "type": "object",
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 6 }
+      },
+      "unevaluatedProperties": false
+    },
+    "activity": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "enum": ["symbol_card", "listen_pick", "picture_pick", "tone_pick", "spell_drag", "match_drag", "group_drag"] },
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "symbol_id": { "$ref": "common.schema.json#/$defs/id" },
+        "audio": { "$ref": "#/$defs/audio" },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        },
+        "answer": { "$ref": "common.schema.json#/$defs/id" },
+        "option_labels": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 6 }
+        },
+        "drag_mode": { "enum": ["match", "order", "group"] },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/dragItem" }
+        },
+        "correct_order": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        },
+        "tone": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/dragItem" }
+        },
+        "pairs": {
+          "type": "object",
+          "additionalProperties": { "$ref": "common.schema.json#/$defs/id" }
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/dragItem" }
+        },
+        "assignments": {
+          "type": "object",
+          "additionalProperties": { "$ref": "common.schema.json#/$defs/id" }
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

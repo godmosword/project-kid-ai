@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 
 struct ContentError: Error, CustomStringConvertible {
@@ -7,60 +6,55 @@ struct ContentError: Error, CustomStringConvertible {
     var description: String { "\(file)：\(message)" }
 }
 
-/// 一個單元與它的猜測庫。
+/// 一個單元（拖曳引擎測試與之後的關卡畫面共用）。
 struct UnitContent: Hashable, Sendable {
     let unit: Unit
-    let banks: [String: GuessBank]
-
-    func story(_ id: String) -> Story? { unit.stories.first { $0.id == id } }
-    func sandbox(_ id: String) -> SandboxDefinition? { unit.sandboxes.first { $0.id == id } }
 }
 
-/// 從資料夾載入 content/units 的 JSON：嚴格解碼，再檢查跨物件引用。
+/// 從資料夾載入注音課程 JSON：嚴格解碼，再檢查跨檔引用。
 enum ContentLoader {
-    /// App 內打包的內容（XcodeGen 以 folder reference 打包成 `units/`）。
-    static func bundled() throws -> [UnitContent] {
-        guard let url = Bundle.main.url(forResource: "units", withExtension: nil) else {
-            throw ContentError(file: "units", message: "App 內找不到內容資料夾")
+    static let expectedGlyphs = Array("ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ").map(String.init)
+
+    /// App 內打包的內容（XcodeGen 以 folder reference 打包成 `zhuyin/`）。
+    static func bundledCourse() throws -> ZhuyinCourse {
+        guard let url = Bundle.main.url(forResource: "zhuyin", withExtension: nil) else {
+            throw ContentError(file: "zhuyin", message: "App 內找不到內容資料夾")
         }
-        return try load(directory: url)
+        return try loadCourse(directory: url)
     }
 
-    static func load(directory: URL) throws -> [UnitContent] {
+    static func loadCourse(directory: URL) throws -> ZhuyinCourse {
         let files = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
             .filter { $0.pathExtension == "json" }
             .sorted { $0.lastPathComponent < $1.lastPathComponent }
-        var units: [Unit] = []
-        var banks: [GuessBank] = []
+        var catalog: ZhuyinCatalog?
+        var levels: [ZhuyinLevel] = []
+        let decoder = JSONDecoder()
         for file in files {
             let data = try Data(contentsOf: file)
-            let kind = try JSONDecoder().decode(KindProbe.self, from: data).kind
+            let kind = try decoder.decode(KindProbe.self, from: data).kind
             do {
                 switch kind {
-                case "unit": units.append(try JSONDecoder().decode(Unit.self, from: data))
-                case "guess_bank": banks.append(try JSONDecoder().decode(GuessBank.self, from: data))
-                default: throw ContentError(file: file.lastPathComponent, message: "未知的 kind：\(kind)")
+                case "zhuyin_symbols":
+                    catalog = try decoder.decode(ZhuyinCatalog.self, from: data)
+                case "zhuyin_level":
+                    levels.append(try decoder.decode(ZhuyinLevel.self, from: data))
+                default:
+                    throw ContentError(file: file.lastPathComponent, message: "未知的 kind：\(kind)")
                 }
             } catch let error as DecodingError {
                 throw ContentError(file: file.lastPathComponent, message: describe(error))
             }
         }
-        let contents = try units.map { unit in
-            let own = banks.filter { $0.unitID == unit.id }
-            let content = UnitContent(unit: unit, banks: Dictionary(uniqueKeysWithValues: own.map { ($0.sandboxID, $0) }))
-            try ContractCheck.verify(content)
-            return content
-        }
-        let known = Set(units.map(\.id))
-        if let orphan = banks.first(where: { !known.contains($0.unitID) }) {
-            throw ContentError(file: orphan.unitID, message: "猜測庫找不到對應的單元")
-        }
-        return contents.sorted { $0.unit.id < $1.unit.id }
+        guard let catalog else { throw ContentError(file: directory.lastPathComponent, message: "缺少 symbols.json") }
+        let course = ZhuyinCourse(catalog: catalog, levels: levels.sorted { $0.level < $1.level })
+        try ZhuyinContractCheck.verify(course)
+        return course
     }
 
     private struct KindProbe: Decodable { let kind: String }
 
-    private static func describe(_ error: DecodingError) -> String {
+    static func describe(_ error: DecodingError) -> String {
         switch error {
         case .dataCorrupted(let context), .keyNotFound(_, let context), .typeMismatch(_, let context), .valueNotFound(_, let context):
             let path = context.codingPath.map { $0.intValue.map(String.init) ?? $0.stringValue }.joined(separator: ".")
@@ -71,104 +65,93 @@ enum ContentLoader {
     }
 }
 
-/// 猜測的核准碼：zh-Hant 文字（NFC、UTF-8）的 SHA-256 前 12 碼，與 pipeline/content_rules.py 相同。
-enum Approval {
-    static func hash(_ text: String) -> String {
-        let digest = SHA256.hash(data: Data(text.precomposedStringWithCanonicalMapping.utf8))
-        return digest.map { String(format: "%02x", $0) }.joined().prefix(12).description
+enum ZhuyinContractCheck {
+    static func verify(_ course: ZhuyinCourse) throws {
+        let catalog = course.catalog
+        func fail(_ message: String) -> ContentError { ContentError(file: "zhuyin", message: message) }
+        guard catalog.symbols.map(\.symbol) == ContentLoader.expectedGlyphs else {
+            throw fail("37 個注音符號不完整")
+        }
+        guard catalog.symbols.filter({ $0.group == .initial }).count == 21,
+              catalog.symbols.filter({ $0.group == .medial }).count == 3,
+              catalog.symbols.filter({ $0.group == .final }).count == 13 else {
+            throw fail("聲介韻數量不符")
+        }
+        guard catalog.tones.map(\.tone) == [1, 2, 3, 4, 5] else { throw fail("聲調必須是 1–4 與輕聲") }
+        guard catalog.symbols.allSatisfy({ !$0.ttsText.isEmpty }) else { throw fail("每個符號都要有 tts_text") }
+        let symbolIDs = Set(catalog.symbols.map(\.id))
+        for compound in catalog.compounds where !Set(compound.parts).isSubset(of: symbolIDs) {
+            throw fail("結合韻 \(compound.id) 引用了不存在的符號")
+        }
+        guard course.levels.map(\.level) == [1, 2, 3, 4] else { throw fail("課程必須依序為 L1–L4") }
+        let levelIDs = Dictionary(uniqueKeysWithValues: course.levels.map { ($0.levelID, $0.level) })
+        for level in course.levels {
+            for required in level.unlockRequires {
+                guard let needed = levelIDs[required], needed < level.level else {
+                    throw fail("\(level.levelID) 的解鎖前置不存在或等級不對")
+                }
+            }
+            for lesson in level.lessons {
+                for activity in lesson.activities {
+                    try verify(activity, catalog: catalog, fail: fail)
+                }
+            }
+        }
     }
 
-    static func isApproved(_ guess: Guess) -> Bool {
-        guess.approvedHash == hash(guess.text.zhHant)
+    private static func verify(_ activity: ZhuyinActivity, catalog: ZhuyinCatalog, fail: (String) -> ContentError) throws {
+        switch activity {
+        case .symbolCard(_, let symbolID, _):
+            guard catalog.symbol(id: symbolID) != nil else { throw fail("認讀卡找不到符號 \(symbolID)") }
+        case .listenPick(_, let audio, let options, let answer, _):
+            try verify(audio, catalog: catalog, fail: fail)
+            guard options.contains(answer) else { throw fail("聽選答案不在選項裡") }
+        case .picturePick(_, let options, let answer):
+            guard options.contains(answer) else { throw fail("看圖選答案不在選項裡") }
+        case .tonePick(_, let audio, let options, let answer):
+            try verify(audio, catalog: catalog, fail: fail)
+            guard options.contains(answer) else { throw fail("聲調答案不在選項裡") }
+        case .spellDrag(_, _, let audio, let items, let order, _, let parts):
+            try verify(audio, catalog: catalog, fail: fail)
+            let itemIDs = Set(items.map(\.id))
+            guard Set(order).isSubset(of: itemIDs), parts == order else { throw fail("拼讀正解不完整") }
+            let groups = try parts.map { id -> ZhuyinGroup in
+                guard let symbol = catalog.symbol(id: id) else { throw fail("拼讀找不到符號 \(id)") }
+                return symbol.group
+            }
+            let expected = [ZhuyinGroup.initial, .medial, .final].filter { groups.contains($0) }
+            guard groups == expected else { throw fail("拼讀順序必須是聲母→介音→韻母") }
+        case .matchDrag(_, _, let items, let targets, let pairs):
+            guard Set(pairs.keys) == Set(items.map(\.id)), Set(pairs.values).isSubset(of: Set(targets.map(\.id))) else {
+                throw fail("配對不完整")
+            }
+        case .groupDrag(_, _, let items, let groups, let assignments):
+            guard Set(assignments.keys) == Set(items.map(\.id)), Set(assignments.values).isSubset(of: Set(groups.map(\.id))) else {
+                throw fail("分組不完整")
+            }
+        }
+    }
+
+    private static func verify(_ audio: ZhuyinAudioRef, catalog: ZhuyinCatalog, fail: (String) -> ContentError) throws {
+        switch audio.kind {
+        case "symbol":
+            guard catalog.symbol(id: audio.id) != nil else { throw fail("找不到符號 \(audio.id)") }
+        case "tone":
+            guard catalog.tone(id: audio.id) != nil else { throw fail("找不到聲調 \(audio.id)") }
+        case "compound":
+            guard catalog.compound(id: audio.id) != nil else { throw fail("找不到結合韻 \(audio.id)") }
+        case "syllable", "word":
+            break
+        default:
+            throw fail("未知的發音種類 \(audio.kind)")
+        }
     }
 }
 
-/// JSON Schema 表達不了、而引擎依賴的引用關係。
+/// 拖曳：每張卡都有答案、答案指向存在的目標；每個順序都剛好是所有卡各一次。
 enum ContractCheck {
-    static func verify(_ content: UnitContent) throws {
-        let unit = content.unit
-        func fail(_ message: String) -> ContentError { ContentError(file: unit.id, message: message) }
-        // 每個沙盒定義都要有猜測庫，引擎才不會在查不到時卡住
-        if let orphan = unit.sandboxes.first(where: { content.banks[$0.id] == nil }) {
-            throw fail("沙盒 \(orphan.id) 沒有猜測庫")
-        }
-        for (index, beat) in unit.beats.enumerated() {
-            switch beat.kind {
-            case .choice(let choice):
-                if case .graded(let correct) = choice.scoring, !Set(correct).isSubset(of: choice.options.map(\.id)) {
-                    throw fail("\(beat.id) 的正確答案不在選項裡")
-                }
-            case .review(let questions):
-                for question in questions where !Set(question.correct).isSubset(of: question.options.map(\.id)) {
-                    throw fail("\(question.id) 的正確答案不在選項裡")
-                }
-            case .story(let ref):
-                guard let story = content.story(ref) else { throw fail("\(beat.id) 找不到故事 \(ref)") }
-                try verify(story, fail: fail)
-            case .sandbox(let sandbox):
-                guard let definition = content.sandbox(sandbox.sandboxRef) else { throw fail("\(beat.id) 找不到沙盒 \(sandbox.sandboxRef)") }
-                guard let bank = content.banks[definition.id] else { throw fail("沙盒 \(definition.id) 沒有猜測庫") }
-                try verify(bank, definition, fail: fail)
-                try verify(sandbox, bank, beatID: beat.id, fail: fail)
-            case .drag(let drag):
-                try verify(drag, beatID: beat.id, fail: fail)
-            case .asr(let asr):
-                if case .byOption(let from, let lines) = asr.target {
-                    guard let source = unit.beats[..<index].first(where: { $0.id == from }) else {
-                        throw fail("\(beat.id) 的 from_beat 必須是前面的 beat")
-                    }
-                    guard Set(lines.keys) == Set(UnitEngine.optionIDs(of: source)) else {
-                        throw fail("\(beat.id) 的跟讀句必須剛好對應 \(from) 的每個選項")
-                    }
-                }
-            default:
-                break
-            }
-        }
-    }
-
-    private static func verify(_ story: Story, fail: (String) -> ContentError) throws {
-        let ids = Set(story.nodes.map(\.id))
-        guard ids.contains(story.start) else { throw fail("故事 \(story.id) 的起點不存在") }
-        for node in story.nodes {
-            let targets: [String] = switch node.exit {
-            case .choices(let choices): choices.map(\.next)
-            case .next(let next): [next]
-            case .end: []
-            }
-            if let missing = targets.first(where: { !ids.contains($0) }) { throw fail("故事節點 \(node.id) 指向不存在的 \(missing)") }
-        }
-    }
-
-    private static func verify(_ bank: GuessBank, _ definition: SandboxDefinition, fail: (String) -> ContentError) throws {
-        let choices = Dictionary(uniqueKeysWithValues: definition.slots.map { ($0.id, Set($0.choices.map(\.id))) })
-        for guess in bank.guesses where choices[guess.slotID]?.contains(guess.choiceID) != true {
-            throw fail("猜測 \(guess.id) 對應到不存在的 slot／選項")
-        }
-        // 同 pipeline：每張卡至少一筆猜測（多筆可以）
-        for slot in definition.slots {
-            for choice in slot.choices where !bank.guesses.contains(where: { $0.slotID == slot.id && $0.choiceID == choice.id }) {
-                throw fail("沙盒 \(definition.id) 的 \(slot.id)／\(choice.id) 沒有猜測")
-            }
-        }
-    }
-
-    /// 有對錯的沙盒：每筆猜測都有 truth、open 沒有；反應對照指向存在的反應。
-    private static func verify(_ sandbox: SandboxBeat, _ bank: GuessBank, beatID: String, fail: (String) -> ContentError) throws {
-        let reactions = Set(sandbox.reactions.map(\.id))
-        switch sandbox.scoring {
-        case .open:
-            if bank.guesses.contains(where: { $0.truth != nil }) { throw fail("\(beatID) 沒有對錯，猜測不得有 truth") }
-        case .graded(let right, let wrong):
-            guard reactions.contains(right), reactions.contains(wrong) else { throw fail("\(beatID) 的 reaction_for_truth 指向不存在的反應") }
-            if bank.guesses.contains(where: { $0.truth != "right" && $0.truth != "wrong" }) {
-                throw fail("\(beatID) 有對錯，每筆猜測都要有 truth（right／wrong）")
-            }
-        }
-    }
-
-    /// 拖曳：每張卡都有答案、答案指向存在的目標；每個順序都剛好是所有卡各一次。
-    private static func verify(_ drag: DragBeat, beatID: String, fail: (String) -> ContentError) throws {
+    static func verify(_ drag: DragBeat, beatID: String) throws {
+        func fail(_ message: String) -> ContentError { ContentError(file: beatID, message: message) }
         let items = Set(drag.items.map(\.id))
         switch drag.mode {
         case .match(let targets, let pairs):
@@ -179,7 +162,6 @@ enum ContractCheck {
             for order in [correct] + alternatives where order.count != items.count || Set(order) != items {
                 throw fail("\(beatID) 的順序必須剛好包含每張卡各一次")
             }
-            // 同 pipeline：不得重複列出同一個順序
             guard Set(([correct] + alternatives).map { $0.joined(separator: "|") }).count == alternatives.count + 1 else {
                 throw fail("\(beatID) 重複列出同一個順序")
             }

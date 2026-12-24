@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kidsai.invalid/schema/zhuyin_symbols.schema.json",
+  "title": "注音符號定義表 v1",
+  "description": "37 個注音符號、聲調與結合韻。物件封閉，id 用小寫英數與底線。",
+  "type": "object",
+  "required": ["kind", "schema_version", "symbols", "tones", "compounds"],
+  "properties": {
+    "kind": { "const": "zhuyin_symbols" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "symbols": {
+      "type": "array",
+      "minItems": 37,
+      "maxItems": 37,
+      "items": { "$ref": "#/$defs/symbol" }
+    },
+    "tones": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/tone" }
+    },
+    "compounds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/compound" }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "symbol": {
+      "type": "object",
+      "required": ["id", "symbol", "group", "audio_key", "tts_text", "example_word"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "symbol": { "type": "string", "minLength": 1, "maxLength": 1 },
+        "group": { "enum": ["initial", "medial", "final"] },
+        "audio_key": { "$ref": "common.schema.json#/$defs/assetKey" },
+        "tts_text": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "example_word": { "type": "string", "minLength": 1, "maxLength": 8 }
+      },
+      "unevaluatedProperties": false
+    },
+    "tone": {
+      "type": "object",
+      "required": ["id", "tone", "mark", "audio_key", "tts_text", "example_word"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "tone": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "mark": { "type": "string", "maxLength": 1 },
+        "audio_key": { "$ref": "common.schema.json#/$defs/assetKey" },
+        "tts_text": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "example_word": { "type": "string", "minLength": 1, "maxLength": 8 }
+      },
+      "unevaluatedProperties": false
+    },
+    "compound": {
+      "type": "object",
+      "required": ["id", "text", "parts", "audio_key", "tts_text", "example_word"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "text": { "type": "string", "minLength": 2, "maxLength": 3 },
+        "parts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        },
+        "audio_key": { "$ref": "common.schema.json#/$defs/assetKey" },
+        "tts_text": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "example_word": { "type": "string", "minLength": 1, "maxLength": 8 }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}
