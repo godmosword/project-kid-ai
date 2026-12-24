@@ -23,11 +23,12 @@ enum Theme {
     }
     static let islandNames = ["符號認讀", "聲調結合", "拼讀練習", "聽音闖關"]
 
-    /// 兒童可點物件最小 60pt、選項卡最小 140pt。
+    /// 兒童可點物件最小 60pt、選項卡最小 140pt。注音符號用更大的字級。
     static let touch: CGFloat = 60
     static let optionCard: CGFloat = 140
     static let cardRadius: CGFloat = 20
     static let buttonRadius: CGFloat = 28
+    static let zhuyinCard: CGFloat = 96
 }
 
 extension Color {

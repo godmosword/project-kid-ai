@@ -3,18 +3,18 @@
 生效日期：＜上架日期＞
 適用範圍：KidsAI 0.1 起、直到本政策下次更新前的所有版本
 
-KidsAI 由＜開發者名稱＞開發與提供（以下稱「我們」），是給 6–8 歲孩子玩的 App（5 歲的孩子可以在大人陪伴下一起玩），讓孩子認識「AI 會猜、會錯、可以被教」。我們把這個 App 設計成不收集任何資料。
+KidsAI 由＜開發者名稱＞開發與提供（以下稱「我們」），是給 3–8 歲孩子的注音學習 App。我們把這個 App 設計成不收集任何個人資料。
 
 ## 我們收集什麼
 
-**App 本身什麼都不收集。** KidsAI 不收集、不儲存、不分享任何個人資料或使用資料，包括孩子或家長的姓名、聲音、照片、位置、聯絡資訊、裝置識別碼，也不收集孩子在 App 裡選了什麼、玩了多久。
+**App 本身不收集個人資料。** KidsAI 不收集、不分享孩子或家長的姓名、年齡、聲音、照片、位置、聯絡資訊或裝置識別碼。
 
 ## App 怎麼運作
 
-- **不連網。** 所有關卡、圖片和文字都內建在 App 裡，App 不會連到網路，也不會把任何東西傳出裝置。
-- **進度不保存。** 孩子玩到哪一關、解鎖了哪些島，只暫時記在 App 執行中的記憶體裡，App 不會把它存進裝置。從多工畫面把 App 滑掉、裝置重新開機，或系統在背景把 App 關掉時，進度就會清除，下次從頭開始；只是切到別的 App 再回來，通常還能接著玩。
-- **旁白是裝置內建的語音。** 旁白由 Apple 裝置內建的語音合成在裝置上念出來（不是真人錄音），不需要網路。
-- **不會聽孩子說話。** 孩子跟著旁白「一起說」時，App 不會聽、也不會錄音。App 不使用麥克風、相機、照片、定位或通訊錄，所以不會要求這些權限。
+- **不連網。** 所有關卡、文字和發音都在裝置上完成，App 不會連到網路，也不會把任何東西傳出裝置。
+- **學習進度只存在這台裝置。** 完成了哪些課、得到幾顆星、解鎖到哪一級，只寫在這台裝置的本機儲存（UserDefaults）裡，用來讓孩子下次接著玩。這些紀錄只有課程編號、星星和完成狀態，沒有姓名或年齡。刪除 App 時，這些進度會一起從裝置移除。
+- **發音是裝置內建的語音。** 注音與旁白由 Apple 裝置內建的語音合成在裝置上念出來（不是真人錄音），不需要網路。之後若改用 App 內預錄音檔，也同樣不連網。
+- **不會聽孩子說話。** App 不使用麥克風、相機、照片、定位或通訊錄，所以不會要求這些權限。
 
 ## 沒有其他公司的程式
 
@@ -26,7 +26,7 @@ Apple 會提供我們 App Store 下載次數等彙總統計。如果家長在裝
 
 ## 兒童隱私
 
-KidsAI 是為兒童設計的 App。因為 App 不收集任何資料，所以沒有孩子的資料可以查閱、更正、匯出或刪除。刪除 App 時，App 會從裝置移除；KidsAI 不存遊戲進度或任何孩子的資料，所以 iCloud 或電腦備份裡也沒有這些資料。
+KidsAI 是為兒童設計的 App。App 不收集孩子的個人資料，因此沒有可供查閱、更正或匯出的個人檔案。家長若要清除學習進度，刪除 App 即可。
 
 ## 政策變更
 
@@ -43,18 +43,18 @@ KidsAI 是為兒童設計的 App。因為 App 不收集任何資料，所以沒�
 Effective date: <release date>
 Applies to: KidsAI 0.1 and all later versions until this policy is next updated
 
-KidsAI is developed and provided by <developer name> ("we"). It is an app for children aged 6–8 (5-year-olds can play together with an adult) that helps them understand that "AI guesses, can be wrong, and can be taught." We designed the app to collect no data at all.
+KidsAI is developed and provided by <developer name> ("we"). It is a Zhuyin learning app for children aged 3–8. We designed the app so that it does not collect personal data.
 
 ## What we collect
 
-**The app itself collects nothing.** KidsAI does not collect, store, or share any personal data or usage data. This includes names, voices, photos, location, contact information, and device identifiers of children or parents. We also do not collect what children choose in the app or how long they play.
+**The app itself does not collect personal data.** KidsAI does not collect or share names, ages, voices, photos, location, contact information, or device identifiers of children or parents.
 
 ## How the app works
 
-- **No internet.** All levels, pictures, and text are built into the app. The app never connects to the internet and never sends anything off the device.
-- **Progress is not saved.** A child's current level and unlocked islands exist only in the app's memory while it is running; the app never stores them on the device. Progress is cleared when the app is swiped away in the app switcher, when the device restarts, or when the system closes the app in the background, and the child starts over next time. Switching to another app and coming back usually keeps the progress.
-- **Narration uses the device's built-in voice.** Narration is spoken by the speech synthesis built into Apple devices, on the device itself (it is not a recorded human voice), without the internet.
-- **The app does not listen to children.** When children "say it together" with the narration, the app does not listen or record. The app does not use the microphone, camera, photos, location, or contacts, so it never asks for these permissions.
+- **No internet.** All lessons, text, and pronunciation stay on the device. The app never connects to the internet and never sends anything off the device.
+- **Learning progress stays on this device.** Completed lessons, stars, and unlocked levels are stored only on this device (UserDefaults) so a child can continue later. These records contain lesson IDs, stars, and completion state only—no names or ages. Deleting the app removes this progress from the device.
+- **Pronunciation uses the device's built-in voice.** Zhuyin and narration are spoken by the speech synthesis built into Apple devices, on the device itself (not a recorded human voice), without the internet. Bundled audio files, if added later, also stay on the device.
+- **The app does not listen to children.** The app does not use the microphone, camera, photos, location, or contacts, so it never asks for these permissions.
 
 ## No code from other companies
 
@@ -66,7 +66,7 @@ Apple provides us with aggregate App Store statistics such as download counts. I
 
 ## Children's privacy
 
-KidsAI is made for children. Because the app collects no data, there is no child data to review, correct, export, or delete. Deleting the app removes it from the device. KidsAI does not store game progress or any child's data, so iCloud or computer backups contain none of it either.
+KidsAI is made for children. Because the app does not collect children's personal data, there is no personal profile to review, correct, or export. A parent can clear learning progress by deleting the app.
 
 ## Changes to this policy
 

@@ -159,8 +159,11 @@ enum ContractCheck {
         case .group(let groups, let assignments):
             guard Set(assignments.keys) == items, Set(assignments.values).isSubset(of: groups.map(\.id)) else { throw fail("\(beatID) 的分組不完整") }
         case .order(let correct, let alternatives):
-            for order in [correct] + alternatives where order.count != items.count || Set(order) != items {
-                throw fail("\(beatID) 的順序必須剛好包含每張卡各一次")
+            // 注音拼讀可以有留在卡片區的干擾卡：正解必須是卡片的子集，且每張正解卡只出現一次。
+            for order in [correct] + alternatives {
+                guard order.count >= 2, Set(order).count == order.count, Set(order).isSubset(of: items) else {
+                    throw fail("\(beatID) 的順序必須是現有卡片、而且不重複")
+                }
             }
             guard Set(([correct] + alternatives).map { $0.joined(separator: "|") }).count == alternatives.count + 1 else {
                 throw fail("\(beatID) 重複列出同一個順序")

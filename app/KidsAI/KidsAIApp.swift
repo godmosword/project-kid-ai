@@ -21,8 +21,10 @@ struct RootView: View {
     var body: some View {
         if let error = model.loadError {
             ContentUnavailableView("內容載入失敗（請大人處理）", systemImage: "exclamationmark.triangle", description: Text(error))
+        } else if let store = model.lessonStore {
+            LessonView(store: store, onFinish: model.finishLesson, onExit: model.closeLevel)
         } else if let level = model.activeLevel {
-            LevelPreviewView(model: model, level: level)
+            LessonListView(model: model, level: level)
         } else {
             MapView(model: model)
         }

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Verify KidsAI
 
-KidsAI 是給 5–8 歲孩子的 SwiftUI iOS App（單元 1–4，地圖 → 單元 → 貼紙）。這個 skill 用 `control-kidsai` 在**專用模擬器**上操作它並留下證據。證據會公開，**永遠不得有兒童資料**。
+KidsAI 是給 3–8 歲孩子的 SwiftUI 注音學習 App（地圖 → L1–L4 課堂）。這個 skill 用 `control-kidsai` 在**專用模擬器**上操作它並留下證據。證據會公開，**永遠不得有兒童資料**。
 
 `control-kidsai --help` 列出所有命令、旗標和範例；每個命令輸出 JSON，失敗時附 `fix`（修法）與固定的結束碼：0 成功｜2 用法錯｜3 環境不對｜4 拒絕危險操作｜5 外部命令失敗｜6 證據不合格｜7 舊 build。
 
@@ -61,7 +61,7 @@ $C build --for-testing && $C install && $C doctor      # doctor 的 ui-tests 要
 $C drive --flow sandbox-pick-and-react                 # 只跑、不截圖：回報通過或失敗（連跑 3 次抓不穩定）
 ```
 
-可用的流程（23 條）：`map-to-unit1`、`say-together`、`sandbox-pick-and-react`、`drag-tap-to-place`、`story-branch`、`sticker`、`choice-answer`、`sandbox-graded`、`hold-to-exit`、`background-resume`、`sandbox-compare`、`drag-group`、`choice-reveal`、`sandbox-open`、`story-ending`、`review-answer`、`drag-order`、`choice-box`、`sandbox-ritual`、`sandbox-breakfast`、`sandbox-animal`、`story-hint-bag`、`story-hint-bath`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
+可用的流程：`map-to-unit1`、`hold-to-exit`、`listen-pick`、`tone-pick`、`drag-order`、`progress-persist`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
 
 **2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開）、`$C launch --unit/--beat/--unlock-all/--events`。**不得**用 `--events` 或 `--beat` 冒充點擊的證明：它們跳過了孩子實際的操作。
 

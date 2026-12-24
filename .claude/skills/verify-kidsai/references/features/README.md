@@ -18,31 +18,50 @@
 | identifier | 元素 | 何時存在 |
 |---|---|---|
 | `map.island.<0-3>` | 地圖的 L1–L4 關卡區 | 地圖 |
-| `level.preview` | 關卡外框 | 進入某一級之後 |
-| `unit.exit` | 頂列的 X（長按離開） | 關卡外框 |
+| `level.lessons` | 某一級的課程列表 | 進入某一級之後 |
+| `lesson.<n>` | 課程列表的第 n 課 | 課程列表 |
+| `symbol.card` | L1 認讀卡 | 認讀活動 |
+| `listen.play` | 再聽一次 | 聽選／聲調 |
+| `option.<id>` | 聽選或聲調選項 | 聽選／聲調 |
+| `drag.card.<id>` | 拖曳卡 | 拼讀／配對／分組 |
+| `drag.target.<id>` | 拖曳目標格 | 拼讀／配對／分組 |
+| `unit.next` | 下一個／完成 | 該活動可前進時 |
+| `unit.backToMap` | 完成頁回地圖 | 一課完成後 |
+| `lesson.celebrate` | 完成慶祝頁 | 一課完成後 |
+| `unit.exit` | 頂列的 X（長按離開） | 課程列表與課堂 |
 
 ## Full sweep
 
 | 功能 | 進入點 | 怎麼證明 |
 |---|---|---|
 | [map](./map.md) | `app-launch`：從主畫面打開 App → 地圖 | 可證明：`launch` |
-| map | `tap-level`：點 L1 進關卡外框 | 可證明：`record --flow map-to-unit1` |
+| map | `tap-level`：點 L1 進課程與認讀卡 | 可證明：`record --flow map-to-unit1` |
 | map | `hold-to-exit`：長按 X 回地圖 | 可證明：`record --flow hold-to-exit` |
-| [unit-flow](./unit-flow.md) | 真正的題目流程 | needs-flow（題目畫面留到後續 PR） |
-| [choice-question](./choice-question.md) | 聽音選注音 | needs-flow |
-| [drag](./drag.md) | 拖曳拼讀 | needs-flow |
-| [review-and-sticker](./review-and-sticker.md) | 關卡完成頁 | needs-flow |
+| [listen-pick](./listen-pick.md) | 聽音選注音 | 可證明：`record --flow listen-pick` |
+| [tone](./tone.md) | 聲調聽辨 | 可證明：`record --flow tone-pick` |
+| [spell-drag](./spell-drag.md) | 拖曳拼讀 | 可證明：`record --flow drag-order` |
+| [progress](./progress.md) | 完成一課後進度留在列表 | 可證明：`record --flow progress-persist` |
+| [unit-flow](./unit-flow.md) | 課堂共通流程 | 可證明：`map-to-unit1`、`hold-to-exit` |
+| [choice-question](./choice-question.md) | 聽音選注音 | 可證明：`listen-pick` |
+| [drag](./drag.md) | 拖曳拼讀 | 可證明：`drag-order` |
+| [review-and-sticker](./review-and-sticker.md) | 完成慶祝頁 | 可證明：`progress-persist` |
 | [system-states](./system-states.md) | 進背景遮罩 | needs-flow |
 | [observer-menu](./observer-menu.md) | 觀察員選單 | verified-unreachable（需要人手） |
+| [zhuyin-map](./zhuyin-map.md) | 地圖星星與解鎖 | 可證明：`progress-persist` |
 
 舊的 sandbox、story、say-together 功能已移除。
 
 ## Features
 
-- [地圖](./map.md)：打開 App、L1–L4、鎖。
-- [單元共通流程](./unit-flow.md)：關卡外框與長按離開。
-- [選擇題](./choice-question.md)：之後的聽音選注音。
-- [拖曳](./drag.md)：之後的拼讀拖曳。
-- [回顧與完成](./review-and-sticker.md)：之後的關卡完成頁。
+- [地圖](./map.md)：打開 App、L1–L4、鎖與星星。
+- [注音地圖](./zhuyin-map.md)：分級解鎖與完成進度。
+- [單元共通流程](./unit-flow.md)：課程列表、課堂與長按離開。
+- [聽音選注音](./listen-pick.md)：聽音選符號或詞彙。
+- [聲調](./tone.md)：四聲與輕聲。
+- [拖曳拼讀](./spell-drag.md)：二拼／三拼。
+- [選擇題](./choice-question.md)：聽選畫面。
+- [拖曳](./drag.md)：三模式拖曳。
+- [回顧與完成](./review-and-sticker.md)：完成慶祝頁。
+- [進度](./progress.md)：本機保存。
 - [系統狀態](./system-states.md)：進背景遮罩。
 - [觀察員選單](./observer-menu.md)：Debug 限定工具。
