@@ -135,8 +135,7 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
     static func voice(for role: VoiceRole) -> (rate: Float, pitch: Float) {
         switch role {
         case .narrator: (0.42, 1.0)
-        case .aiPersona: (0.45, 1.28)
-        case .readAlong: (0.38, 1.0)
+        case .pronunciation: (0.38, 1.0)
         case .sound(let key): soundVoices[key] ?? (0.44, 0.9)
         }
     }

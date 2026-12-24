@@ -1,72 +1,32 @@
+import SwiftUI
 import UIKit
 
 /// 正式美術資源的中央清單與唯一載入點（Asset Catalog）。
 ///
-/// 分批遷移（docs/art/next-stage-plan.md 的 D3／D5）：
-/// - `Content.migrated`：已核准、已放進 `app/KidsAI/Assets.xcassets` 的內容 key；只有這些 key 會去讀正式圖。
-/// - `Content.pending`：還沒定稿、畫面上仍是 `PlaceholderArt` 暫代圖的內容 key。
-///
-/// 兩份加起來必須剛好等於 `content/units/` 用到的 `image` key（`AssetCatalogTests.swift` 會比對），
-/// 所以沒列進來的 key 和拼錯的名字都不會自動放行；已遷移但 bundle 裡解不出來的 key 會讓測試失敗。
-///
-/// 例外：`roleRenderedContentKeys`（AI 卡）由共用角色渲染畫，不經 `ArtView` 的通用讀圖。
-///
-/// 單元 1 的 13 個內容 key 已遷移（P4）；其他 22 個仍待製作。角色圖（P2，D1 核准的點點、猜猜帽正面）在 `runtime`。
+/// M1 注音課程先用大字注音卡，還沒有例字圖；清單先留空，之後補圖時再列入。
+/// `migrated` ＋ `pending` 必須剛好等於課程 JSON 用到的 `image` key（`AssetCatalogTests.swift` 會比對）。
 enum ArtResources {
     /// 內容 JSON（`image` 欄位）用到的 key。
     enum Content {
         /// 已核准並遷移到 Asset Catalog 的 key。
-        ///
-        /// 遷移某個 key 時要一起檢查 `PlaceholderArt.widthScale`：正式圖若把「相對大小」畫在共用畫布裡
-        /// （單元 2 的三張貓、單元 3 的兩顆蘋果），該 key 的倍率要改成 1，否則會再乘一次。
-        static let migrated: Set<String> = [
-            // 單元 1 認識島（13；img_card_ai 由 GuessHat 渲染，留在 pending）— D3，Michael 2026-10-03 核准
-            "img_card_family", "img_card_toy",
-            "img_box_peek_cat_ear",
-            "img_box_reveal_cat", "img_box_reveal_car", "img_box_reveal_banana",
-            "img_slot_weather", "img_slot_breakfast", "img_slot_animal",
-            "img_hint_bed", "img_hint_bag", "img_hint_bath",
-            "img_sticker_can_guess",
-        ]
+        static let migrated: Set<String> = []
 
-        /// 還沒定稿、暫時用暫代圖的 key。D5 收尾後這份要清空。
-        static let pending: Set<String> = [
-            // 單元 1 認識島：AI 卡由共用角色渲染（GuessHat），沒有獨立圖檔
-            "img_card_ai",
-            // 單元 2 提問島（8）
-            "img_u2_bear", "img_u2_rabbit", "img_u2_cup_star", "img_u2_place_table",
-            "img_u2_wish_cat", "img_u2_guess_cat_clear", "img_u2_guess_cat_vague",
-            "img_sticker_say_clear",
-            // 單元 3 檢查島（6）
-            "img_u3_apple_plain", "img_u3_apple_glasses",
-            "img_u3_card_dog", "img_u3_card_night", "img_u3_card_car",
-            "img_sticker_detective",
-            // 單元 4 創作島（7）
-            "img_u4_car_go_out", "img_u4_rain", "img_u4_car_umbrella",
-            "img_u4_world_cars", "img_u4_world_animals", "img_u4_world_picnic",
-            "img_sticker_director",
-        ]
+        /// 還沒定稿、暫時用中性色塊的 key。
+        static let pending: Set<String> = []
 
         /// 內容用到的全部 key（已遷移＋待製作）。
         static let all: Set<String> = migrated.union(pending)
     }
 
-    /// 不在內容 JSON 裡、執行期才會用到的圖：角色（P2）、地圖（P3）。
-    /// 列進來的 key 和 `Content.migrated` 受同一套 bundle 解碼檢查。設定圖與表情 sheet 是製作參考，不放進這份清單。
-    static let runtime: Set<String> = [CharacterArt.dianDian, CharacterArt.guessHat]
+    /// 不在內容 JSON 裡、執行期才會用到的圖。
+    static let runtime: Set<String> = []
 
-    /// 由共用角色渲染負責的內容 key，不走 `ArtView` 的通用讀圖路徑。
-    ///
-    /// `img_card_ai` 畫的是猜猜帽：帽上的「AI」牌文字與無障礙標籤（「猜猜帽，AI」）是 App 畫上去的（`GuessHat`），
-    /// 正式圖只是角色來源。如果讓它走通用讀圖，P2 一放進角色圖，畫面就變成一張沒有 AI 牌文字的原圖。
-    /// 所以這些 key 即使進了 `Content.migrated`（為了受 bundle 解碼檢查），畫面仍然交給角色渲染；
-    /// P2 要改的是 `Characters.swift` 的共用角色渲染，不是這個分支。
-    static let roleRenderedContentKeys: Set<String> = ["img_card_ai"]
+    /// 由共用角色渲染負責的內容 key。注音版沒有角色渲染。
+    static let roleRenderedContentKeys: Set<String> = []
 
     static func isRoleRendered(_ key: String) -> Bool { roleRenderedContentKeys.contains(key) }
 
     /// 這個內容 key 是否由 `ArtView` 直接讀正式圖：已遷移、而且不是角色渲染的 key。
-    /// `migrated` 可注入，測試才能證明「就算 AI 卡被遷移，也不會走通用讀圖」。
     static func usesGenericImage(_ key: String, migrated: Set<String> = Content.migrated) -> Bool {
         migrated.contains(key) && !isRoleRendered(key)
     }
@@ -74,6 +34,45 @@ enum ArtResources {
     /// 從 Asset Catalog 取圖；查不到就是 `nil`，由呼叫端決定退路（不顯示空白、也不顯示 key）。
     static func image(named key: String, in bundle: Bundle = .main) -> UIImage? {
         UIImage(named: key, in: bundle, compatibleWith: nil)
+    }
+}
+
+/// 顯示一個素材：已遷移的 key 讀 Asset Catalog 的正式圖；找不到就畫中性色塊。
+/// 有 `label` 時是一個無障礙元素；沒有就交給外層（例如選項卡）的標籤。
+struct ArtView: View {
+    let key: String?
+    var size: CGFloat = 72
+    var label: String?
+
+    var body: some View {
+        if let label {
+            art.accessibilityElement().accessibilityLabel(label).accessibilityAddTraits(.isImage)
+        } else {
+            art.accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder private var art: some View {
+        if let image = genericImage {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .clipShape(RoundedRectangle(cornerRadius: ArtView.isOpaque(image) ? 12 : 0))
+                .frame(width: size, height: size)
+        } else {
+            RoundedRectangle(cornerRadius: 12).fill(Theme.neutralRetry).frame(width: size, height: size)
+        }
+    }
+
+    private var genericImage: UIImage? {
+        guard let key, ArtResources.usesGenericImage(key) else { return nil }
+        return ArtResources.image(named: key)
+    }
+
+    /// 圖沒有透明度（整張都有底色）。
+    static func isOpaque(_ image: UIImage) -> Bool {
+        guard let alpha = image.cgImage?.alphaInfo else { return false }
+        return alpha == .none || alpha == .noneSkipFirst || alpha == .noneSkipLast
     }
 }
 

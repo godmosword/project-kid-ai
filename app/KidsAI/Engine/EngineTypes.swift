@@ -1,14 +1,13 @@
 import Foundation
 
-/// 誰在說（決定語速、音高與顯示在哪個角色的框裡）。
+/// 誰在說（決定語速、音高）。
 enum VoiceRole: Equatable, Sendable {
-    case narrator          // 點點
-    case aiPersona         // 猜猜帽
-    case readAlong         // 一起說：較慢的目標句
-    case sound(key: String) // 第 1 關的聲音（暫以語音念 sound_script）
+    case narrator
+    case pronunciation
+    case sound(key: String)
 }
 
-/// 一句要念的話。`highlight` 是念這句時要標出的選項 id；`pauseBefore` 讓孩子準備（一起說）。
+/// 一句要念的話。`highlight` 是念這句時要標出的選項 id。
 struct SpeechLine: Equatable, Sendable {
     let text: String
     let role: VoiceRole
@@ -20,17 +19,11 @@ struct SpeechLine: Equatable, Sendable {
 enum EngineEvent: Equatable, Sendable {
     case next
     case select(String)
-    case sayTogether
-    case pickCard(String)
-    case react(String)
-    case chooseStory(String)
-    // 拖曳（點和拖用同一組事件）
     case dragSelect(String)
     case dragPlace(item: String, target: String)
     case dragReturn(String)
     case dragTapTarget(String)
     case dragCheck
-    /// 選起的卡太久沒動作：自動放下選取（不移動任何卡）。
     case dragDeselect
 }
 
@@ -44,34 +37,6 @@ struct QuestionState: Equatable, Sendable {
     var attempts: Int = 0
     var disabled: Set<String> = []
     var outcome: AnswerOutcome?
-}
-
-/// 一個主題裡已經玩過的卡（單元 2 的「兩張卡都玩」，D37）。
-struct PlayedCard: Equatable, Sendable {
-    let choiceID: String
-    let guesses: [Guess]
-    let reaction: String?
-}
-
-enum GradedOutcome: Equatable, Sendable {
-    case success
-    case revealed(correct: String)
-}
-
-struct SandboxState: Equatable, Sendable {
-    var slotIndex: Int = 0
-    var choiceID: String?
-    var guesses: [Guess] = []
-    var reaction: String?
-    var closing = false
-    /// 同一主題先前玩過的卡；換主題清空。
-    var played: [PlayedCard] = []
-    /// 有對錯的沙盒：每張卡各自計次，換卡歸零。
-    var attempts = 0
-    var disabled: Set<String> = []
-    /// 按「我不確定」的次數：第一次不算答錯，第二次直接揭曉（D40）。
-    var unsureTaps = 0
-    var graded: GradedOutcome?
 }
 
 /// 拖曳的目標：配對的空格、分組的組、排序的第幾格。
@@ -103,17 +68,9 @@ struct DragState: Equatable, Sendable {
 }
 
 enum Phase: Equatable, Sendable {
-    case lines                 // 開場、儀式
+    case lines
     case question(QuestionState)
-    case sayTogether(done: Bool)
-    case sandbox(SandboxState)
     case drag(DragState)
-    case story(nodeID: String)
     case sticker
     case finished
-}
-
-enum EngineText {
-    /// schema 規定 unsure 要「顯示並念出我不確定」；這是引擎唯一寫死的文案。
-    static let unsure = "我不確定"
 }

@@ -165,6 +165,26 @@ struct OptionGrid<Card: View>: View {
     }
 }
 
+/// 一句話顯示在旁白框裡。角色圖已移除，只保留文字與說話中的外框。
+struct SpeechBubble: View {
+    let text: String
+    var isSpeaking = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        Text(text)
+            .font(.title2.weight(.semibold))
+            .foregroundStyle(Theme.ink)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
+            .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius)
+                .stroke(Theme.action, lineWidth: isSpeaking ? 4 : 1.5))
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: isSpeaking)
+            .accessibilityElement(children: .combine)
+    }
+}
+
 /// 60pt 的小圖示按鈕（🔊、重聽等）。
 struct IconButton: View {
     let systemImage: String

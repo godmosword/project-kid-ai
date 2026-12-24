@@ -1,0 +1,190 @@
+{
+  "kind": "zhuyin_level",
+  "schema_version": "1.0.0",
+  "level": 2,
+  "level_id": "lvl2_tones",
+  "title": "聲調與結合韻",
+  "unlock_requires": [
+    "lvl1_symbols"
+  ],
+  "lessons": [
+    {
+      "id": "lvl2_lesson_01",
+      "title": "四聲與輕聲",
+      "required": true,
+      "activities": [
+        {
+          "type": "tone_pick",
+          "id": "act_tone_1",
+          "audio": {
+            "kind": "tone",
+            "id": "tone_1"
+          },
+          "options": [
+            "tone_1",
+            "tone_2",
+            "tone_3",
+            "tone_4",
+            "tone_5"
+          ],
+          "answer": "tone_1"
+        },
+        {
+          "type": "tone_pick",
+          "id": "act_tone_2",
+          "audio": {
+            "kind": "tone",
+            "id": "tone_2"
+          },
+          "options": [
+            "tone_1",
+            "tone_2",
+            "tone_3",
+            "tone_4",
+            "tone_5"
+          ],
+          "answer": "tone_2"
+        },
+        {
+          "type": "tone_pick",
+          "id": "act_tone_3",
+          "audio": {
+            "kind": "tone",
+            "id": "tone_3"
+          },
+          "options": [
+            "tone_1",
+            "tone_2",
+            "tone_3",
+            "tone_4",
+            "tone_5"
+          ],
+          "answer": "tone_3"
+        },
+        {
+          "type": "tone_pick",
+          "id": "act_tone_4",
+          "audio": {
+            "kind": "tone",
+            "id": "tone_4"
+          },
+          "options": [
+            "tone_1",
+            "tone_2",
+            "tone_3",
+            "tone_4",
+            "tone_5"
+          ],
+          "answer": "tone_4"
+        },
+        {
+          "type": "tone_pick",
+          "id": "act_tone_5",
+          "audio": {
+            "kind": "tone",
+            "id": "tone_5"
+          },
+          "options": [
+            "tone_1",
+            "tone_2",
+            "tone_3",
+            "tone_4",
+            "tone_5"
+          ],
+          "answer": "tone_5"
+        }
+      ]
+    },
+    {
+      "id": "lvl2_lesson_02",
+      "title": "結合韻聽辨",
+      "required": true,
+      "activities": [
+        {
+          "type": "listen_pick",
+          "id": "act_pick_cmp_ia",
+          "audio": {
+            "kind": "compound",
+            "id": "cmp_ia"
+          },
+          "options": [
+            "cmp_ia",
+            "cmp_io",
+            "cmp_ie"
+          ],
+          "answer": "cmp_ia"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_cmp_io",
+          "audio": {
+            "kind": "compound",
+            "id": "cmp_io"
+          },
+          "options": [
+            "cmp_io",
+            "cmp_ie",
+            "cmp_iao"
+          ],
+          "answer": "cmp_io"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_cmp_ie",
+          "audio": {
+            "kind": "compound",
+            "id": "cmp_ie"
+          },
+          "options": [
+            "cmp_ie",
+            "cmp_iao",
+            "cmp_iou"
+          ],
+          "answer": "cmp_ie"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_cmp_iao",
+          "audio": {
+            "kind": "compound",
+            "id": "cmp_iao"
+          },
+          "options": [
+            "cmp_iao",
+            "cmp_iou",
+            "cmp_ian"
+          ],
+          "answer": "cmp_iao"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_cmp_iou",
+          "audio": {
+            "kind": "compound",
+            "id": "cmp_iou"
+          },
+          "options": [
+            "cmp_iou",
+            "cmp_ian",
+            "cmp_in"
+          ],
+          "answer": "cmp_iou"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_cmp_ian",
+          "audio": {
+            "kind": "compound",
+            "id": "cmp_ian"
+          },
+          "options": [
+            "cmp_ian",
+            "cmp_in",
+            "cmp_iang"
+          ],
+          "answer": "cmp_ian"
+        }
+      ]
+    }
+  ]
+}

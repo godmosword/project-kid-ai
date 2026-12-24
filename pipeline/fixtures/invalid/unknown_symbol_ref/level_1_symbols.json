@@ -1,0 +1,442 @@
+{
+  "kind": "zhuyin_level",
+  "schema_version": "1.0.0",
+  "level": 1,
+  "level_id": "lvl1_symbols",
+  "title": "基礎符號認讀",
+  "unlock_requires": [],
+  "lessons": [
+    {
+      "id": "lvl1_lesson_01",
+      "title": "ㄅㄆㄇㄈ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_b",
+          "symbol_id": "sym_missing",
+          "prompt": "這是ㄅ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_p",
+          "symbol_id": "sym_p",
+          "prompt": "這是ㄆ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_m",
+          "symbol_id": "sym_m",
+          "prompt": "這是ㄇ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_f",
+          "symbol_id": "sym_f",
+          "prompt": "這是ㄈ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_b",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_b"
+          },
+          "options": [
+            "sym_b",
+            "sym_p",
+            "sym_m"
+          ],
+          "answer": "sym_b"
+        }
+      ]
+    },
+    {
+      "id": "lvl1_lesson_02",
+      "title": "ㄉㄊㄋㄌ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_d",
+          "symbol_id": "sym_d",
+          "prompt": "這是ㄉ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_t",
+          "symbol_id": "sym_t",
+          "prompt": "這是ㄊ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_n",
+          "symbol_id": "sym_n",
+          "prompt": "這是ㄋ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_l",
+          "symbol_id": "sym_l",
+          "prompt": "這是ㄌ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_d",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_d"
+          },
+          "options": [
+            "sym_d",
+            "sym_t",
+            "sym_n"
+          ],
+          "answer": "sym_d"
+        }
+      ]
+    },
+    {
+      "id": "lvl1_lesson_03",
+      "title": "ㄍㄎㄏ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_g",
+          "symbol_id": "sym_g",
+          "prompt": "這是ㄍ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_k",
+          "symbol_id": "sym_k",
+          "prompt": "這是ㄎ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_h",
+          "symbol_id": "sym_h",
+          "prompt": "這是ㄏ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_g",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_g"
+          },
+          "options": [
+            "sym_g",
+            "sym_k",
+            "sym_h"
+          ],
+          "answer": "sym_g"
+        }
+      ]
+    },
+    {
+      "id": "lvl1_lesson_04",
+      "title": "ㄐㄑㄒ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_j",
+          "symbol_id": "sym_j",
+          "prompt": "這是ㄐ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_q",
+          "symbol_id": "sym_q",
+          "prompt": "這是ㄑ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_x",
+          "symbol_id": "sym_x",
+          "prompt": "這是ㄒ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_j",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_j"
+          },
+          "options": [
+            "sym_j",
+            "sym_q",
+            "sym_x"
+          ],
+          "answer": "sym_j"
+        }
+      ]
+    },
+    {
+      "id": "lvl1_lesson_05",
+      "title": "ㄓㄔㄕㄖ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_zh",
+          "symbol_id": "sym_zh",
+          "prompt": "這是ㄓ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_ch",
+          "symbol_id": "sym_ch",
+          "prompt": "這是ㄔ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_sh",
+          "symbol_id": "sym_sh",
+          "prompt": "這是ㄕ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_r",
+          "symbol_id": "sym_r",
+          "prompt": "這是ㄖ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_zh",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_zh"
+          },
+          "options": [
+            "sym_zh",
+            "sym_ch",
+            "sym_sh"
+          ],
+          "answer": "sym_zh"
+        }
+      ]
+    },
+    {
+      "id": "lvl1_lesson_06",
+      "title": "ㄗㄘㄙ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_z",
+          "symbol_id": "sym_z",
+          "prompt": "這是ㄗ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_c",
+          "symbol_id": "sym_c",
+          "prompt": "這是ㄘ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_s",
+          "symbol_id": "sym_s",
+          "prompt": "這是ㄙ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_z",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_z"
+          },
+          "options": [
+            "sym_z",
+            "sym_c",
+            "sym_s"
+          ],
+          "answer": "sym_z"
+        }
+      ]
+    },
+    {
+      "id": "lvl1_lesson_07",
+      "title": "ㄧㄨㄩ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_i",
+          "symbol_id": "sym_i",
+          "prompt": "這是ㄧ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_u",
+          "symbol_id": "sym_u",
+          "prompt": "這是ㄨ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_iu",
+          "symbol_id": "sym_iu",
+          "prompt": "這是ㄩ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_i",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_i"
+          },
+          "options": [
+            "sym_i",
+            "sym_u",
+            "sym_iu"
+          ],
+          "answer": "sym_i"
+        }
+      ]
+    },
+    {
+      "id": "lvl1_lesson_08",
+      "title": "ㄚㄛㄜㄝ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_a",
+          "symbol_id": "sym_a",
+          "prompt": "這是ㄚ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_o",
+          "symbol_id": "sym_o",
+          "prompt": "這是ㄛ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_e",
+          "symbol_id": "sym_e",
+          "prompt": "這是ㄜ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_eh",
+          "symbol_id": "sym_eh",
+          "prompt": "這是ㄝ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_a",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_a"
+          },
+          "options": [
+            "sym_a",
+            "sym_o",
+            "sym_e"
+          ],
+          "answer": "sym_a"
+        }
+      ]
+    },
+    {
+      "id": "lvl1_lesson_09",
+      "title": "ㄞㄟㄠㄡ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_ai",
+          "symbol_id": "sym_ai",
+          "prompt": "這是ㄞ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_ei",
+          "symbol_id": "sym_ei",
+          "prompt": "這是ㄟ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_ao",
+          "symbol_id": "sym_ao",
+          "prompt": "這是ㄠ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_ou",
+          "symbol_id": "sym_ou",
+          "prompt": "這是ㄡ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_ai",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_ai"
+          },
+          "options": [
+            "sym_ai",
+            "sym_ei",
+            "sym_ao"
+          ],
+          "answer": "sym_ai"
+        }
+      ]
+    },
+    {
+      "id": "lvl1_lesson_10",
+      "title": "ㄢㄣㄤㄥㄦ",
+      "required": true,
+      "activities": [
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_an",
+          "symbol_id": "sym_an",
+          "prompt": "這是ㄢ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_en",
+          "symbol_id": "sym_en",
+          "prompt": "這是ㄣ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_ang",
+          "symbol_id": "sym_ang",
+          "prompt": "這是ㄤ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_eng",
+          "symbol_id": "sym_eng",
+          "prompt": "這是ㄥ"
+        },
+        {
+          "type": "symbol_card",
+          "id": "act_card_sym_er",
+          "symbol_id": "sym_er",
+          "prompt": "這是ㄦ"
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_pick_sym_an",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_an"
+          },
+          "options": [
+            "sym_an",
+            "sym_en",
+            "sym_ang"
+          ],
+          "answer": "sym_an"
+        }
+      ]
+    }
+  ]
+}

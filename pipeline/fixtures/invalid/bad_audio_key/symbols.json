@@ -1,0 +1,577 @@
+{
+  "kind": "zhuyin_symbols",
+  "schema_version": "1.0.0",
+  "symbols": [
+    {
+      "id": "sym_b",
+      "symbol": "ㄅ",
+      "group": "initial",
+      "audio_key": "Zhuyin-B",
+      "tts_text": "玻",
+      "example_word": "爸爸"
+    },
+    {
+      "id": "sym_p",
+      "symbol": "ㄆ",
+      "group": "initial",
+      "audio_key": "zhuyin_p",
+      "tts_text": "坡",
+      "example_word": "婆婆"
+    },
+    {
+      "id": "sym_m",
+      "symbol": "ㄇ",
+      "group": "initial",
+      "audio_key": "zhuyin_m",
+      "tts_text": "摸",
+      "example_word": "媽媽"
+    },
+    {
+      "id": "sym_f",
+      "symbol": "ㄈ",
+      "group": "initial",
+      "audio_key": "zhuyin_f",
+      "tts_text": "佛",
+      "example_word": "衣服"
+    },
+    {
+      "id": "sym_d",
+      "symbol": "ㄉ",
+      "group": "initial",
+      "audio_key": "zhuyin_d",
+      "tts_text": "得",
+      "example_word": "弟弟"
+    },
+    {
+      "id": "sym_t",
+      "symbol": "ㄊ",
+      "group": "initial",
+      "audio_key": "zhuyin_t",
+      "tts_text": "特",
+      "example_word": "兔子"
+    },
+    {
+      "id": "sym_n",
+      "symbol": "ㄋ",
+      "group": "initial",
+      "audio_key": "zhuyin_n",
+      "tts_text": "訥",
+      "example_word": "牛奶"
+    },
+    {
+      "id": "sym_l",
+      "symbol": "ㄌ",
+      "group": "initial",
+      "audio_key": "zhuyin_l",
+      "tts_text": "勒",
+      "example_word": "老師"
+    },
+    {
+      "id": "sym_g",
+      "symbol": "ㄍ",
+      "group": "initial",
+      "audio_key": "zhuyin_g",
+      "tts_text": "哥",
+      "example_word": "哥哥"
+    },
+    {
+      "id": "sym_k",
+      "symbol": "ㄎ",
+      "group": "initial",
+      "audio_key": "zhuyin_k",
+      "tts_text": "科",
+      "example_word": "口罩"
+    },
+    {
+      "id": "sym_h",
+      "symbol": "ㄏ",
+      "group": "initial",
+      "audio_key": "zhuyin_h",
+      "tts_text": "喝",
+      "example_word": "花朵"
+    },
+    {
+      "id": "sym_j",
+      "symbol": "ㄐ",
+      "group": "initial",
+      "audio_key": "zhuyin_j",
+      "tts_text": "基",
+      "example_word": "雞蛋"
+    },
+    {
+      "id": "sym_q",
+      "symbol": "ㄑ",
+      "group": "initial",
+      "audio_key": "zhuyin_q",
+      "tts_text": "欺",
+      "example_word": "氣球"
+    },
+    {
+      "id": "sym_x",
+      "symbol": "ㄒ",
+      "group": "initial",
+      "audio_key": "zhuyin_x",
+      "tts_text": "希",
+      "example_word": "西瓜"
+    },
+    {
+      "id": "sym_zh",
+      "symbol": "ㄓ",
+      "group": "initial",
+      "audio_key": "zhuyin_zh",
+      "tts_text": "知",
+      "example_word": "蜘蛛"
+    },
+    {
+      "id": "sym_ch",
+      "symbol": "ㄔ",
+      "group": "initial",
+      "audio_key": "zhuyin_ch",
+      "tts_text": "吃",
+      "example_word": "吃飯"
+    },
+    {
+      "id": "sym_sh",
+      "symbol": "ㄕ",
+      "group": "initial",
+      "audio_key": "zhuyin_sh",
+      "tts_text": "詩",
+      "example_word": "獅子"
+    },
+    {
+      "id": "sym_r",
+      "symbol": "ㄖ",
+      "group": "initial",
+      "audio_key": "zhuyin_r",
+      "tts_text": "日",
+      "example_word": "太陽"
+    },
+    {
+      "id": "sym_z",
+      "symbol": "ㄗ",
+      "group": "initial",
+      "audio_key": "zhuyin_z",
+      "tts_text": "資",
+      "example_word": "桌子"
+    },
+    {
+      "id": "sym_c",
+      "symbol": "ㄘ",
+      "group": "initial",
+      "audio_key": "zhuyin_c",
+      "tts_text": "雌",
+      "example_word": "刺蝟"
+    },
+    {
+      "id": "sym_s",
+      "symbol": "ㄙ",
+      "group": "initial",
+      "audio_key": "zhuyin_s",
+      "tts_text": "思",
+      "example_word": "松鼠"
+    },
+    {
+      "id": "sym_i",
+      "symbol": "ㄧ",
+      "group": "medial",
+      "audio_key": "zhuyin_i",
+      "tts_text": "衣",
+      "example_word": "衣服"
+    },
+    {
+      "id": "sym_u",
+      "symbol": "ㄨ",
+      "group": "medial",
+      "audio_key": "zhuyin_u",
+      "tts_text": "烏",
+      "example_word": "烏龜"
+    },
+    {
+      "id": "sym_iu",
+      "symbol": "ㄩ",
+      "group": "medial",
+      "audio_key": "zhuyin_iu",
+      "tts_text": "迂",
+      "example_word": "下雨"
+    },
+    {
+      "id": "sym_a",
+      "symbol": "ㄚ",
+      "group": "final",
+      "audio_key": "zhuyin_a",
+      "tts_text": "阿",
+      "example_word": "阿姨"
+    },
+    {
+      "id": "sym_o",
+      "symbol": "ㄛ",
+      "group": "final",
+      "audio_key": "zhuyin_o",
+      "tts_text": "喔",
+      "example_word": "公雞"
+    },
+    {
+      "id": "sym_e",
+      "symbol": "ㄜ",
+      "group": "final",
+      "audio_key": "zhuyin_e",
+      "tts_text": "鵝",
+      "example_word": "白鵝"
+    },
+    {
+      "id": "sym_eh",
+      "symbol": "ㄝ",
+      "group": "final",
+      "audio_key": "zhuyin_eh",
+      "tts_text": "耶",
+      "example_word": "椰子"
+    },
+    {
+      "id": "sym_ai",
+      "symbol": "ㄞ",
+      "group": "final",
+      "audio_key": "zhuyin_ai",
+      "tts_text": "哀",
+      "example_word": "愛心"
+    },
+    {
+      "id": "sym_ei",
+      "symbol": "ㄟ",
+      "group": "final",
+      "audio_key": "zhuyin_ei",
+      "tts_text": "欸",
+      "example_word": "杯子"
+    },
+    {
+      "id": "sym_ao",
+      "symbol": "ㄠ",
+      "group": "final",
+      "audio_key": "zhuyin_ao",
+      "tts_text": "熬",
+      "example_word": "蛋糕"
+    },
+    {
+      "id": "sym_ou",
+      "symbol": "ㄡ",
+      "group": "final",
+      "audio_key": "zhuyin_ou",
+      "tts_text": "歐",
+      "example_word": "歐洲"
+    },
+    {
+      "id": "sym_an",
+      "symbol": "ㄢ",
+      "group": "final",
+      "audio_key": "zhuyin_an",
+      "tts_text": "安",
+      "example_word": "安心"
+    },
+    {
+      "id": "sym_en",
+      "symbol": "ㄣ",
+      "group": "final",
+      "audio_key": "zhuyin_en",
+      "tts_text": "恩",
+      "example_word": "恩人"
+    },
+    {
+      "id": "sym_ang",
+      "symbol": "ㄤ",
+      "group": "final",
+      "audio_key": "zhuyin_ang",
+      "tts_text": "昂",
+      "example_word": "骯髒"
+    },
+    {
+      "id": "sym_eng",
+      "symbol": "ㄥ",
+      "group": "final",
+      "audio_key": "zhuyin_eng",
+      "tts_text": "鞥",
+      "example_word": "蜜蜂"
+    },
+    {
+      "id": "sym_er",
+      "symbol": "ㄦ",
+      "group": "final",
+      "audio_key": "zhuyin_er",
+      "tts_text": "兒",
+      "example_word": "耳朵"
+    }
+  ],
+  "tones": [
+    {
+      "id": "tone_1",
+      "tone": 1,
+      "mark": "",
+      "audio_key": "tone_1",
+      "tts_text": "媽",
+      "example_word": "媽媽"
+    },
+    {
+      "id": "tone_2",
+      "tone": 2,
+      "mark": "ˊ",
+      "audio_key": "tone_2",
+      "tts_text": "麻",
+      "example_word": "麻煩"
+    },
+    {
+      "id": "tone_3",
+      "tone": 3,
+      "mark": "ˇ",
+      "audio_key": "tone_3",
+      "tts_text": "馬",
+      "example_word": "馬車"
+    },
+    {
+      "id": "tone_4",
+      "tone": 4,
+      "mark": "ˋ",
+      "audio_key": "tone_4",
+      "tts_text": "罵",
+      "example_word": "罵人"
+    },
+    {
+      "id": "tone_5",
+      "tone": 5,
+      "mark": "˙",
+      "audio_key": "tone_neutral",
+      "tts_text": "嗎",
+      "example_word": "好嗎"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "cmp_ia",
+      "text": "ㄧㄚ",
+      "parts": [
+        "sym_i",
+        "sym_a"
+      ],
+      "audio_key": "zhuyin_ia",
+      "tts_text": "鴨",
+      "example_word": "鴨子"
+    },
+    {
+      "id": "cmp_io",
+      "text": "ㄧㄛ",
+      "parts": [
+        "sym_i",
+        "sym_o"
+      ],
+      "audio_key": "zhuyin_io",
+      "tts_text": "唷",
+      "example_word": "哎喲"
+    },
+    {
+      "id": "cmp_ie",
+      "text": "ㄧㄝ",
+      "parts": [
+        "sym_i",
+        "sym_eh"
+      ],
+      "audio_key": "zhuyin_ie",
+      "tts_text": "耶",
+      "example_word": "爺爺"
+    },
+    {
+      "id": "cmp_iao",
+      "text": "ㄧㄠ",
+      "parts": [
+        "sym_i",
+        "sym_ao"
+      ],
+      "audio_key": "zhuyin_iao",
+      "tts_text": "腰",
+      "example_word": "腰帶"
+    },
+    {
+      "id": "cmp_iou",
+      "text": "ㄧㄡ",
+      "parts": [
+        "sym_i",
+        "sym_ou"
+      ],
+      "audio_key": "zhuyin_iou",
+      "tts_text": "優",
+      "example_word": "優秀"
+    },
+    {
+      "id": "cmp_ian",
+      "text": "ㄧㄢ",
+      "parts": [
+        "sym_i",
+        "sym_an"
+      ],
+      "audio_key": "zhuyin_ian",
+      "tts_text": "煙",
+      "example_word": "香煙"
+    },
+    {
+      "id": "cmp_in",
+      "text": "ㄧㄣ",
+      "parts": [
+        "sym_i",
+        "sym_en"
+      ],
+      "audio_key": "zhuyin_in",
+      "tts_text": "因",
+      "example_word": "因為"
+    },
+    {
+      "id": "cmp_iang",
+      "text": "ㄧㄤ",
+      "parts": [
+        "sym_i",
+        "sym_ang"
+      ],
+      "audio_key": "zhuyin_iang",
+      "tts_text": "央",
+      "example_word": "中央"
+    },
+    {
+      "id": "cmp_ing",
+      "text": "ㄧㄥ",
+      "parts": [
+        "sym_i",
+        "sym_eng"
+      ],
+      "audio_key": "zhuyin_ing",
+      "tts_text": "英",
+      "example_word": "英雄"
+    },
+    {
+      "id": "cmp_ua",
+      "text": "ㄨㄚ",
+      "parts": [
+        "sym_u",
+        "sym_a"
+      ],
+      "audio_key": "zhuyin_ua",
+      "tts_text": "蛙",
+      "example_word": "青蛙"
+    },
+    {
+      "id": "cmp_uo",
+      "text": "ㄨㄛ",
+      "parts": [
+        "sym_u",
+        "sym_o"
+      ],
+      "audio_key": "zhuyin_uo",
+      "tts_text": "窩",
+      "example_word": "鳥窩"
+    },
+    {
+      "id": "cmp_uai",
+      "text": "ㄨㄞ",
+      "parts": [
+        "sym_u",
+        "sym_ai"
+      ],
+      "audio_key": "zhuyin_uai",
+      "tts_text": "歪",
+      "example_word": "歪斜"
+    },
+    {
+      "id": "cmp_uei",
+      "text": "ㄨㄟ",
+      "parts": [
+        "sym_u",
+        "sym_ei"
+      ],
+      "audio_key": "zhuyin_uei",
+      "tts_text": "威",
+      "example_word": "威風"
+    },
+    {
+      "id": "cmp_uan",
+      "text": "ㄨㄢ",
+      "parts": [
+        "sym_u",
+        "sym_an"
+      ],
+      "audio_key": "zhuyin_uan",
+      "tts_text": "彎",
+      "example_word": "彎腰"
+    },
+    {
+      "id": "cmp_uen",
+      "text": "ㄨㄣ",
+      "parts": [
+        "sym_u",
+        "sym_en"
+      ],
+      "audio_key": "zhuyin_uen",
+      "tts_text": "溫",
+      "example_word": "溫暖"
+    },
+    {
+      "id": "cmp_uang",
+      "text": "ㄨㄤ",
+      "parts": [
+        "sym_u",
+        "sym_ang"
+      ],
+      "audio_key": "zhuyin_uang",
+      "tts_text": "汪",
+      "example_word": "汪汪"
+    },
+    {
+      "id": "cmp_ueng",
+      "text": "ㄨㄥ",
+      "parts": [
+        "sym_u",
+        "sym_eng"
+      ],
+      "audio_key": "zhuyin_ueng",
+      "tts_text": "翁",
+      "example_word": "老翁"
+    },
+    {
+      "id": "cmp_iue",
+      "text": "ㄩㄝ",
+      "parts": [
+        "sym_iu",
+        "sym_eh"
+      ],
+      "audio_key": "zhuyin_iue",
+      "tts_text": "約",
+      "example_word": "約會"
+    },
+    {
+      "id": "cmp_iuan",
+      "text": "ㄩㄢ",
+      "parts": [
+        "sym_iu",
+        "sym_an"
+      ],
+      "audio_key": "zhuyin_iuan",
+      "tts_text": "冤",
+      "example_word": "冤枉"
+    },
+    {
+      "id": "cmp_iun",
+      "text": "ㄩㄣ",
+      "parts": [
+        "sym_iu",
+        "sym_en"
+      ],
+      "audio_key": "zhuyin_iun",
+      "tts_text": "暈",
+      "example_word": "頭暈"
+    },
+    {
+      "id": "cmp_iong",
+      "text": "ㄩㄥ",
+      "parts": [
+        "sym_iu",
+        "sym_eng"
+      ],
+      "audio_key": "zhuyin_iong",
+      "tts_text": "雍",
+      "example_word": "雍容"
+    }
+  ]
+}
