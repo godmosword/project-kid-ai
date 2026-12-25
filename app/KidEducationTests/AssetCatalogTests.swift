@@ -49,6 +49,8 @@ struct AssetCatalogTests {
         #expect(Bundle.main.bundleURL != ArtTestBundle.bundle.bundleURL)
         let audit = ArtCatalogAudit()
         #expect(audit.missingKeys.isEmpty, "App bundle 解不出來：\(audit.missingKeys)")
+        #expect(audit.decodableKeys.contains("char_diandian"))
+        #expect(audit.decodableKeys.contains("char_diandian_cheer"))
         #expect(audit.decodableKeys.count == ArtResources.Content.migrated.union(ArtResources.runtime).count)
     }
 

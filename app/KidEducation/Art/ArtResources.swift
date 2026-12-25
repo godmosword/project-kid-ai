@@ -18,8 +18,8 @@ enum ArtResources {
         static let all: Set<String> = migrated.union(pending)
     }
 
-    /// 不在內容 JSON 裡、執行期才會用到的圖。
-    static let runtime: Set<String> = []
+    /// 不在內容 JSON 裡、執行期才會用到的圖（P2 吉祥物「點點」正面與完成慶祝歡呼姿態）。
+    static let runtime: Set<String> = ["char_diandian", "char_diandian_cheer"]
 
     /// 由共用角色渲染負責的內容 key。注音版沒有角色渲染。
     static let roleRenderedContentKeys: Set<String> = []

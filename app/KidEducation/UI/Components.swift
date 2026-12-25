@@ -165,23 +165,87 @@ struct OptionGrid<Card: View>: View {
     }
 }
 
-/// 一句話顯示在旁白框裡。角色圖已移除，只保留文字與說話中的外框。
+/// 吉祥物「點點」（學習夥伴）：珊瑚色圓機器人、胸前愛心燈。Asset Catalog 讀不到時退回幾何暫代圖。
+struct DianDian: View {
+    enum Pose {
+        case normal
+        case cheer
+
+        var assetKey: String {
+            switch self {
+            case .normal: "char_diandian"
+            case .cheer: "char_diandian_cheer"
+            }
+        }
+    }
+
+    var pose: Pose = .normal
+    var size: CGFloat = 52
+
+    var body: some View {
+        Group {
+            if let image = ArtResources.image(named: pose.assetKey) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+            } else {
+                DrawnDianDian(size: size)
+            }
+        }
+        .accessibilityIgnoresInvertColors()
+        .frame(width: size, height: size)
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isImage)
+        .accessibilityLabel("點點")
+    }
+}
+
+private struct DrawnDianDian: View {
+    let size: CGFloat
+
+    var body: some View {
+        ZStack {
+            Circle().fill(Theme.diandian)
+            HStack(spacing: size * 0.22) {
+                Circle().fill(Theme.ink).frame(width: size * 0.12)
+                Circle().fill(Theme.ink).frame(width: size * 0.12)
+            }
+            .offset(y: -size * 0.08)
+            Image(systemName: "heart.fill")
+                .font(.system(size: size * 0.2))
+                .foregroundStyle(.white)
+                .offset(y: size * 0.24)
+        }
+        .frame(width: size, height: size)
+    }
+}
+
+/// 一句話顯示在點點旁白框裡；`showMascot = false` 時只畫對話框（例如完成慶祝頁上方已有大幅點點歡呼圖）。
 struct SpeechBubble: View {
     let text: String
     var isSpeaking = false
+    var showMascot = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        Text(text)
-            .font(.title2.weight(.semibold))
-            .foregroundStyle(Theme.ink)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
-            .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius)
-                .stroke(Theme.action, lineWidth: isSpeaking ? 4 : 1.5))
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: isSpeaking)
-            .accessibilityElement(children: .combine)
+        HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 12) {
+            if showMascot {
+                DianDian(size: 52)
+                    .accessibilityHidden(true)
+                    .scaleEffect(isSpeaking && !reduceMotion ? 1.08 : 1)
+            }
+            Text(text)
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
+                .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius)
+                    .stroke(Theme.action, lineWidth: isSpeaking ? 4 : 1.5))
+        }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: isSpeaking)
+        .accessibilityElement(children: .combine)
     }
 }
 
