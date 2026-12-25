@@ -131,9 +131,10 @@ $C cleanup             # 只停本次啟動的：錄影（核對 pid 身分）�
 
 ## Maintain（每日）
 
-每天 03:17 由 launchd 自動跑一次 `/maintain-verification-skill`（Michael 2026-09-28 核准的 V4）：
+每天 21:17 由 launchd 自動跑一次 `/maintain-verification-skill`（Michael 2026-09-28 核准的 V4；2026-12-25 改至晚間常用時段並補上睡眠防護）：
 
 - 在專用 clone `~/kideducation-maintain/project-kid-education` 和專用模擬器 `KidEducation-Maintain` 上跑，不碰平常工作的 checkout 與 `KidEducation-Verify`。
+- `maintain/run-daily.sh` 一進場就用 `caffeinate -is` 包住整段（含 `git clone`／`git fetch` 與後續模擬器執行）。若觸發當下處於「未插電（Battery Power）且闔蓋睡眠無外接螢幕」，macOS 的 Power Nap `DarkWake` 2 秒後就會強制睡回，腳本與 `maintain run` 都會直接記 `skip` 結束，避免斷線或假性逾時 blocked。
 - 結果只有三種：
   - **clean**：只寫 log。
   - **changed**：wrapper 套用 agent 的提案並開一個 **draft** PR，只改 `SKILL.md` 與 `references/`；已有未合併的 maintain PR 時不開新的。

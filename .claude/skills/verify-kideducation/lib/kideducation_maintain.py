@@ -20,6 +20,9 @@ SKILL_PREFIX = ".claude/skills/verify-kideducation/"
 AGENT_EDITABLE = (SKILL_PREFIX + "SKILL.md", SKILL_PREFIX + "references/")  # 檔案或資料夾字首
 MAINTAIN_SIM = "KidEducation-Maintain"
 DEFAULT_REF = "origin/main"
+SCHEDULE_HOUR = 21
+SCHEDULE_MINUTE = 17
+SCHEDULE_TEXT = f"每天 {SCHEDULE_HOUR:02d}:{SCHEDULE_MINUTE:02d}"
 AGENT_TIMEOUT = 90 * 60
 LOCK_STALE = datetime.timedelta(hours=3)
 KEEP_LOG_DAYS = 30
@@ -84,7 +87,8 @@ def launch_agent(ctx: Context, tools: dict, a) -> dict:
         env["KIDEDUCATION_MAINTAIN_NO_PUSH"] = "1"
     logs = log_dir(ctx)
     return {"Label": LABEL, "ProgramArguments": ["/bin/bash", str(bootstrap_path(ctx))],
-            "StartCalendarInterval": {"Hour": 3, "Minute": 17}, "EnvironmentVariables": env, "ProcessType": "Background",
+            "StartCalendarInterval": {"Hour": SCHEDULE_HOUR, "Minute": SCHEDULE_MINUTE}, "EnvironmentVariables": env,
+            "ProcessType": "Background",
             "StandardOutPath": str(logs / "launchd.out.log"), "StandardErrorPath": str(logs / "launchd.err.log")}
 
 
@@ -101,7 +105,7 @@ def maintain_install(ctx: Context, a) -> dict:
     config = {"claude": tools["claude"], "gh": tools["gh"], "python": tools["python3"],
               "git_name": identity["name"], "git_email": identity["email"]}  # 每日 PR 的 commit 作者＝這個 repo 設好的身分
     result = {"ok": True, "plist_path": str(plist_path(ctx)), "plist": plist, "bootstrap_path": str(bootstrap_path(ctx)),
-              "config": config, "schedule": "每天 03:17（Mac 睡著時，醒來後補跑一次）"}
+              "config": config, "schedule": f"{SCHEDULE_TEXT}（Mac 睡著時，醒來後補跑；未插電闔蓋 DarkWake 會自動 skip）"}
     if a.dry_run:
         return {**result, "dry_run": True}
     for folder in (plist_path(ctx).parent, bootstrap_path(ctx).parent, log_dir(ctx)):
@@ -132,7 +136,7 @@ def maintain_status(ctx: Context, a) -> dict:
     installed = plist_path(ctx).exists()
     loaded = installed and ctx.runner.run(["launchctl", "print", f"gui/{os.getuid()}/{LABEL}"]).returncode == 0
     state = load_state(ctx)
-    return {"ok": True, "installed": installed, "loaded": loaded, "schedule": "每天 03:17",
+    return {"ok": True, "installed": installed, "loaded": loaded, "schedule": SCHEDULE_TEXT,
             "recent": state["history"][-5:], "consecutive_blocked": state["consecutive_blocked"]}
 
 
@@ -160,6 +164,15 @@ def set_termination_handler(handler) -> dict:
     return previous
 
 
+def battery_clamshell_asleep(ctx: Context) -> bool:
+    """未插電且闔上螢幕無外接顯示器時，macOS DarkWake 只有數秒就會強制睡回，caffeinate 擋不住。"""
+    batt = ctx.runner.run(["/usr/bin/pmset", "-g", "batt"]).stdout
+    if "Battery Power" not in batt:
+        return False
+    clamshell = ctx.runner.run(["/usr/sbin/ioreg", "-r", "-k", "AppleClamshellState", "-d", "4"]).stdout
+    return '"AppleClamshellState" = Yes' in clamshell and '"AppleClamshellCausesSleep" = Yes' in clamshell
+
+
 def maintain_run(ctx: Context, a) -> dict:
     date = ctx.now().strftime("%Y-%m-%d")
     no_push = a.no_push or os.environ.get("KIDEDUCATION_MAINTAIN_NO_PUSH") == "1"
@@ -171,6 +184,9 @@ def maintain_run(ctx: Context, a) -> dict:
         record_interrupted(ctx, date, stale)
     if not acquired:
         return record(ctx, date, {"outcome": "skip", "reason": "另一次每日維護還在跑", "pr": None})
+    if battery_clamshell_asleep(ctx):
+        release_lock(ctx)
+        return record(ctx, date, {"outcome": "skip", "reason": "未插電且闔上螢幕（DarkWake 下系統會強制睡眠）", "pr": None})
     previous = set_termination_handler(raise_interrupted)
     try:
         result = daily(ctx, a.ref or DEFAULT_REF, f"maintain/verify-kideducation-{date}", no_push)

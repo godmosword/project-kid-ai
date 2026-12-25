@@ -44,7 +44,7 @@ EPILOG = """結束碼：0 成功｜2 用法錯｜3 環境不對｜4 拒絕危險
   $C record --flow sandbox-pick-and-react --run <run>    # 前置畫面 → 點擊 → 最終狀態，≤20 秒
   $C snapshot --run <run> --name sandbox-tree --unit 1 --beat 5
 
-每日自動維護（launchd，每天 03:17；只改 skill 目錄、最多開一個 draft PR、不發布證據）：
+每日自動維護（launchd，每天 21:17；只改 skill 目錄、最多開一個 draft PR、不發布證據）：
   $C maintain install --dry-run                          # 印出 plist 與路徑
   $C maintain install | status | uninstall
 """
