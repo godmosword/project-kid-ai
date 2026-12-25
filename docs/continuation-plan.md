@@ -70,3 +70,20 @@ flowchart LR
 - **模擬器 UI 測試收尾卡住或行程上限（PR2）：** Xcode 27 偶爾在測試結束後卡住收尾；`control-kideducation` 會在 `done` 旗標出現 30 秒後停掉卡住的 `xcodebuild` 並重開專用模擬器。若遇 Mac 行程上限中斷，分批執行並於收尾跑 `cleanup`。
 - **證據誤含非 App 畫面（PR2）：** 發布前強制跑 `evidence frames` 並逐張人工／視覺檢查，通過才跑 `evidence review --ok`；萬一推錯，停下來詢問 Michael，不自行改寫公開證據歷史。
 - **未決事項被寫成定案（PR3／PR5）：** 決策 1–4 在 Michael 拍板前一律保持待決標記，各分支獨立從 `origin/main` 切出草稿 PR，回退時直接關閉該草稿 PR 即可，不影響其他節點。
+
+---
+
+## 美術路線圖（2026-12-25 啟動）
+
+PR1–PR6（[#32](https://github.com/godmosword/project-kid-education/pull/32)–[#37](https://github.com/godmosword/project-kid-education/pull/37)）合併後，美術分五階段逐案推進（每階段獨立開草稿 PR，經 Michael 核准後才往下一階段走）：
+
+1. **美術第一階段（規格、來源與盤點重建，不生新圖、不改 App）**：
+   - 美術規格書：[docs/art/art-spec.md](art/art-spec.md)（沿用方向 A 扁平圓角、吉祥物只留「點點」、圖內嚴禁任何注音與國字、記錄 `kideducation.tokens.json` 四島命名落差）。
+   - 生圖 Prompt 模板：[docs/art/generation-prompts.md](art/generation-prompts.md)。
+   - 來源與商用條款紀錄：[docs/art/provenance.md](art/provenance.md) 與參考圖說明 [design/art/README.md](../design/art/README.md)（自 `40d8acd^` 取回 `style-a/` 3 張與 `d1/` 點點 2 張設定稿並核對 SHA-256）。
+   - 候選配圖與換詞清單：[docs/art/asset-inventory.md](art/asset-inventory.md)（盤點 37 符號、5 聲調、21 結合韻與 L4 詞彙共 69 筆內容 ID，標出「香煙」、「罵人」與抽象例詞待 Michael 定案）。
+2. **美術第二階段（吉祥物點點注音版）**：確認點點角色個性描述、補齊「慶祝」表情，裁切轉入 `app/KidEducation/Assets.xcassets` 並登記 `ArtResources.swift`。
+3. **美術第三階段（例字與詞彙圖卡）**：依 Michael 對 `asset-inventory.md` 的換詞定案先更新內容 JSON，再分批生圖、核准、接入 `ArtView`（優先 L4 詞彙，其次 L1 符號與 L2 結合韻）。
+4. **美術第四階段（地圖四座島插畫）**：繪製 L1 符號認讀島、L2 聲調結合島、L3 拼讀練習島、L4 聽音闖關島正式插畫，替換 `MapView` 暫代 SF Symbols。
+5. **美術第五階段（App Icon 與慶祝小圖）**：製作 1024×1024 不透明無文字 App Icon 與過關星星／貼紙小圖。
+
