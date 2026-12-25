@@ -58,7 +58,7 @@ C=.claude/skills/verify-kideducation/control-kideducation   # 在 repo 根目錄
 
 ```bash
 $C build --for-testing && $C install && $C doctor      # doctor 的 ui-tests 要是「和目前原始碼一致」
-$C drive --flow sandbox-pick-and-react                 # 只跑、不截圖：回報通過或失敗（連跑 3 次抓不穩定）
+$C drive --flow map-to-unit1                           # 只跑、不截圖：回報通過或失敗（連跑 3 次抓不穩定）
 ```
 
 可用的流程：`map-to-unit1`、`hold-to-exit`、`listen-pick`、`tone-pick`、`drag-order`、`progress-persist`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
@@ -81,9 +81,9 @@ $C drive --flow sandbox-pick-and-react                 # 只跑、不截圖：�
 **真實點擊的證據（首選）：**
 
 ```bash
-RUN=$($C run new --feature sandbox --entry multi-card | python3 -c 'import sys,json;print(json.load(sys.stdin)["run"])')
-$C record --flow sandbox-pick-and-react --run $RUN     # 前置畫面 → 真實點擊 → 最終狀態
-$C snapshot --run $RUN --name sandbox-tree --unit 1 --beat 5   # 需要時：無障礙元素樹（JSON）
+RUN=$($C run new --feature listen-pick --entry listen-pick | python3 -c 'import sys,json;print(json.load(sys.stdin)["run"])')
+$C record --flow listen-pick --run $RUN                # 前置畫面 → 真實點擊 → 最終狀態
+$C snapshot --run $RUN --name listen-tree --unit 0 --beat 4   # 需要時：無障礙元素樹（JSON）
 ```
 
 `record --flow` 不錄影：測試約每 0.5 秒截一張圖，CLI 以 4 fps 接成 ≤20 秒的**縮時影片**（MP4＋GIF），點擊前兩格用橘色框標出被點的元素，最後一格另存成 `<flow>-end.png`。流程沒通過就不留任何證據（exit 6）。
@@ -178,5 +178,5 @@ $C maintain uninstall            # 移除 LaunchAgent 與 bootstrap；專用 clo
 - 測試：`python3 -m unittest discover .claude/skills/verify-kideducation/tests`（不需要 Xcode、模擬器或網路；`test_maintain.py` 會用本機暫存的 git repo）。
 - 需要：Xcode、XcodeGen、ffmpeg／ffprobe（`brew install ffmpeg`，產生 GIF 與驗證錄影）、已登入的 `gh`（發布證據）。
 - 功能地圖：[`references/features/`](references/features/)（每個功能一個檔，四個 H2：`Sub-features`、`How to get to it (user POV)`、`Driving it with control-kideducation`、`Gotchas`）。這裡刻意用 `references/features/`，不是 generator 預設的 `features/`，和 pstack 範例 repo 一致。
-- 設計對照：[`references/design-map.md`](references/design-map.md)（功能 → Notion mid-fi 屏號與版本 → 目前的差異；參考圖在 repo 的 `design/midfi/`）。
+- 設計對照：[`references/design-map.md`](references/design-map.md)（功能 → 對應設計參考與目前差異；舊 `design/midfi/` 已於轉型清場時移除，注音版設計稿待補）。
 - 維護：用 `/maintain-verification-skill`（來源 pstack `cursor/plugins@ecc249f`，放在 `~/.claude/skills/`）保持地圖和 App 一致。只能改這個目錄；最多開一個 PR；不得自己合併。

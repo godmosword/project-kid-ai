@@ -17,17 +17,21 @@
 
 | identifier | 元素 | 何時存在 |
 |---|---|---|
+| `map.home` | 地圖首頁容器 | 地圖 |
 | `map.island.<0-3>` | 地圖的 L1–L4 關卡區 | 地圖 |
 | `level.lessons` | 某一級的課程列表 | 進入某一級之後 |
 | `lesson.<n>` | 課程列表的第 n 課 | 課程列表 |
+| `lesson.classroom` | 課堂畫面容器 | 課堂中 |
 | `symbol.card` | L1 認讀卡 | 認讀活動 |
-| `listen.play` | 再聽一次 | 聽選／聲調 |
+| `listen.play` | 再聽一次（題目區大喇叭） | 聽選／聲調 |
 | `option.<id>` | 聽選或聲調選項 | 聽選／聲調 |
 | `drag.card.<id>` | 拖曳卡 | 拼讀／配對／分組 |
 | `drag.target.<id>` | 拖曳目標格 | 拼讀／配對／分組 |
+| `unit.replay` | 頂列再念一次 | 課堂中 |
 | `unit.next` | 下一個／完成 | 該活動可前進時 |
-| `unit.backToMap` | 完成頁回地圖 | 一課完成後 |
+| `unit.backToMap` | 完成頁回地圖（回到課程列表） | 一課完成後 |
 | `lesson.celebrate` | 完成慶祝頁 | 一課完成後 |
+| `lesson.stars` | 完成頁星星列 | 一課完成後 |
 | `unit.exit` | 頂列的 X（長按離開） | 課程列表與課堂 |
 
 ## Full sweep

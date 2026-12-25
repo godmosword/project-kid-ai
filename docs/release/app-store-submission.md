@@ -1,6 +1,6 @@
 # App Store 送審資料（首版）
 
-更新：2026-12-25。依注音轉型完成後的實際行為（`a03653a`）與 Notion「合規／資料流 Checklist v1.2」整理。App 若改動會碰到資料或隱私的行為，這份、[隱私權政策](privacy-policy.md)與 `app/KidEducation/PrivacyInfo.xcprivacy` 都要一起改。
+更新：2026-12-25。依注音轉型完成後的實際行為（`a03653a`）與 Notion「合規／資料流 Checklist v1.2」整理（後續待辦見[注音版接續開發計畫](../continuation-plan.md)）。App 若改動會碰到資料或隱私的行為，這份、[隱私權政策](privacy-policy.md)與 `app/KidEducation/PrivacyInfo.xcprivacy` 都要一起改。
 
 ## 還沒準備好的
 

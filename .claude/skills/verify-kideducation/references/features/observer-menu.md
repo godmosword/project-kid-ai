@@ -1,6 +1,6 @@
 # 觀察員選單
 
-Debug 限定。兩指長按 3 秒開啟。目前關卡外框還沒接上單元引擎，選單要等題目畫面回來才有意義。
+Debug 限定。兩指長按 3 秒開啟。目前注音課堂使用 `LessonView`（`LessonStore`），尚未掛載 `ObserverSupport`（僅保留在舊 `UnitView` 上），因此注音課堂無法觸發選單。
 
 ## Sub-features
 
