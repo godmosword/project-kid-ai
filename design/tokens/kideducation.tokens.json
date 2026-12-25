@@ -7,18 +7,18 @@
     "ink": { "$value": "#2B2B3A", "$description": "主要文字；bg 上 13.2:1" },
     "ink-secondary": { "$value": "#5C5C7A", "$description": "次要文字；bg 上 6.1:1" },
     "island": {
-      "recognize": { "$value": "#F5B82E", "$description": "島 1 認識（黃）；配 ink 7.8:1" },
-      "prompt": { "$value": "#3BAA6E", "$description": "島 2 提問（綠）；配 ink 4.7:1" },
-      "verify": { "$value": "#F08A3C", "$description": "島 3 查證（橘）；配 ink 5.6:1" },
-      "create": { "$value": "#A98BF0", "$description": "島 4 創作（紫）；配 ink 5.1:1" }
+      "recognize": { "$value": "#F5B82E", "$description": "L1 符號認讀島（黃，舊 key 保留）；配 ink 7.8:1" },
+      "prompt": { "$value": "#3BAA6E", "$description": "L2 聲調結合島（綠，舊 key 保留）；配 ink 4.7:1" },
+      "verify": { "$value": "#F08A3C", "$description": "L3 拼讀練習島（橘，舊 key 保留）；配 ink 5.6:1" },
+      "create": { "$value": "#A98BF0", "$description": "L4 聽音闖關島（紫，舊 key 保留）；配 ink 5.1:1" }
     },
-    "action": { "$value": "#1A7A4B", "$description": "主要按鈕（前進、一起說）；配白字 5.3:1" },
+    "action": { "$value": "#1A7A4B", "$description": "主要按鈕（出發、下一個、完成）；配白字 5.3:1" },
     "on-action": { "$value": "#FFFFFF" },
-    "neutral-retry": { "$value": "#E9E4DA", "$description": "再試一次（不用紅色）；配 ink" },
+    "neutral-retry": { "$value": "#E9E4DA", "$description": "再聽一次／再試一次與未遷移圖卡暫代色（不用紅色）；配 ink" },
     "card-stroke": { "$value": "#8C8475", "$description": "卡片與按鈕的 2pt 邊框；surface 上 3.7:1、bg 上 3.5:1" },
     "speaking": { "$value": "#FFE9A8", "$description": "正在播聲音的卡片底色（另加聲波圖示，不只靠顏色）；配 ink 11.6:1" },
-    "diandian": { "$value": "#F2877A", "$description": "點點（旁白，不是 AI）；配 ink 5.7:1" },
-    "ai": { "$value": "#1E6FC2", "$description": "猜猜帽、AI 徽章；配白字 5.1:1" },
+    "diandian": { "$value": "#F2877A", "$description": "吉祥物點點（冒險島小機器人學習夥伴）；配 ink 5.7:1" },
+    "ai": { "$value": "#1E6FC2", "$description": "舊版保留色（猜猜帽已退役，注音版未使用）；配白字 5.1:1" },
     "on-ai": { "$value": "#FFFFFF" },
     "parent": { "$value": "#3D4A5C", "$description": "家長頁主色，與兒童頁明顯不同；配白字 9.0:1" },
     "on-parent": { "$value": "#FFFFFF" }
