@@ -49,6 +49,8 @@ class HybridRunner(ck.Runner):
         self.pr_create_fails = False
         self.wrapper_commit_fails = False
         self.ps_command = ""        # ps -p <pid> -o command= 的輸出（鎖裡的 PID 是不是每日維護）
+        self.pmset_batt = "Now drawing from 'AC Power'\n"
+        self.ioreg_clamshell = '"AppleClamshellState" = No\n"AppleClamshellCausesSleep" = No\n'
 
     def run(self, cmd, cwd=None, input=None, env=None, timeout=None):
         if cmd[0] == "git" and self.wrapper_commit_fails and "commit" in cmd:
@@ -58,6 +60,10 @@ class HybridRunner(ck.Runner):
         self.calls.append(list(cmd))
         if cmd[:2] == ["ps", "-p"]:
             return ck.Result(0, self.ps_command, "")
+        if cmd == ["/usr/bin/pmset", "-g", "batt"]:
+            return ck.Result(0, self.pmset_batt, "")
+        if cmd == ["/usr/sbin/ioreg", "-r", "-k", "AppleClamshellState", "-d", "4"]:
+            return ck.Result(0, self.ioreg_clamshell, "")
         if cmd[:3] == ["/fake/gh", "pr", "list"]:
             if self.gh_list_fails:
                 return ck.Result(1, "", "network down")
@@ -159,8 +165,9 @@ class InstallTests(MaintainBase):
     def test_install_dry_run_prints_plist_and_writes_nothing(self):
         code, out = self.call("maintain", "install", "--dry-run")
         self.assertEqual(code, 0, out)
-        self.assertIn("<integer>3</integer>", out["plist"])
+        self.assertIn("<integer>21</integer>", out["plist"])
         self.assertIn("<integer>17</integer>", out["plist"])
+        self.assertIn("每天 21:17", out["schedule"])
         self.assertTrue(out["plist_path"].endswith("LaunchAgents/com.godmosword.kideducation.maintain-verify.plist"))
         self.assertFalse((self.home / "Library/LaunchAgents").exists())
         self.assertFalse(self.runner.ran("launchctl"))
@@ -255,6 +262,32 @@ class RunOutcomeTests(MaintainBase):
                 self.assertEqual(out["outcome"], "changed", out)
                 self.assertIsNone(out["pr"])
                 self.assertEqual(self.remote_branches(), [])
+
+    def test_skips_when_on_battery_with_clamshell_closed_darkwake(self):
+        self.runner.pmset_batt = "Now drawing from 'Battery Power'\n"
+        self.runner.ioreg_clamshell = '"AppleClamshellState" = Yes\n"AppleClamshellCausesSleep" = Yes\n'
+        self.runner.agent = lambda c: self.fail("電池闔蓋 DarkWake 不應啟動 claude")
+        code, out = self.call("maintain", "run")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["outcome"], "skip", out)
+        self.assertIn("DarkWake", out["reason"])
+        self.assertEqual(out["consecutive_blocked"], 0)
+        self.assertFalse((self.home / "kideducation-maintain/.lock").exists(), "skip 後要釋放鎖")
+
+    def test_runs_when_on_ac_power_or_external_display(self):
+        cases = (
+            ("ac-clamshell", "Now drawing from 'AC Power'\n", '"AppleClamshellState" = Yes\n"AppleClamshellCausesSleep" = Yes\n'),
+            ("battery-open", "Now drawing from 'Battery Power'\n", '"AppleClamshellState" = No\n"AppleClamshellCausesSleep" = No\n'),
+            ("battery-docked", "Now drawing from 'Battery Power'\n", '"AppleClamshellState" = Yes\n"AppleClamshellCausesSleep" = No\n'),
+        )
+        for name, batt, clamshell in cases:
+            with self.subTest(case=name):
+                self.fresh()
+                self.runner.pmset_batt = batt
+                self.runner.ioreg_clamshell = clamshell
+                self.runner.agent = lambda c: self.notes(c, "clean")
+                code, out = self.call("maintain", "run")
+                self.assertEqual((code, out["outcome"]), (0, "clean"), out)
 
 
 class GuardTests(MaintainBase):
@@ -565,7 +598,13 @@ class BootstrapTests(unittest.TestCase):
             fake_bin.mkdir()
             (fake_bin / "git").write_text("#!/bin/sh\nexit 1\n")
             (fake_bin / "git").chmod(0o755)
-            env = {"HOME": str(home), "PATH": f"{fake_bin}:/usr/bin:/bin", "KIDEDUCATION_OSASCRIPT": "/usr/bin/true"}
+            env = {
+                "HOME": str(home),
+                "PATH": f"{fake_bin}:/usr/bin:/bin",
+                "KIDEDUCATION_OSASCRIPT": "/usr/bin/true",
+                "KIDEDUCATION_CAFFEINATED": "1",
+                "KIDEDUCATION_PMSET": "/usr/bin/true",
+            }
             return subprocess.run(["/bin/bash", str(self.SCRIPT)], env=env, capture_output=True, text=True, timeout=60)
 
     def test_recent_lock_of_a_running_maintain_skips(self):
@@ -584,6 +623,72 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(p.returncode, 5, p.stdout + p.stderr)
         self.assertIn("git clone", p.stderr, "照常往下（這裡 git 是假的，所以失敗在 clone）")
         self.assertNotIn("skip", p.stdout)
+
+    def test_reexecs_under_caffeinate_is(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            fake_bin = home / "fake-bin"
+            fake_bin.mkdir()
+            seen = home / "caffeinate-args.txt"
+            caff = fake_bin / "caffeinate"
+            caff.write_text(f'#!/bin/sh\nprintf "%s\\n" "$@" > "{seen}"\nexit 0\n')
+            caff.chmod(0o755)
+            env = {"HOME": str(home), "PATH": "/usr/bin:/bin", "KIDEDUCATION_CAFFEINATE": str(caff)}
+            p = subprocess.run(["/bin/bash", str(self.SCRIPT)], env=env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            args = seen.read_text().splitlines()
+            self.assertEqual(args[:2], ["-is", "/bin/bash"])
+
+    def test_battery_clamshell_darkwake_skips_before_git(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            fake_bin = home / "fake-bin"
+            fake_bin.mkdir()
+            git_called = home / "git-called"
+            (fake_bin / "git").write_text(f'#!/bin/sh\ntouch "{git_called}"\nexit 1\n')
+            (fake_bin / "git").chmod(0o755)
+            pmset = fake_bin / "pmset"
+            pmset.write_text("#!/bin/sh\necho \"Now drawing from 'Battery Power'\"\n")
+            pmset.chmod(0o755)
+            ioreg = fake_bin / "ioreg"
+            ioreg.write_text('#!/bin/sh\necho \'"AppleClamshellState" = Yes\'\necho \'"AppleClamshellCausesSleep" = Yes\'\n')
+            ioreg.chmod(0o755)
+            env = {
+                "HOME": str(home),
+                "PATH": f"{fake_bin}:/usr/bin:/bin",
+                "KIDEDUCATION_OSASCRIPT": "/usr/bin/true",
+                "KIDEDUCATION_CAFFEINATED": "1",
+                "KIDEDUCATION_PMSET": str(pmset),
+                "KIDEDUCATION_IOREG": str(ioreg),
+            }
+            p = subprocess.run(["/bin/bash", str(self.SCRIPT)], env=env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("skip", p.stdout)
+            self.assertFalse(git_called.exists(), "電池闔蓋 DarkWake 應在動 git 之前就 skip")
+
+    def test_partial_non_git_clone_dir_is_cleaned_before_reclone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            broken = home / "kideducation-maintain" / "project-kid-education"
+            broken.mkdir(parents=True)
+            (broken / "half-cloned-file").write_text("interrupted")
+            fake_bin = home / "fake-bin"
+            fake_bin.mkdir()
+            clone_target_existed = home / "existed"
+            (fake_bin / "git").write_text(
+                f'#!/bin/sh\nif [ -e "{broken}" ]; then touch "{clone_target_existed}"; fi\nexit 1\n'
+            )
+            (fake_bin / "git").chmod(0o755)
+            env = {
+                "HOME": str(home),
+                "PATH": f"{fake_bin}:/usr/bin:/bin",
+                "KIDEDUCATION_OSASCRIPT": "/usr/bin/true",
+                "KIDEDUCATION_CAFFEINATED": "1",
+                "KIDEDUCATION_PMSET": "/usr/bin/true",
+            }
+            p = subprocess.run(["/bin/bash", str(self.SCRIPT)], env=env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(p.returncode, 5)
+            self.assertFalse(clone_target_existed.exists(), "上次斷線留下的殘缺非 .git 資料夾應先清掉再重 clone")
 
 
 class CloneGuardTests(MaintainBase):
