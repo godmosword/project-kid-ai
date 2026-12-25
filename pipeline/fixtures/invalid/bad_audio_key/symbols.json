@@ -256,7 +256,7 @@
       "group": "final",
       "audio_key": "zhuyin_ou",
       "tts_text": "歐",
-      "example_word": "歐洲"
+      "example_word": "海鷗"
     },
     {
       "id": "sym_an",
@@ -264,7 +264,7 @@
       "group": "final",
       "audio_key": "zhuyin_an",
       "tts_text": "安",
-      "example_word": "安心"
+      "example_word": "安全帽"
     },
     {
       "id": "sym_en",
@@ -272,7 +272,7 @@
       "group": "final",
       "audio_key": "zhuyin_en",
       "tts_text": "恩",
-      "example_word": "恩人"
+      "example_word": "花盆"
     },
     {
       "id": "sym_ang",
@@ -314,7 +314,7 @@
       "mark": "ˊ",
       "audio_key": "tone_2",
       "tts_text": "麻",
-      "example_word": "麻煩"
+      "example_word": "麻雀"
     },
     {
       "id": "tone_3",
@@ -330,7 +330,7 @@
       "mark": "ˋ",
       "audio_key": "tone_4",
       "tts_text": "罵",
-      "example_word": "罵人"
+      "example_word": "帽子"
     },
     {
       "id": "tone_5",
@@ -338,7 +338,7 @@
       "mark": "˙",
       "audio_key": "tone_neutral",
       "tts_text": "嗎",
-      "example_word": "好嗎"
+      "example_word": "尾巴"
     }
   ],
   "compounds": [
@@ -395,7 +395,7 @@
       ],
       "audio_key": "zhuyin_iou",
       "tts_text": "優",
-      "example_word": "優秀"
+      "example_word": "柚子"
     },
     {
       "id": "cmp_ian",
@@ -406,7 +406,7 @@
       ],
       "audio_key": "zhuyin_ian",
       "tts_text": "煙",
-      "example_word": "香煙"
+      "example_word": "燕子"
     },
     {
       "id": "cmp_in",
@@ -417,7 +417,7 @@
       ],
       "audio_key": "zhuyin_in",
       "tts_text": "因",
-      "example_word": "因為"
+      "example_word": "腳印"
     },
     {
       "id": "cmp_iang",
@@ -428,7 +428,7 @@
       ],
       "audio_key": "zhuyin_iang",
       "tts_text": "央",
-      "example_word": "中央"
+      "example_word": "綿羊"
     },
     {
       "id": "cmp_ing",
@@ -439,7 +439,7 @@
       ],
       "audio_key": "zhuyin_ing",
       "tts_text": "英",
-      "example_word": "英雄"
+      "example_word": "櫻桃"
     },
     {
       "id": "cmp_ua",
@@ -483,7 +483,7 @@
       ],
       "audio_key": "zhuyin_uei",
       "tts_text": "威",
-      "example_word": "威風"
+      "example_word": "圍巾"
     },
     {
       "id": "cmp_uan",
@@ -505,7 +505,7 @@
       ],
       "audio_key": "zhuyin_uen",
       "tts_text": "溫",
-      "example_word": "溫暖"
+      "example_word": "保溫杯"
     },
     {
       "id": "cmp_uang",
@@ -538,7 +538,7 @@
       ],
       "audio_key": "zhuyin_iue",
       "tts_text": "約",
-      "example_word": "約會"
+      "example_word": "月亮"
     },
     {
       "id": "cmp_iuan",
@@ -549,7 +549,7 @@
       ],
       "audio_key": "zhuyin_iuan",
       "tts_text": "冤",
-      "example_word": "冤枉"
+      "example_word": "花園"
     },
     {
       "id": "cmp_iun",
@@ -571,7 +571,7 @@
       ],
       "audio_key": "zhuyin_iong",
       "tts_text": "雍",
-      "example_word": "雍容"
+      "example_word": "游泳"
     }
   ]
 }
