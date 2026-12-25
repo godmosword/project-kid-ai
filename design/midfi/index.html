@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ㄅㄆㄇ冒險島 注音版 mid-fi 總覽（七屏）</title>
+<link rel="stylesheet" href="midfi.css">
+<style>
+  body { display: block; padding: 32px 24px; }
+  header { max-width: 1280px; margin: 0 auto 24px; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  p { margin: 0; color: var(--ink-secondary); font-size: 15px; line-height: 1.6; }
+  .gallery {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(398px, 1fr));
+    gap: 28px;
+  }
+  .item h2 { margin: 0 0 8px; font-size: 18px; }
+  .item a { color: var(--action); text-decoration: none; font-size: 14px; font-weight: 600; }
+  iframe {
+    width: 422px;
+    height: 876px;
+    border: 0;
+    background: transparent;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>ㄅㄆㄇ冒險島 — 注音版 mid-fi 參考稿 v1（七屏，390×844）</h1>
+  <p>僅供設計審閱與驗證層（<code>references/design-map.md</code>）對照，不打包進 App。色票、字級、觸控最小尺寸（60pt）與圓角皆對應 <code>design/tokens/kideducation.tokens.json</code>。</p>
+</header>
+<section class="gallery">
+  <div class="item"><h2>01 地圖首頁 <a href="01-map.html">單獨開啟</a></h2><iframe src="01-map.html" title="01 地圖首頁"></iframe></div>
+  <div class="item"><h2>02 課程列表 <a href="02-lesson-list.html">單獨開啟</a></h2><iframe src="02-lesson-list.html" title="02 課程列表"></iframe></div>
+  <div class="item"><h2>03 認讀卡 <a href="03-symbol-card.html">單獨開啟</a></h2><iframe src="03-symbol-card.html" title="03 認讀卡"></iframe></div>
+  <div class="item"><h2>04 聽音選注音 <a href="04-listen-pick.html">單獨開啟</a></h2><iframe src="04-listen-pick.html" title="04 聽音選注音"></iframe></div>
+  <div class="item"><h2>05 聲調聽辨 <a href="05-tone-pick.html">單獨開啟</a></h2><iframe src="05-tone-pick.html" title="05 聲調聽辨"></iframe></div>
+  <div class="item"><h2>06 拖曳拼讀 <a href="06-spell-drag.html">單獨開啟</a></h2><iframe src="06-spell-drag.html" title="06 拖曳拼讀"></iframe></div>
+  <div class="item"><h2>07 完成慶祝 <a href="07-celebrate.html">單獨開啟</a></h2><iframe src="07-celebrate.html" title="07 完成慶祝"></iframe></div>
+</section>
+</body>
+</html>
