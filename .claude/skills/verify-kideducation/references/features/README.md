@@ -6,7 +6,7 @@
 
 ## Baseline preconditions
 
-- 專用模擬器 `KidEducation-Verify` 已開機，status bar 已覆寫。
+- 專用模擬器 `KidEducation-Verify` 已開機，status bar 已覆寫（每日維護是 `KidEducation-Maintain`）。
 - 已用 `control-kideducation build && control-kideducation install` 裝上**目前原始碼**的 Debug build。
 - `control-kideducation doctor` 回傳 `"ok": true`。
 - 每次 `launch` 都從地圖開始；L2–L4 還沒開放（除非加 `--unlock-all`）。
@@ -25,14 +25,19 @@
 | `symbol.card` | L1 認讀卡 | 認讀活動 |
 | `listen.play` | 再聽一次（題目區大喇叭） | 聽選／聲調 |
 | `option.<id>` | 聽選或聲調選項 | 聽選／聲調 |
+| `feedback` | 回饋旁白框（答對了！／再試一次／排好了！） | 作答或檢查之後 |
 | `drag.card.<id>` | 拖曳卡 | 拼讀／配對／分組 |
 | `drag.target.<id>` | 拖曳目標格 | 拼讀／配對／分組 |
+| `drag.tray` | 拖曳畫面下方的卡片區 | 拼讀／配對／分組 |
 | `unit.replay` | 頂列再念一次 | 課堂中 |
 | `unit.next` | 下一個／完成 | 該活動可前進時 |
 | `unit.backToMap` | 完成頁回地圖（回到課程列表） | 一課完成後 |
 | `lesson.celebrate` | 完成慶祝頁 | 一課完成後 |
 | `lesson.stars` | 完成頁星星列 | 一課完成後 |
 | `unit.exit` | 頂列的 X（長按離開） | 課程列表與課堂 |
+
+- 排序（拼讀）的目標格 id 是 `_order_slot_<第幾格>`（1 起算，`UnitEngine+Drag.orderSlotPrefix`），例如 `drag.target._order_slot_1`；配對與分組的目標格用內容自己的 id。
+- 要直接進某一課的某個活動，只有 UI 測試的 `Flow.launch(unit:lesson:beat:)` 做得到；`control-kideducation launch` 沒有 `--lesson`，`--beat` 目前沒有作用（見 SKILL.md 的 Launch）。
 
 ## Full sweep
 
@@ -47,10 +52,10 @@
 | [progress](./progress.md) | 完成一課後進度留在列表 | 可證明：`record --flow progress-persist` |
 | [unit-flow](./unit-flow.md) | 課堂共通流程 | 可證明：`map-to-unit1`、`hold-to-exit` |
 | [choice-question](./choice-question.md) | 聽音選注音 | 可證明：`listen-pick` |
-| [drag](./drag.md) | 拖曳拼讀 | 可證明：`drag-order` |
+| [drag](./drag.md) | 拖曳拼讀 | 可證明：`drag-order`（配對、分組 needs-flow） |
 | [review-and-sticker](./review-and-sticker.md) | 完成慶祝頁 | 可證明：`progress-persist` |
 | [system-states](./system-states.md) | 進背景遮罩 | needs-flow |
-| [observer-menu](./observer-menu.md) | 觀察員選單 | verified-unreachable（需要人手） |
+| [observer-menu](./observer-menu.md) | 觀察員選單 | verified-unreachable（注音課堂沒有掛載入口） |
 | [zhuyin-map](./zhuyin-map.md) | 地圖星星與解鎖 | 可證明：`progress-persist` |
 
 舊的 sandbox、story、say-together 功能已移除。
