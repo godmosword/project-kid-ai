@@ -1,7 +1,8 @@
 # ㄅㄆㄇ冒險島 隱私權政策
 
 生效日期：＜上架日期＞
-適用範圍：ㄅㄆㄇ冒險島 0.1 起、直到本政策下次更新前的所有版本
+適用範圍：ㄅㄆㄇ冒險島 0.1.0 起、直到本政策下次更新前的所有版本
+<!-- 送審前確認：年齡範圍（目前寫 3–8 歲）須與 App Store Connect Kids Category 最終勾選檔位一致，見 app-store-submission.md -->
 
 ㄅㄆㄇ冒險島 由＜開發者名稱＞開發與提供（以下稱「我們」），是給 3–8 歲孩子的注音學習 App。我們把這個 App 設計成不收集任何個人資料。
 
@@ -41,7 +42,7 @@ Apple 會提供我們 App Store 下載次數等彙總統計。如果家長在裝
 # ㄅㄆㄇ冒險島 Privacy Policy
 
 Effective date: <release date>
-Applies to: ㄅㄆㄇ冒險島 0.1 and all later versions until this policy is next updated
+Applies to: ㄅㄆㄇ冒險島 0.1.0 and all later versions until this policy is next updated
 
 ㄅㄆㄇ冒險島 is developed and provided by <developer name> ("we"). It is a Zhuyin learning app for children aged 3–8. We designed the app so that it does not collect personal data.
 
