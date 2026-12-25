@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 課程列表｜ㄅㄆㄇ冒險島 mid-fi v1</title>
+<link rel="stylesheet" href="midfi.css">
+<style>
+  .lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lesson-row {
+    min-height: 72px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 2px solid var(--card-stroke);
+    border-radius: var(--r-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lesson-name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 18px;
+    color: var(--card-stroke);
+  }
+  .stars .on { color: var(--island-1); }
+  .stars .done-mark {
+    color: var(--action);
+    font-weight: 700;
+    margin-left: 4px;
+  }
+</style>
+</head>
+<body>
+<main class="phone" aria-label="02 課程列表">
+  <div class="status"><span>9:41</span><span>Wi-Fi · 100%</span></div>
+  <div class="topbar">
+    <div class="icon-btn" title="長按 1.5 秒離開">✕</div>
+    <div style="font-size: 28px; font-weight: 700;">符號認讀</div>
+    <div style="width: 60px; height: 60px;"></div>
+  </div>
+  <div class="main-scroll">
+    <div class="lesson-list">
+      <div class="lesson-row">
+        <span class="lesson-name">ㄅㄆㄇㄈ</span>
+        <span class="stars"><b class="on">★</b><b class="on">★</b><b class="on">★</b><span class="done-mark">✔</span></span>
+      </div>
+      <div class="lesson-row">
+        <span class="lesson-name">ㄉㄊㄋㄌ</span>
+        <span class="stars">☆ ☆ ☆</span>
+      </div>
+      <div class="lesson-row">
+        <span class="lesson-name">ㄍㄎㄏ</span>
+        <span class="stars">☆ ☆ ☆</span>
+      </div>
+      <div class="lesson-row">
+        <span class="lesson-name">ㄐㄑㄒ</span>
+        <span class="stars">☆ ☆ ☆</span>
+      </div>
+      <div class="lesson-row">
+        <span class="lesson-name">ㄓㄔㄕㄖ</span>
+        <span class="stars">☆ ☆ ☆</span>
+      </div>
+      <div class="lesson-row">
+        <span class="lesson-name">ㄗㄘㄙ</span>
+        <span class="stars">☆ ☆ ☆</span>
+      </div>
+    </div>
+    <div style="flex: 1;"></div>
+    <div class="speech-bubble">
+      <span>選一課開始玩</span>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 地圖首頁｜ㄅㄆㄇ冒險島 mid-fi v1</title>
+<link rel="stylesheet" href="midfi.css">
+<style>
+  .map-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    padding: 8px 4px;
+    position: relative;
+  }
+  .island-pill {
+    min-height: 82px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    max-width: 248px;
+  }
+  .island-pill.left { align-self: flex-start; }
+  .island-pill.right { align-self: flex-end; }
+  .island-pill.locked { opacity: 0.5; }
+  .island-meta { font-size: 13px; font-weight: 700; margin-top: 2px; }
+</style>
+</head>
+<body>
+<main class="phone" aria-label="01 地圖首頁">
+  <div class="status"><span>9:41</span><span>Wi-Fi · 100%</span></div>
+  <div class="main-scroll" style="padding: 20px 24px 28px;">
+    <div class="map-stack">
+      <div class="island-pill left" style="background: var(--island-1);">
+        <span aria-hidden="true">📖</span>
+        <div>
+          <div>符號認讀</div>
+          <div class="island-meta">★ ★ ★ 1/10</div>
+        </div>
+      </div>
+      <div class="island-pill right locked" style="background: var(--island-2);">
+        <span aria-hidden="true">🔒</span>
+        <div>聲調結合</div>
+      </div>
+      <div class="island-pill left locked" style="background: var(--island-3);">
+        <span aria-hidden="true">🔒</span>
+        <div>拼讀練習</div>
+      </div>
+      <div class="island-pill right locked" style="background: var(--island-4);">
+        <span aria-hidden="true">🔒</span>
+        <div>聽音闖關</div>
+      </div>
+    </div>
+    <div class="speech-bubble">
+      <span>我們來學注音吧</span>
+    </div>
+  </div>
+</main>
+</body>
+</html>

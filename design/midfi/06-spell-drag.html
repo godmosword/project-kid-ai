@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 拖曳拼讀｜ㄅㄆㄇ冒險島 mid-fi v1</title>
+<link rel="stylesheet" href="midfi.css">
+<style>
+  .slots { display: flex; flex-direction: column; gap: 10px; }
+  .slot-row {
+    min-height: 86px;
+    border-radius: var(--r-card);
+    border: 2px solid var(--card-stroke);
+    background: var(--bg);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .slot-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--on-action);
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .placed-card {
+    flex: 1;
+    min-height: 68px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 4px solid var(--ink);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    font-size: 38px;
+    font-weight: 700;
+  }
+  .tray {
+    background: #F4ECE0;
+    border-radius: var(--r-card);
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+  .tray-card {
+    width: 96px;
+    min-height: 96px;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    border: 2px solid var(--card-stroke);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<main class="phone" aria-label="06 拖曳拼讀">
+  <div class="status"><span>9:41</span><span>Wi-Fi · 100%</span></div>
+  <div class="topbar">
+    <div class="icon-btn" title="長按 1.5 秒離開">✕</div>
+    <div class="progress-dots">
+      <span class="done"></span><span></span><span></span>
+    </div>
+    <div class="icon-btn" title="再念一次">🔊</div>
+  </div>
+  <div class="main-scroll">
+    <h1 class="title">排出八的注音</h1>
+    <div class="slots">
+      <div class="slot-row">
+        <div class="slot-num">1</div>
+        <div class="placed-card">ㄅ</div>
+      </div>
+      <div class="slot-row">
+        <div class="slot-num">2</div>
+        <div class="placed-card">ㄚ</div>
+      </div>
+    </div>
+    <div class="tray" aria-label="卡片盤（干擾卡保留）">
+      <div class="tray-card">ㄆ</div>
+    </div>
+    <div class="speech-bubble">
+      <span>排好了！</span>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <div class="cta">→ 下一個</div>
+  </div>
+</main>
+</body>
+</html>
