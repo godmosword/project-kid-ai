@@ -1,6 +1,6 @@
 # App Store 送審資料（首版）
 
-更新：2026-10-02。照首版實際行為整理（[首版範圍](../first-release-scope.md)、Notion「合規／資料流 Checklist v1.2」）。App 改了會用到資料的功能，這份和[隱私權政策](privacy-policy.md)、`app/KidEducation/PrivacyInfo.xcprivacy` 都要一起改。
+更新：2026-10-02。照轉型前首版行為整理（注音版接續與待對齊項目見[注音版接續開發計畫](../continuation-plan.md)、Notion「合規／資料流 Checklist v1.2」）。App 改了會用到資料的功能，這份和[隱私權政策](privacy-policy.md)、`app/KidEducation/PrivacyInfo.xcprivacy` 都要一起改。
 
 ## 還沒準備好的
 
