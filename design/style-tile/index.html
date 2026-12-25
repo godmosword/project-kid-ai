@@ -106,12 +106,12 @@
 
   <h2>2. 字級</h2>
   <div class="panel">
-    <div style="font-size:var(--child-hero);font-weight:700">AI 會猜。</div>
-    <div style="font-size:var(--child-title);font-weight:700">聽一聽，誰說「我猜」？</div>
-    <div style="font-size:var(--child-option);font-weight:700">電子玩具</div>
+    <div style="font-size:var(--child-hero);font-weight:700">ㄅ ㄆ ㄇ ㄈ</div>
+    <div style="font-size:var(--child-title);font-weight:700">聽一聽，選出這個音</div>
+    <div style="font-size:var(--child-option);font-weight:700">爸爸</div>
     <div style="font-size:var(--child-min)">兒童畫面最小字 17pt</div>
     <hr>
-    <div style="font-size:var(--parent-body)">家長內文 17pt：問孩子：今天猜猜帽猜了什麼？你覺得它猜得對嗎？</div>
+    <div style="font-size:var(--parent-body)">家長內文 17pt：陪孩子一起點卡片聽發音，不急著一次學完。</div>
     <div style="font-size:var(--parent-caption);color:var(--ink-2)">家長說明 15pt</div>
   </div>
 
@@ -119,79 +119,66 @@
   <div class="panel">
     <div class="row">
       <button class="btn btn-action">出發！</button>
-      <button class="btn btn-action">🗣 一起說</button>
-      <button class="btn btn-retry">再聽一次</button>
-      <span class="ai-pill">AI</span>
-      <button class="btn btn-parent">家長設定</button>
+      <button class="btn btn-action">下一個 →</button>
+      <button class="btn btn-retry">🔊 再聽一次</button>
+      <button class="btn btn-parent">長按 2 秒離開</button>
     </div>
-    <p class="note" style="margin-top:var(--s2)">「再試一次」用中性色，不用紅色；選中狀態用粗框加「✓」，不只靠顏色。</p>
+    <p class="note" style="margin-top:var(--s2)">「再聽一次／再試一次」用中性色，不用紅色；選中狀態用粗框加「✓」，不只靠顏色。</p>
     <div class="row" style="margin-top:var(--s2)">
-      <div class="option"><span class="pic">☀️</span>天氣</div>
-      <div class="option selected"><span class="pic">🥐</span>早餐</div>
-      <div class="option"><span class="pic">🦊</span>動物影子</div>
-      <div class="sticker" title="會猜貼紙">⭐</div>
+      <div class="option"><span class="pic">ㄅ</span>爸爸</div>
+      <div class="option selected"><span class="pic">ㄇ</span>媽媽</div>
+      <div class="option"><span class="pic">ㄊ</span>兔子</div>
+      <div class="sticker" title="過關星星">⭐</div>
     </div>
     <div class="row" style="margin-top:var(--s2)">
-      <span class="island" style="background:var(--island-recognize)">❓ 認識島</span>
-      <span class="island" style="background:var(--island-prompt)">💬 提問島</span>
-      <span class="island" style="background:var(--island-verify)">🔍 檢查島</span>
-      <span class="island" style="background:var(--island-create)">🎬 創作島</span>
+      <span class="island" style="background:var(--island-recognize)">📖 符號認讀</span>
+      <span class="island" style="background:var(--island-prompt)">〰️ 聲調結合</span>
+      <span class="island" style="background:var(--island-verify)">🧩 拼讀練習</span>
+      <span class="island" style="background:var(--island-create)">🏁 聽音闖關</span>
     </div>
-    <p class="note">每個島都有顏色＋圖示＋文字三種線索。</p>
+    <p class="note">每個島都有顏色＋圖示＋文字三種線索（對應 L1–L4）。</p>
   </div>
 
-  <h2>4. 角色（暫代圖形）</h2>
+  <h2>4. 吉祥物角色（暫代圖形；正式設定稿見 <code>design/art/d1/</code>）</h2>
   <div class="row">
     <div class="panel" style="text-align:center">
-      <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="點點（旁白，不是 AI）">
+      <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="點點（冒險島學習夥伴）">
         <circle cx="80" cy="88" r="58" fill="var(--diandian)"/>
         <circle cx="60" cy="78" r="9" fill="#2B2B3A"/><circle cx="100" cy="78" r="9" fill="#2B2B3A"/>
         <path d="M62 104 Q80 118 98 104" stroke="#2B2B3A" stroke-width="5" fill="none" stroke-linecap="round"/>
         <path d="M80 138 l-9 -9 a6 6 0 0 1 9 -8 a6 6 0 0 1 9 8z" fill="#fff"/>
         <line x1="80" y1="30" x2="80" y2="14" stroke="#2B2B3A" stroke-width="4"/><circle cx="80" cy="12" r="6" fill="#2B2B3A"/>
       </svg>
-      <div style="font-weight:700;font-size:20px">點點</div>
-      <div class="note">旁白，不是 AI｜圓形、珊瑚色、胸前愛心燈</div>
-    </div>
-    <div class="panel" style="text-align:center">
-      <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="猜猜帽（AI）">
-        <path d="M44 120 L60 30 L100 30 L116 120 Z" fill="var(--ai)"/>
-        <ellipse cx="80" cy="122" rx="62" ry="14" fill="#174f8a"/>
-        <circle cx="68" cy="72" r="7" fill="#fff"/><circle cx="92" cy="72" r="7" fill="#fff"/>
-        <path d="M68 92 Q80 100 92 92" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <rect x="64" y="100" width="32" height="14" rx="4" fill="#fff"/>
-        <text x="80" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ai)">AI</text>
-      </svg>
-      <div style="font-weight:700;font-size:20px">猜猜帽 <span class="ai-pill">AI</span></div>
-      <div class="note">AI｜尖頂帽、AI 藍、空白小牌（「AI」由 App 疊上）</div>
+      <div style="font-weight:700;font-size:20px">點點（DianDian）</div>
+      <div class="note">冒險島小機器人學伴｜圓形、珊瑚色、胸前愛心燈（舊角色猜猜帽已退役）</div>
     </div>
   </div>
 
-  <h2>5. 畫面示意（390×844，單元 1 已核准文字）</h2>
+  <h2>5. 畫面示意（完整 7 張注音版參考稿見 <a href="../midfi/index.html"><code>design/midfi/</code></a>）</h2>
   <div class="phones">
     <section class="phone" aria-label="地圖首頁">
-      <div class="top"><span>⏱ 剩 12 分鐘</span><span class="gear" aria-label="家長設定">⚙️</span></div>
+      <div class="top"><span>ㄅㄆㄇ冒險島</span></div>
       <div class="map">
         <svg viewBox="0 0 340 460" aria-hidden="true"><path d="M80 60 C 200 90, 260 150, 180 220 S 90 330, 240 400" stroke="#d9c9a8" stroke-width="10" fill="none" stroke-dasharray="4 18" stroke-linecap="round"/></svg>
-        <span class="island" style="background:var(--island-recognize);left:10px;top:30px">❓ 認識 ★</span>
-        <span class="island" style="background:var(--island-prompt);right:0;top:150px">💬 提問</span>
-        <span class="island lock" style="background:var(--island-verify);left:20px;top:260px">🔒 檢查</span>
-        <span class="island lock" style="background:var(--island-create);right:10px;top:370px">🔒 創作</span>
+        <span class="island" style="background:var(--island-recognize);left:10px;top:30px">📖 符號認讀 ★</span>
+        <span class="island lock" style="background:var(--island-prompt);right:0;top:150px">🔒 聲調結合</span>
+        <span class="island lock" style="background:var(--island-verify);left:20px;top:260px">🔒 拼讀練習</span>
+        <span class="island lock" style="background:var(--island-create);right:10px;top:370px">🔒 聽音闖關</span>
       </div>
-      <div class="narrator"><svg width="48" height="48" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="88" r="58" fill="var(--diandian)"/></svg>我們去哪個島？</div>
+      <div class="narrator"><svg width="48" height="48" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="88" r="58" fill="var(--diandian)"/></svg>我們來學注音吧</div>
     </section>
-    <section class="phone" aria-label="單元 1 第 1 關">
-      <div class="top"><span>← 地圖</span><span>⏸</span></div>
-      <div class="progress"><i class="on"></i><i></i><i></i><i></i></div>
-      <div class="hero">聽一聽，<br>誰說「我猜」？</div>
+    <section class="phone" aria-label="L1 聽音選符號">
+      <div class="top"><span>長按離開</span><span>🔊</span></div>
+      <div class="progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero">聽一聽，<br>選出這個音</div>
       <button class="btn btn-retry listen">🔊 再聽一次</button>
       <div class="options3">
-        <div class="option"><span class="pic">👪</span>家人</div>
-        <div class="option"><span class="pic">🧸</span>電子玩具</div>
-        <div class="option"><span class="pic">🎩</span>AI</div>
+        <div class="option"><span class="pic">ㄅ</span></div>
+        <div class="option selected"><span class="pic">ㄆ</span></div>
+        <div class="option"><span class="pic">ㄇ</span></div>
       </div>
       <div class="spacer"></div>
-      <div class="narrator"><svg width="48" height="48" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="88" r="58" fill="var(--diandian)"/></svg>選一個吧</div>
+      <div class="narrator"><svg width="48" height="48" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="88" r="58" fill="var(--diandian)"/></svg>答對了！</div>
     </section>
   </div>
 
@@ -202,10 +189,10 @@
 <script>
   const tokens = [
     ["bg", "兒童底色", "--ink"], ["surface", "卡片", "--ink"], ["ink", "主要文字", "--bg"], ["ink-2", "次要文字", "--bg"],
-    ["island-recognize", "島 1 認識", "--ink"], ["island-prompt", "島 2 提問", "--ink"], ["island-verify", "島 3 查證", "--ink"],
-    ["island-create", "島 4 創作", "--ink"], ["action", "主要按鈕", "--on-action"], ["neutral-retry", "再試一次", "--ink"],
+    ["island-recognize", "L1 符號認讀島", "--ink"], ["island-prompt", "L2 聲調結合島", "--ink"], ["island-verify", "L3 拼讀練習島", "--ink"],
+    ["island-create", "L4 聽音闖關島", "--ink"], ["action", "主要按鈕", "--on-action"], ["neutral-retry", "再聽／再試一次", "--ink"],
     ["speaking", "正在播聲音", "--ink"],
-    ["diandian", "點點", "--ink"], ["ai", "猜猜帽／AI", "--on-ai"], ["parent", "家長頁", "--on-parent"],
+    ["diandian", "吉祥物點點", "--ink"], ["ai", "舊版保留色（未使用）", "--on-ai"], ["parent", "家長／離場介面", "--on-parent"],
   ];
   const css = getComputedStyle(document.documentElement);
   const hex = (name) => css.getPropertyValue(name).trim();
