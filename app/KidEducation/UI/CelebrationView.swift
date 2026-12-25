@@ -8,7 +8,11 @@ struct CelebrationView: View {
     @State private var appeared = false
 
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 16) {
+            DianDian(pose: .cheer, size: 128)
+                .scaleEffect(appeared && !reduceMotion ? 1 : 0.85)
+                .animation(reduceMotion ? nil : .spring(duration: 0.45), value: appeared)
+                .accessibilityHidden(true)
             Text("太棒了")
                 .font(.largeTitle.bold())
                 .foregroundStyle(Theme.ink)
@@ -27,10 +31,10 @@ struct CelebrationView: View {
             Text(title)
                 .font(.title2.bold())
                 .foregroundStyle(Theme.inkSecondary)
-            SpeechBubble(text: "這一課完成了")
+            SpeechBubble(text: "這一課完成了", showMascot: false)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 24)
+        .padding(.vertical, 16)
         .accessibilityIdentifier("lesson.celebrate")
         .onAppear { appeared = true }
     }

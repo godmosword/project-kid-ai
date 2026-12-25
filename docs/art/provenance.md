@@ -31,9 +31,20 @@
 
 ---
 
-## 3. 注音版新製素材登錄表（待後續階段填入）
+## 3. App 執行期衍生素材與新製素材登錄表
 
-目前尚無注音版新生成圖片（`app/KidEducation/Art/ArtResources.swift` 的 `migrated` 與 `runtime` 皆為空集合）。後續第二至第五階段每核准一張圖，即於下表新增一列並在下方附完整 prompt：
+### 3.1 App 執行期衍生檔（由已核准設定稿裁切縮放，非另一次生圖）
+
+以下檔案皆以預乘透明度（premultiplied alpha）Lanczos 縮放、四周保留 8 px 透明邊、縮至高 600 px 產出，登入 `ArtResources.runtime`：
+
+| App key | 檔案路徑 | 尺寸 | SHA-256 | 來源母檔 | 接入階段與說明 |
+|---|---|---|---|---|---|
+| `char_diandian` | `app/KidEducation/Assets.xcassets/char_diandian.imageset/char_diandian.png` | 478×600 | `d09f03348d99f5b882a34d1a0df6181235908b86d92dbb5b80795a2cfdb140d0` | `design/art/d1/dian-turnaround.png` 正面 | 第二階段接入 `SpeechBubble` 旁白夥伴頭像（沿用 `40d8acd^` 既有裁切檔） |
+| `char_diandian_cheer` | `app/KidEducation/Assets.xcassets/char_diandian_cheer.imageset/char_diandian_cheer.png` | 592×600 | `401798d291a6f397570c701d0a6db030f4a25fda0cbaa5656ded129f362c4237` | `design/art/d1/dian-expressions.png` 左上歡呼表情 | 第二階段接入 `CelebrationView` 過關慶祝主圖 |
+
+### 3.2 注音版新生成圖片（待第三至第五階段填入）
+
+目前尚無注音版新生成圖片（`app/KidEducation/Art/ArtResources.swift` 的 `Content.migrated` 為空集合）。後續第三至第五階段每核准一張新生成圖，即於下表新增一列並在下方附完整 prompt：
 
 | App／設計稿 key | 檔案路徑 | 尺寸 | SHA-256 | 工具 | 生圖日期 | 參考圖 | Michael 核准 | 商用條款 |
 |---|---|---|---|---|---|---|---|---|

@@ -117,20 +117,37 @@ body.embed {
 }
 
 .speech-bubble {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.speech-bubble::before {
+  content: "";
+  width: 52px;
+  height: 52px;
+  flex: none;
+  background: url("../art/d1/dian-turnaround.png") no-repeat 8% center / auto 100%;
+}
+
+.speech-bubble.no-mascot::before {
+  display: none;
+}
+
+.speech-bubble > span {
+  flex: 1;
   background: var(--surface);
-  border: 3px solid var(--action);
+  border: 2px solid var(--action);
   border-radius: var(--r-card);
   padding: 16px 18px;
   font-size: 20px;
   font-weight: 600;
   color: var(--ink);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: block;
 }
 
-.speech-bubble.speaking {
-  background: var(--speaking);
+.speech-bubble.speaking > span {
+  border-width: 4px;
 }
 
 .bottom-bar {
