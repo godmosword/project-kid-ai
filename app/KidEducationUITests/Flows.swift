@@ -85,6 +85,39 @@ final class FlowDragOrder: FlowTestCase {
     }
 }
 
+/// 完成頁長按 X 回地圖後，這課仍記為完成。
+final class FlowCelebrateHoldExit: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(unit: 0, lesson: 0, beat: 0)
+        let next = Flow.element(app, "unit.next")
+        Flow.waitHittable(next)
+        // L1 第一課：4 張認讀卡 + 1 題聽選。認讀卡可直接下一步。
+        for _ in 0..<4 {
+            Flow.waitHittable(next)
+            next.tap()
+        }
+        let answer = Flow.element(app, "option.sym_b")
+        Flow.waitHittable(answer)
+        answer.tap()
+        Flow.waitHittable(next)
+        next.tap()
+        let celebrate = Flow.element(app, "lesson.celebrate")
+        Flow.waitHittable(Flow.element(app, "unit.backToMap"))
+        XCTAssertTrue(celebrate.exists)
+        Frames.begin()
+        Frames.press(Flow.element(app, "unit.exit"), forDuration: 1.6)
+        let island = Flow.element(app, "map.island.0")
+        Frames.until("長按離開後回到地圖") { Flow.hittable(island) }
+        Frames.tap(island)
+        let first = Flow.element(app, "lesson.0")
+        Frames.until("課程列表留下完成進度") {
+            Flow.element(app, "level.lessons").exists && first.exists && (first.value as? String) == "已完成"
+        }
+        Frames.end()
+    }
+}
+
 /// 完成一課後地圖出現進度。
 final class FlowProgressPersist: FlowTestCase {
     @MainActor

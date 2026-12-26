@@ -4,8 +4,9 @@ import UIKit
 /// 一課的課堂畫面：頂列長按離開、進度點、重聽，下方下一步。
 struct LessonView: View {
     @Bindable var store: LessonStore
-    let onFinish: (Int) -> Void
+    let onFinish: () -> Void
     let onExit: () -> Void
+    var onCelebrate: () -> Void = {}
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -27,6 +28,10 @@ struct LessonView: View {
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
             store.start()
+            if store.phase == .celebrate { onCelebrate() }
+        }
+        .onChange(of: store.phase) { _, phase in
+            if phase == .celebrate { onCelebrate() }
         }
         .onDisappear {
             store.pause()
@@ -80,7 +85,7 @@ struct LessonView: View {
         VStack(spacing: 8) {
             if store.phase == .celebrate {
                 PrimaryButton(title: "回地圖", systemImage: "map.fill") {
-                    onFinish(store.starsEarned)
+                    onFinish()
                 }
                 .accessibilityIdentifier("unit.backToMap")
             } else if store.canAdvance {

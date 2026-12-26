@@ -66,7 +66,7 @@ $C build --for-testing && $C install && $C doctor      # doctor 的 ui-tests 要
 $C drive --flow map-to-unit1                           # 只跑、不截圖：回報通過或失敗（連跑 3 次抓不穩定）
 ```
 
-可用的流程：`map-to-unit1`、`hold-to-exit`、`listen-pick`、`tone-pick`、`drag-order`、`progress-persist`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
+可用的流程：`map-to-unit1`、`hold-to-exit`、`listen-pick`、`tone-pick`、`drag-order`、`progress-persist`、`celebrate-hold-exit`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
 
 **2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開）、`$C launch --unit/--unlock-all`（`--beat`、`--events` 目前無作用，見 Launch）。**不得**用啟動參數冒充點擊的證明：它們跳過了孩子實際的操作。
 
@@ -93,7 +93,7 @@ $C snapshot --run $RUN --name lesson-list-tree --unit 0   # 需要時：無障�
 
 `record --flow` 不錄影：測試約每 0.5 秒截一張圖，CLI 以 4 fps 接成 ≤20 秒的**縮時影片**（MP4＋GIF），點擊前兩格用橘色框標出被點的元素，最後一格另存成 `<flow>-end.png`。流程沒通過就不留任何證據（exit 6）。
 
-`snapshot` 的畫面由啟動參數決定，所以只到得了地圖與課程列表（`--beat` 無作用，見 Launch）；課堂裡的元素樹要靠流程測試的 `SnapshotTree`。
+`snapshot` 的畫面由啟動參數決定，所以只到得了地圖與課程列表（`--beat` 無作用，見 Launch）。目前沒有自動化方法取得課堂元素樹：`SnapshotTree` 也只套用同一組啟動參數，進不了課堂。
 
 **只打開 App 的證據（V1 的做法，例如 `map/app-launch`）：**
 
