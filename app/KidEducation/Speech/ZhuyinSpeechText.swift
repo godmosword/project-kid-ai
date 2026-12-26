@@ -3,6 +3,8 @@ import Foundation
 /// 注音符號 → 系統語音要念的文字。不把單獨的「ㄅ」直接丟給語音引擎。
 struct ZhuyinSpeechText: Sendable {
     let catalog: ZhuyinCatalog
+    /// 車車小遊戲的詞：audio_key → tts_text。舊課程詞仍走 `wordText`。
+    var words: [String: String] = [:]
 
     func text(for item: PronunciationItem) -> String? {
         switch item {
@@ -18,7 +20,7 @@ struct ZhuyinSpeechText: Sendable {
         case .syllable(let id):
             return Self.syllableText[id] ?? catalog.compound(id: id)?.ttsText
         case .word(let value):
-            return Self.wordText[value] ?? (value.hasPrefix("word_") ? nil : value)
+            return words[value] ?? Self.wordText[value] ?? (value.hasPrefix("word_") ? nil : value)
         }
     }
 

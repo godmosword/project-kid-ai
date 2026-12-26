@@ -2,8 +2,9 @@
 
 `content/` 底下的 JSON 是課程內容的唯一真實版本（single source of truth）。App 與 `pipeline/` 都以這裡為準，不在別處另存一份。
 
-- `schema/` — JSON Schema（`common`、`zhuyin_symbols`、`zhuyin_level`）
+- `schema/` — JSON Schema（`common`、`zhuyin_symbols`、`zhuyin_level`、`episode`、`episode_index`）
 - `zhuyin/` — 37 符號定義表與 L1–L4 課程
+- `episodes/` — 車車小遊戲單集內容（PR-1 先有 ep-6 的 `find_car`）
 
 ## 驗證
 
@@ -43,3 +44,8 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 | R-SPELL | 拼讀拆解或順序不合法 |
 | R-UNLOCK | 解鎖前置不存在或等級不對 |
 | R-LEVEL-ORDER | 不是剛好 L1–L4 且順序正確 |
+| R-EP-REF | 車車小遊戲引用了不存在的角色、詞、符號或集數 |
+| R-EP-OPTIONS | 一階選項不是 2–3 個，或正解車不在選項裡 |
+| R-EP-INITIAL | 開頭音題的干擾車和正解開頭音相同 |
+| R-EP-TTS | 詞的 `tts_text` 缺少，或只是注音字形 |
+| R-EP-IMAGE | 圖 key 不是 `car_*` 或 `prop_*` |

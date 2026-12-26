@@ -224,7 +224,7 @@ private struct DrawnDianDian: View {
 struct SpeechBubble: View {
     let text: String
     var isSpeaking = false
-    var showMascot = true
+    var showMascot = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
 

@@ -32,7 +32,12 @@ PROSE_LEAK_PATTERNS = (
     re.compile(r"(?i)[a-z0-9-]+\.(?:com|net|org|io|tw|app|dev|xyz|info|ai|co|me|cc|ly|gg)(?![a-z])"),
     re.compile(r"[:@]"),
 )
-PROSE_KEYS = frozenset({"zh-Hant", "title", "prompt", "tts_text", "example_word", "label", "text"})
+PROSE_KEYS = frozenset({
+    "zh-Hant", "title", "prompt", "tts_text", "example_word", "label", "text",
+    "name", "spoken_prefix", "zhuyin",
+})
+ZHUYIN_GLYPHS = frozenset(EXPECTED_SYMBOLS)
+IMAGE_KEY = re.compile(r"^(car|prop)_[a-z0-9_]+$")
 
 
 @dataclass(frozen=True)
@@ -234,6 +239,94 @@ def _check_spell(activity: dict, symbols: dict, path: str) -> list[Issue]:
     audio_id = str(audio.get("id") or "")
     if audio.get("kind") != "syllable" or not audio_id.startswith("syllable_"):
         issues.append(Issue("R-AUDIO-KEY", f"{path}.audio", "拼讀音檔必須是 syllable_ 開頭"))
+    return issues
+
+
+def check_episode_index(doc: dict, episode_ids: set[str]) -> list[Issue]:
+    issues: list[Issue] = []
+    listed = doc.get("episodes") or []
+    if len(listed) != len(set(listed)):
+        issues.append(Issue("R-DUP-ID", "$.episodes", "index 的 episode id 重複"))
+    missing = [item for item in listed if item not in episode_ids]
+    extra = sorted(episode_ids - set(listed))
+    if missing:
+        issues.append(Issue("R-EP-REF", "$.episodes", f"index 指向不存在的集：{'、'.join(missing)}"))
+    if extra:
+        issues.append(Issue("R-EP-REF", "$.episodes", f"有 episode 檔沒列在 index：{'、'.join(extra)}"))
+    return issues
+
+
+def check_episode(doc: dict, catalog: dict | None) -> list[Issue]:
+    issues: list[Issue] = []
+    characters = doc.get("characters") or []
+    words = doc.get("words") or []
+    issues += _dup_ids(characters, "$.characters")
+    issues += _dup_ids(words, "$.words")
+    word_map = {item.get("id"): item for item in words if isinstance(item.get("id"), str)}
+    character_map = {item.get("id"): item for item in characters if isinstance(item.get("id"), str)}
+    symbol_ids = {item.get("id") for item in (catalog or {}).get("symbols") or []}
+
+    for index, character in enumerate(characters):
+        vehicle = character.get("vehicle_word")
+        if vehicle not in word_map:
+            issues.append(Issue("R-EP-REF", f"$.characters[{index}].vehicle_word", f"找不到詞：{vehicle}"))
+        image = character.get("image")
+        if isinstance(image, str) and not IMAGE_KEY.match(image):
+            issues.append(Issue("R-EP-IMAGE", f"$.characters[{index}].image", f"圖 key 格式不對：{image}"))
+
+    cover = doc.get("cover_image")
+    if isinstance(cover, str) and not IMAGE_KEY.match(cover):
+        issues.append(Issue("R-EP-IMAGE", "$.cover_image", f"圖 key 格式不對：{cover}"))
+
+    for index, word in enumerate(words):
+        initial = word.get("initial")
+        if catalog is not None and initial not in symbol_ids:
+            issues.append(Issue("R-EP-REF", f"$.words[{index}].initial", f"開頭音不存在：{initial}"))
+        tts = word.get("tts_text") or ""
+        if not tts:
+            issues.append(Issue("R-EP-TTS", f"$.words[{index}].tts_text", "缺少系統語音要念的文字"))
+        elif tts in ZHUYIN_GLYPHS or tts == word.get("zhuyin"):
+            issues.append(Issue("R-EP-TTS", f"$.words[{index}].tts_text", "tts_text 不得只是注音字形"))
+        audio_key = word.get("audio_key") or ""
+        if not isinstance(audio_key, str) or not AUDIO_KEY.match(audio_key) or not str(audio_key).startswith("word_"):
+            issues.append(Issue("R-AUDIO-KEY", f"$.words[{index}].audio_key", f"音檔 key 格式不對：{audio_key}"))
+        image = word.get("image")
+        if isinstance(image, str) and not IMAGE_KEY.match(image):
+            issues.append(Issue("R-EP-IMAGE", f"$.words[{index}].image", f"圖 key 格式不對：{image}"))
+
+    rounds = ((doc.get("stages") or {}).get("find_car") or {}).get("rounds") or []
+    issues += _dup_ids(rounds, "$.stages.find_car.rounds")
+    for index, round_ in enumerate(rounds):
+        path = f"$.stages.find_car.rounds[{index}]"
+        target = round_.get("target")
+        word = word_map.get(target)
+        if word is None:
+            issues.append(Issue("R-EP-REF", f"{path}.target", f"找不到詞：{target}"))
+        options = round_.get("options") or []
+        if not (2 <= len(options) <= 3) or len(options) != len(set(options)):
+            issues.append(Issue("R-EP-OPTIONS", f"{path}.options", "一階每題要有 2–3 個不重複選項"))
+        missing_options = [item for item in options if item not in character_map]
+        if missing_options:
+            issues.append(Issue("R-EP-REF", f"{path}.options", f"選項引用不存在：{'、'.join(missing_options)}"))
+        answer = None
+        if word is not None:
+            answer = next((item.get("id") for item in characters if item.get("vehicle_word") == target), None)
+        if answer is None or answer not in options:
+            issues.append(Issue("R-EP-OPTIONS", f"{path}.options", "正解對應的車必須在選項中"))
+        if round_.get("prompt") == "initial":
+            if not round_.get("spoken_prefix"):
+                issues.append(Issue("R-REQUIRED", f"{path}.spoken_prefix", "開頭音題目要有 spoken_prefix"))
+            if word is not None:
+                for option in options:
+                    if option == answer:
+                        continue
+                    other = character_map.get(option) or {}
+                    other_word = word_map.get(other.get("vehicle_word"))
+                    if other_word and other_word.get("initial") == word.get("initial"):
+                        issues.append(Issue("R-EP-INITIAL", f"{path}.options", "干擾車開頭音不得和正解相同"))
+                        break
+        elif round_.get("spoken_prefix"):
+            issues.append(Issue("R-CLOSED", f"{path}.spoken_prefix", "唸詞題目不得出現 spoken_prefix"))
     return issues
 
 

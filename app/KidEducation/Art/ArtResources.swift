@@ -12,7 +12,10 @@ enum ArtResources {
         static let migrated: Set<String> = []
 
         /// 還沒定稿、暫時用中性色塊的 key。
-        static let pending: Set<String> = []
+        static let pending: Set<String> = [
+            "car_ambulance_anan", "car_tricycle", "car_excavator_dongdong", "car_bus_blue", "car_racer_red",
+            "prop_lunzi", "prop_niba", "prop_shengzi", "prop_chanzi", "prop_chedeng", "prop_huayuan",
+        ]
 
         /// 內容用到的全部 key（已遷移＋待製作）。
         static let all: Set<String> = migrated.union(pending)

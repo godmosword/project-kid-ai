@@ -21,13 +21,12 @@ struct RootView: View {
     var body: some View {
         if let error = model.loadError {
             ContentUnavailableView("內容載入失敗（請大人處理）", systemImage: "exclamationmark.triangle", description: Text(error))
-        } else if let store = model.lessonStore {
-            LessonView(store: store, onFinish: model.finishLesson, onExit: model.closeLevel,
-                       onCelebrate: model.persistCelebrationIfNeeded)
-        } else if let level = model.activeLevel {
-            LessonListView(model: model, level: level)
+        } else if let store = model.gameStore {
+            GameView(store: store, onFinish: model.finishGame, onExit: model.exitGame,
+                     onCelebrate: model.persistCelebrationIfNeeded)
         } else {
-            MapView(model: model)
+            ContentUnavailableView("內容載入失敗（請大人處理）", systemImage: "exclamationmark.triangle",
+                                   description: Text("找不到可以玩的故事集"))
         }
     }
 }

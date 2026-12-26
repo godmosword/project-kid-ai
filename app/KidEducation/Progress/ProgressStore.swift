@@ -50,6 +50,17 @@ final class ProgressStore {
     }
 
     /// 完成一課：星星只升不降，並依課程重算解鎖。
+    /// 完成一局車車小遊戲：星星只升不降。id 例如 `ep_06.find_car`。
+    func completeStage(_ id: String, stars: Int, at date: Date = Date()) {
+        var next = item(id)
+        next.completed = true
+        next.stars = max(next.stars, min(3, max(0, stars)))
+        next.attempts += 1
+        next.lastPlayedAt = date
+        data.items[id] = next
+        persist()
+    }
+
     func completeLesson(_ lesson: ZhuyinLesson, stars: Int, course: ZhuyinCourse, at date: Date = Date()) {
         var next = item(lesson.id)
         next.completed = true

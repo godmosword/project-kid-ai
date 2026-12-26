@@ -194,10 +194,10 @@ struct HoldToExitButton: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("回地圖（長按）")
+        .accessibilityLabel("離開（長按）")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("unit.exit")
-        .accessibilityAction(named: "回地圖", action)
+        .accessibilityAction(named: "離開", action)
     }
 
     private func flashHint() {

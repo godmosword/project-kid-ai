@@ -32,6 +32,10 @@ struct PronunciationProviderTests {
         #expect(speech.text(for: .tone(1)) == "媽")
         #expect(speech.text(for: .word("word_ba4ba5")) == "爸爸")
         #expect(speech.text(for: .syllable("syllable_ba1")) == "八")
+        let episodeSpeech = ZhuyinSpeechText(catalog: catalog, words: try RepoContent.episodes().wordSpeech)
+        #expect(episodeSpeech.text(for: .word("word_jiuhuche")) == "救護車")
+        #expect(episodeSpeech.text(for: .word("word_bashi")) == "巴士")
+        #expect(episodeSpeech.audioKey(for: .word("word_jiuhuche")) == "word_jiuhuche")
     }
 
     @Test("音檔 key 命名符合規範")

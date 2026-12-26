@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""從 content/zhuyin 產生正反例。CI 會再跑一次並要求 git diff 乾淨。"""
+"""從 content/zhuyin 與 content/episodes 產生正反例。CI 會再跑一次並要求 git diff 乾淨。"""
 
 from __future__ import annotations
 
@@ -10,11 +10,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 CONTENT = ROOT / "content" / "zhuyin"
+EPISODES = ROOT / "content" / "episodes"
 FIXTURES = Path(__file__).resolve().parent
 
 
-def load(name: str) -> dict:
-    return json.loads((CONTENT / name).read_text(encoding="utf-8"))
+def load(name: str, folder: Path = CONTENT) -> dict:
+    return json.loads((folder / name).read_text(encoding="utf-8"))
 
 
 def dump(path: Path, data: object) -> None:
@@ -43,6 +44,8 @@ def course_files() -> dict[str, dict]:
         "level_2_tones.json": load("level_2_tones.json"),
         "level_3_spelling.json": load("level_3_spelling.json"),
         "level_4_mixed.json": load("level_4_mixed.json"),
+        "index.json": load("index.json", EPISODES),
+        "ep-06.json": load("ep-06.json", EPISODES),
     }
 
 
@@ -86,6 +89,28 @@ def main() -> None:
     dup = deepcopy(base)
     dup["symbols.json"]["symbols"][1]["id"] = "sym_b"
     write_case("invalid", "duplicate_id", dup, ["R-DUP-ID", "R-REF"])
+
+    missing_ref = deepcopy(base)
+    missing_ref["ep-06.json"]["stages"]["find_car"]["rounds"][0]["target"] = "w_missing"
+    write_case("invalid", "episode_missing_ref", missing_ref, ["R-EP-OPTIONS", "R-EP-REF"])
+
+    bad_options = deepcopy(base)
+    bad_options["ep-06.json"]["stages"]["find_car"]["rounds"][0]["options"] = ["car_bus_blue", "car_tricycle"]
+    write_case("invalid", "episode_bad_options", bad_options, ["R-EP-OPTIONS"])
+
+    same_initial = deepcopy(base)
+    same_initial["ep-06.json"]["stages"]["find_car"]["rounds"][3]["options"] = [
+        "car_tricycle", "car_racer_red", "car_bus_blue",
+    ]
+    write_case("invalid", "episode_same_initial", same_initial, ["R-EP-INITIAL"])
+
+    glyph_tts = deepcopy(base)
+    glyph_tts["ep-06.json"]["words"][0]["tts_text"] = "ㄐ"
+    write_case("invalid", "episode_tts_glyph", glyph_tts, ["R-EP-TTS"])
+
+    extra_episode = deepcopy(base)
+    extra_episode["ep-06.json"]["unexpected"] = True
+    write_case("invalid", "episode_unknown_field", extra_episode, ["R-CLOSED", "R-EP-REF"])
 
     print("wrote fixtures")
 
