@@ -5,21 +5,22 @@ struct CarPlaceholderView: View {
     let characterID: String
     let plate: String
     var highlighted = false
+    var compact = false
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: compact ? 6 : 10) {
             carBody
-                .frame(maxWidth: .infinity, minHeight: 88)
+                .frame(maxWidth: .infinity, minHeight: compact ? 56 : 88)
             Text(plate)
-                .font(.title.bold())
+                .font(compact ? .title2.bold() : .title.bold())
                 .foregroundStyle(Theme.ink)
                 .padding(.horizontal, 16)
-                .padding(.vertical, 8)
+                .padding(.vertical, compact ? 4 : 8)
                 .frame(maxWidth: .infinity)
                 .background(Color.white, in: RoundedRectangle(cornerRadius: 12))
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.ink, lineWidth: 2))
         }
-        .padding(12)
+        .padding(compact ? 8 : 12)
         .accessibilityHidden(true)
     }
 

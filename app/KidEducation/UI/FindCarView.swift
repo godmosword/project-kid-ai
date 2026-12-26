@@ -23,7 +23,7 @@ struct FindCarView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("再聽一次")
             .accessibilityIdentifier("listen.play")
-            VStack(spacing: 12) {
+            VStack(spacing: store.round.options.count == 3 ? 8 : 12) {
                 ForEach(store.round.options, id: \.self) { option in
                     carButton(option)
                 }
@@ -41,16 +41,17 @@ struct FindCarView: View {
         let character = store.episode.character(id: id)
         let plate = store.episode.word(id: character?.vehicleWord ?? "")?.text ?? (character?.name ?? id)
         let hinting = store.hintCharacterID == id
+        let compact = store.round.options.count == 3
         return Button { store.select(id) } label: {
-            CarPlaceholderView(characterID: id, plate: plate, highlighted: store.selected == id && store.outcome != nil)
-                .frame(maxWidth: .infinity, minHeight: 168)
+            CarPlaceholderView(characterID: id, plate: plate, highlighted: store.selected == id && store.outcome != nil, compact: compact)
+                .frame(maxWidth: .infinity, minHeight: compact ? 112 : 168)
                 .modifier(CardChrome(state: state(for: id), isHighlighted: store.selected == id && store.isPlaying))
                 .rotationEffect(.degrees(hinting && !reduceMotion ? 2.4 : 0))
                 .animation(hinting && !reduceMotion ? .easeInOut(duration: 0.18).repeatCount(3, autoreverses: true) : nil,
                            value: store.hintCharacterID)
         }
         .buttonStyle(.plain)
-        .disabled(store.outcome != nil || store.inputLocked)
+        .disabled(store.outcome != nil)
         .accessibilityLabel(character?.name ?? plate)
         .accessibilityIdentifier("option.\(id)")
     }
