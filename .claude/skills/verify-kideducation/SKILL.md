@@ -91,7 +91,7 @@ $C snapshot --run $RUN --name findcar-tree            # 需要時：無障礙元
 
 `record --flow` 不錄影：測試約每 0.5 秒截一張圖，CLI 以 4 fps 接成 ≤20 秒的**縮時影片**（MP4＋GIF），點擊前兩格用橘色框標出被點的元素，最後一格另存成 `<flow>-end.png`。流程沒通過就不留任何證據（exit 6）。
 
-`snapshot` 的畫面由啟動參數決定，所以只到得了地圖與課程列表（`--beat` 無作用，見 Launch）。目前沒有自動化方法取得課堂元素樹：`SnapshotTree` 也只套用同一組啟動參數，進不了課堂。
+`snapshot` 不帶參數時落在冷啟動的畫面，也就是**一階找車車的第 1 題**（2026-12-26 實測：元素樹裡有 `game.classroom`、`findcar.home`、`listen.play`、`game.toMerge`、`option.car_ambulance_anan`、`option.car_bus_blue`）。`SnapshotTree` 等的是 `unit.exit`，所以現在到得了課堂。但 `--unit`／`--beat` 不再改變入口（見 Launch），`snapshot` 也沒有 `--stage`／`--round`，所以到不了二階，也到不了一階第 2 題之後；需要那些畫面的元素樹要另外補流程（走 `/agent-plan`）。
 
 **只打開 App 的證據（V1 的做法，例如 `map/app-launch`）：**
 
