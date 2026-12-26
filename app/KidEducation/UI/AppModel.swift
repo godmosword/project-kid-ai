@@ -18,19 +18,22 @@ final class AppModel {
     var startActivity = 0
     var lessonStore: LessonStore?
     var gameStore: GameStore?
-    let narrator = Narrator()
+    let narrator: any LineSpeaker
     private(set) var pronunciation: (any PronunciationProvider)?
     /// 這次完成頁是否已寫入進度，避免按鈕離開時再寫一次。
     private var didPersistCelebration = false
 
-    init(progress: ProgressStore = ProgressStore()) {
+    /// `speaker`、`pronunciation` 只給測試換成假的；沒給就用裝置端系統語音。
+    init(progress: ProgressStore = ProgressStore(), speaker: (any LineSpeaker)? = nil,
+         pronunciation injected: (any PronunciationProvider)? = nil) {
         self.progress = progress
+        narrator = speaker ?? Narrator()
         do {
             let loaded = try ContentLoader.bundledCourse()
             course = loaded
             let loadedEpisodes = try ContentLoader.bundledEpisodes(catalog: loaded.catalog)
             episodes = loadedEpisodes
-            pronunciation = PronunciationFactory.make(catalog: loaded.catalog, words: loadedEpisodes.wordSpeech)
+            pronunciation = injected ?? PronunciationFactory.make(catalog: loaded.catalog, words: loadedEpisodes.wordSpeech)
             progress.refreshLevels(course: loaded)
             startFindCar()
         } catch {
@@ -105,12 +108,20 @@ final class AppModel {
 
     func finishGame() {
         persistCelebrationIfNeeded()
-        startFindCar()
+        restartGame()
     }
 
     func exitGame() {
         persistCelebrationIfNeeded()
+        restartGame()
+    }
+
+    /// 畫面還在時換新的一局。`GameView` 是同一個畫面，`onAppear` 不會再跑，所以在這裡開始念第一題。
+    /// 兩局共用語音，要先停舊的再開始新的，新的第一句才不會被切斷。
+    private func restartGame() {
+        gameStore?.pause()
         startFindCar()
+        gameStore?.start()
     }
 
     func isPlayable(_ level: ZhuyinLevel) -> Bool {
