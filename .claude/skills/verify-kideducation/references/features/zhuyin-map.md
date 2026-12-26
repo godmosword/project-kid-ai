@@ -12,10 +12,12 @@
 
 - 打開 App 看地圖。
 - 完成一課後回課程列表，再長按離開回地圖。
+- 完成頁長按 X 也會回地圖；此時這課已記為完成。
 
 ## Driving it with control-kideducation
 
 - **完成後看進度。** `record --flow progress-persist`。
+- **完成頁長按離開仍保留進度。** `record --flow celebrate-hold-exit`。
 
 ## Gotchas
 

@@ -44,14 +44,14 @@
 | [listen-pick](./listen-pick.md) | 聽音選注音 | 可證明：`record --flow listen-pick` |
 | [tone](./tone.md) | 聲調聽辨 | 可證明：`record --flow tone-pick` |
 | [spell-drag](./spell-drag.md) | 拖曳拼讀 | 可證明：`record --flow drag-order` |
-| [progress](./progress.md) | 完成一課後進度留在列表 | 可證明：`record --flow progress-persist` |
+| [progress](./progress.md) | 完成一課後進度留在列表 | 可證明：`record --flow progress-persist`、`record --flow celebrate-hold-exit` |
 | [unit-flow](./unit-flow.md) | 課堂共通流程 | 可證明：`map-to-unit1`、`hold-to-exit` |
 | [choice-question](./choice-question.md) | 聽音選注音 | 可證明：`listen-pick` |
 | [drag](./drag.md) | 拖曳拼讀 | 可證明：`drag-order` |
-| [review-and-sticker](./review-and-sticker.md) | 完成慶祝頁 | 可證明：`progress-persist` |
+| [review-and-sticker](./review-and-sticker.md) | 完成慶祝頁 | 可證明：`progress-persist`、`celebrate-hold-exit` |
 | [system-states](./system-states.md) | 進背景遮罩 | needs-flow |
 | [observer-menu](./observer-menu.md) | 觀察員選單 | verified-unreachable（需要人手） |
-| [zhuyin-map](./zhuyin-map.md) | 地圖星星與解鎖 | 可證明：`progress-persist` |
+| [zhuyin-map](./zhuyin-map.md) | 地圖星星與解鎖 | 可證明：`progress-persist`、`celebrate-hold-exit` |
 
 舊的 sandbox、story、say-together 功能已移除。
 
