@@ -26,6 +26,12 @@ struct RootView: View {
             .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
 
+    /// 這一集沒有二階時是 nil。獨立成有型別的屬性：在 ViewBuilder 裡寫「方法 : nil」編譯器推不出型別。
+    private var mergeAction: (() -> Void)? {
+        guard model.canPlayMergeCars else { return nil }
+        return { model.playMergeCars() }
+    }
+
     @ViewBuilder private var content: some View {
         if let error = model.loadError {
             ContentUnavailableView("內容載入失敗（請大人處理）", systemImage: "exclamationmark.triangle", description: Text(error))
@@ -34,7 +40,7 @@ struct RootView: View {
                           onCelebrate: model.persistCelebrationIfNeeded)
         } else if let store = model.gameStore {
             GameView(store: store, onFinish: model.finishGame, onExit: model.exitGame,
-                     onMerge: model.canPlayMergeCars ? model.playMergeCars : nil,
+                     onMerge: mergeAction,
                      onCelebrate: model.persistCelebrationIfNeeded)
         } else {
             ContentUnavailableView("內容載入失敗（請大人處理）", systemImage: "exclamationmark.triangle",
