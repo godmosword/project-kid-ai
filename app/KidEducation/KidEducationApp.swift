@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @main
 struct KidEducationApp: App {
@@ -19,10 +20,21 @@ struct RootView: View {
     @Bindable var model: AppModel
 
     var body: some View {
+        ZStack { content }
+            // 放在最外層：一階與二階切換時，舊畫面可能比新畫面晚消失，不能由它把常亮關掉。
+            .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+            .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+    }
+
+    @ViewBuilder private var content: some View {
         if let error = model.loadError {
             ContentUnavailableView("內容載入失敗（請大人處理）", systemImage: "exclamationmark.triangle", description: Text(error))
+        } else if let store = model.mergeStore {
+            MergeCarsView(store: store, onPlayAgain: model.playMergeCars, onFindCar: model.exitGame,
+                          onCelebrate: model.persistCelebrationIfNeeded)
         } else if let store = model.gameStore {
             GameView(store: store, onFinish: model.finishGame, onExit: model.exitGame,
+                     onMerge: model.canPlayMergeCars ? model.playMergeCars : nil,
                      onCelebrate: model.persistCelebrationIfNeeded)
         } else {
             ContentUnavailableView("內容載入失敗（請大人處理）", systemImage: "exclamationmark.triangle",

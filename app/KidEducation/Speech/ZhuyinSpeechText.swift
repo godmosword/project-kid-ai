@@ -5,6 +5,8 @@ struct ZhuyinSpeechText: Sendable {
     let catalog: ZhuyinCatalog
     /// 車車小遊戲的詞：audio_key → tts_text。舊課程詞仍走 `wordText`。
     var words: [String: String] = [:]
+    /// 車車小遊戲的音節：audio_key → tts_text。比舊課程的 `syllableText` 優先。
+    var syllables: [String: String] = [:]
 
     func text(for item: PronunciationItem) -> String? {
         switch item {
@@ -18,7 +20,7 @@ struct ZhuyinSpeechText: Sendable {
         case .compound(let id):
             return catalog.compound(id: id)?.ttsText
         case .syllable(let id):
-            return Self.syllableText[id] ?? catalog.compound(id: id)?.ttsText
+            return syllables[id] ?? Self.syllableText[id] ?? catalog.compound(id: id)?.ttsText
         case .word(let value):
             return words[value] ?? Self.wordText[value] ?? (value.hasPrefix("word_") ? nil : value)
         }

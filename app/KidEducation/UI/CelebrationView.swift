@@ -7,12 +7,20 @@ struct CelebrationView: View {
     var cheerText = "這一局完成了"
     var carID: String = "car_ambulance_anan"
     var plate: String = "救護車"
+    /// 有值時改放合體的車（車頭、車廂的注音），不放 `carID`。
+    var mergedPlates: (initial: String, final: String)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
 
     var body: some View {
         VStack(spacing: 16) {
-            CarPlaceholderView(characterID: carID, plate: plate, highlighted: true)
+            Group {
+                if let mergedPlates {
+                    MergedCarsView(initial: mergedPlates.initial, final: mergedPlates.final)
+                } else {
+                    CarPlaceholderView(characterID: carID, plate: plate, highlighted: true)
+                }
+            }
                 .frame(height: 140)
                 .scaleEffect(appeared && !reduceMotion ? 1 : 0.85)
                 .animation(reduceMotion ? nil : .spring(duration: 0.45), value: appeared)

@@ -31,6 +31,77 @@ final class FlowFindCarWrongThenRight: FlowTestCase {
     }
 }
 
+/// 冷啟動後從一階第 1 題按「玩合體」，合起第一題。
+final class FlowMergeCarsFromFindCar: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch()
+        Flow.waitHittable(Flow.element(app, "game.toMerge"))
+        Frames.begin()
+        Frames.tap(Flow.element(app, "game.toMerge"), until: "進入兩台車車合體") {
+            Flow.element(app, "merge.initial.sym_b").exists
+        }
+        MergeFlow.merge(app, initial: "sym_b", final: "sym_a")
+        Frames.end()
+    }
+}
+
+/// 從第 2 題開始：先點韻母車只提示順序；點干擾車「再試一次」；再點對就合體。
+final class FlowMergeCarsWrongThenRight: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(stage: "merge_cars", round: 1)
+        Flow.waitHittable(Flow.element(app, "merge.initial.sym_ch"))
+        Frames.begin()
+        Frames.tap(Flow.element(app, "merge.final.sym_e"), until: "看到先點這台") {
+            MergeFlow.feedback(app, is: "先點這台")
+        }
+        Frames.tap(Flow.element(app, "merge.initial.sym_ch"), until: "聲母車已選") {
+            Flow.element(app, "merge.initial.sym_ch").isSelected
+        }
+        Frames.tap(Flow.element(app, "merge.final.sym_a"), until: "看到再試一次") {
+            MergeFlow.feedback(app, is: "再試一次")
+        }
+        Frames.tap(Flow.element(app, "merge.final.sym_e"), until: "合體") { Flow.element(app, "merge.result").exists }
+        Frames.end()
+    }
+}
+
+/// 打完二階 4 題到完成頁，長按 X 回到找車車。
+final class FlowMergeCarsCompleteHoldExit: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(stage: "merge_cars")
+        Flow.waitHittable(Flow.element(app, "merge.initial.sym_b"))
+        Frames.begin()
+        for (initial, final) in [("sym_b", "sym_a"), ("sym_ch", "sym_e"), ("sym_h", "cmp_ua"), ("sym_d", "sym_eng")] {
+            MergeFlow.merge(app, initial: initial, final: final)
+            Frames.tap(Flow.element(app, "unit.next"))
+        }
+        Frames.until("看到二階完成頁") {
+            Flow.element(app, "lesson.celebrate").exists && Flow.element(app, "merge.playAgain").exists
+        }
+        Frames.press(Flow.element(app, "unit.exit"), forDuration: 1.6)
+        Frames.until("長按離開後回到找車車") { Flow.element(app, "findcar.home").exists }
+        Frames.end()
+    }
+}
+
+@MainActor
+private enum MergeFlow {
+    /// 還沒有回饋時元素不存在，直接讀 label 會讓測試失敗。
+    static func feedback(_ app: XCUIApplication, is text: String) -> Bool {
+        let element = Flow.element(app, "feedback")
+        return element.exists && element.label == text
+    }
+
+    static func merge(_ app: XCUIApplication, initial: String, final: String) {
+        let head = Flow.element(app, "merge.initial.\(initial)")
+        Frames.tap(head, until: "聲母車已選") { head.isSelected }
+        Frames.tap(Flow.element(app, "merge.final.\(final)"), until: "合體") { Flow.element(app, "merge.result").exists }
+    }
+}
+
 /// 打完一局到完成頁，長按 X 離開後仍可再進入，進度已在完成頁寫入。
 final class FlowFindCarCompleteHoldExit: FlowTestCase {
     @MainActor

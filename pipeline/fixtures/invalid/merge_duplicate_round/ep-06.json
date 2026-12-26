@@ -1,0 +1,275 @@
+{
+  "kind": "episode",
+  "schema_version": "1.0.0",
+  "episode_id": "ep_06",
+  "source_slug": "ep-6",
+  "title": "安安救護車",
+  "cover_image": "car_ambulance_anan",
+  "characters": [
+    {
+      "id": "car_ambulance_anan",
+      "name": "安安救護車",
+      "vehicle_word": "w_jiuhuche",
+      "image": "car_ambulance_anan"
+    },
+    {
+      "id": "car_tricycle",
+      "name": "三輪車",
+      "vehicle_word": "w_sanlunche",
+      "image": "car_tricycle"
+    },
+    {
+      "id": "car_excavator_dongdong",
+      "name": "東東挖土機",
+      "vehicle_word": "w_watuji",
+      "image": "car_excavator_dongdong"
+    },
+    {
+      "id": "car_bus_blue",
+      "name": "藍色小巴士",
+      "vehicle_word": "w_bashi",
+      "image": "car_bus_blue"
+    },
+    {
+      "id": "car_racer_red",
+      "name": "小紅賽車",
+      "vehicle_word": "w_saiche",
+      "image": "car_racer_red"
+    }
+  ],
+  "words": [
+    {
+      "id": "w_jiuhuche",
+      "text": "救護車",
+      "zhuyin": "ㄐㄧㄡˋㄏㄨˋㄔㄜ",
+      "initial": "sym_j",
+      "tts_text": "救護車",
+      "audio_key": "word_jiuhuche",
+      "image": "car_ambulance_anan"
+    },
+    {
+      "id": "w_sanlunche",
+      "text": "三輪車",
+      "zhuyin": "ㄙㄢㄌㄨㄣˊㄔㄜ",
+      "initial": "sym_s",
+      "tts_text": "三輪車",
+      "audio_key": "word_sanlunche",
+      "image": "car_tricycle"
+    },
+    {
+      "id": "w_watuji",
+      "text": "挖土機",
+      "zhuyin": "ㄨㄚㄊㄨˇㄐㄧ",
+      "initial": "sym_u",
+      "tts_text": "挖土機",
+      "audio_key": "word_watuji",
+      "image": "car_excavator_dongdong"
+    },
+    {
+      "id": "w_bashi",
+      "text": "巴士",
+      "zhuyin": "ㄅㄚㄕˋ",
+      "initial": "sym_b",
+      "tts_text": "巴士",
+      "audio_key": "word_bashi",
+      "image": "car_bus_blue"
+    },
+    {
+      "id": "w_saiche",
+      "text": "賽車",
+      "zhuyin": "ㄙㄞˋㄔㄜ",
+      "initial": "sym_s",
+      "tts_text": "賽車",
+      "audio_key": "word_saiche",
+      "image": "car_racer_red"
+    },
+    {
+      "id": "w_lunzi",
+      "text": "輪子",
+      "zhuyin": "ㄌㄨㄣˊㄗ˙",
+      "initial": "sym_l",
+      "tts_text": "輪子",
+      "audio_key": "word_lunzi",
+      "image": "prop_lunzi"
+    },
+    {
+      "id": "w_niba",
+      "text": "泥巴",
+      "zhuyin": "ㄋㄧˊㄅㄚ",
+      "initial": "sym_n",
+      "tts_text": "泥巴",
+      "audio_key": "word_niba",
+      "image": "prop_niba"
+    },
+    {
+      "id": "w_shengzi",
+      "text": "繩子",
+      "zhuyin": "ㄕㄥˊㄗ˙",
+      "initial": "sym_sh",
+      "tts_text": "繩子",
+      "audio_key": "word_shengzi",
+      "image": "prop_shengzi"
+    },
+    {
+      "id": "w_chanzi",
+      "text": "鏟子",
+      "zhuyin": "ㄔㄢˇㄗ˙",
+      "initial": "sym_ch",
+      "tts_text": "鏟子",
+      "audio_key": "word_chanzi",
+      "image": "prop_chanzi"
+    },
+    {
+      "id": "w_chedeng",
+      "text": "車燈",
+      "zhuyin": "ㄔㄜㄉㄥ",
+      "initial": "sym_ch",
+      "tts_text": "車燈",
+      "audio_key": "word_chedeng",
+      "image": "prop_chedeng"
+    },
+    {
+      "id": "w_huayuan",
+      "text": "花園",
+      "zhuyin": "ㄏㄨㄚㄩㄢˊ",
+      "initial": "sym_h",
+      "tts_text": "花園",
+      "audio_key": "word_huayuan",
+      "image": "prop_huayuan"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_ba",
+      "zhuyin": "ㄅㄚ",
+      "parts": [
+        "sym_b",
+        "sym_a"
+      ],
+      "tone": 1,
+      "tts_text": "巴",
+      "audio_key": "syllable_ba1"
+    },
+    {
+      "id": "syl_che",
+      "zhuyin": "ㄔㄜ",
+      "parts": [
+        "sym_ch",
+        "sym_e"
+      ],
+      "tone": 1,
+      "tts_text": "車",
+      "audio_key": "syllable_che1"
+    },
+    {
+      "id": "syl_hua",
+      "zhuyin": "ㄏㄨㄚ",
+      "parts": [
+        "sym_h",
+        "sym_u",
+        "sym_a"
+      ],
+      "tone": 1,
+      "tts_text": "花",
+      "audio_key": "syllable_hua1"
+    },
+    {
+      "id": "syl_deng",
+      "zhuyin": "ㄉㄥ",
+      "parts": [
+        "sym_d",
+        "sym_eng"
+      ],
+      "tone": 1,
+      "tts_text": "燈",
+      "audio_key": "syllable_deng1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "word",
+          "target": "w_jiuhuche",
+          "options": [
+            "car_ambulance_anan",
+            "car_bus_blue"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "initial",
+          "target": "w_bashi",
+          "spoken_prefix": "巴士的",
+          "options": [
+            "car_bus_blue",
+            "car_tricycle",
+            "car_excavator_dongdong"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "word",
+          "target": "w_watuji",
+          "options": [
+            "car_excavator_dongdong",
+            "car_ambulance_anan",
+            "car_racer_red"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "initial",
+          "target": "w_sanlunche",
+          "spoken_prefix": "三輪車的",
+          "options": [
+            "car_tricycle",
+            "car_bus_blue",
+            "car_ambulance_anan"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_ba",
+          "word": "w_bashi",
+          "initial_car": "sym_b",
+          "final_car": "sym_a"
+        },
+        {
+          "id": "m1",
+          "syllable": "syl_che",
+          "initial_car": "sym_ch",
+          "final_car": "sym_e",
+          "distractors": [
+            "sym_a"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_hua",
+          "word": "w_huayuan",
+          "initial_car": "sym_h",
+          "final_car": "cmp_ua",
+          "distractors": [
+            "sym_e"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_deng",
+          "word": "w_chedeng",
+          "initial_car": "sym_d",
+          "final_car": "sym_eng",
+          "distractors": [
+            "sym_a"
+          ]
+        }
+      ]
+    }
+  }
+}

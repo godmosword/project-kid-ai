@@ -138,6 +138,53 @@
       "image": "prop_huayuan"
     }
   ],
+  "syllables": [
+    {
+      "id": "syl_ba",
+      "zhuyin": "ㄅㄚ",
+      "parts": [
+        "sym_b",
+        "sym_a"
+      ],
+      "tone": 1,
+      "tts_text": "巴",
+      "audio_key": "syllable_ba1"
+    },
+    {
+      "id": "syl_che",
+      "zhuyin": "ㄔㄜ",
+      "parts": [
+        "sym_ch",
+        "sym_e"
+      ],
+      "tone": 1,
+      "tts_text": "車",
+      "audio_key": "syllable_che1"
+    },
+    {
+      "id": "syl_hua",
+      "zhuyin": "ㄏㄨㄚ",
+      "parts": [
+        "sym_h",
+        "sym_u",
+        "sym_a"
+      ],
+      "tone": 1,
+      "tts_text": "花",
+      "audio_key": "syllable_hua1"
+    },
+    {
+      "id": "syl_deng",
+      "zhuyin": "ㄉㄥ",
+      "parts": [
+        "sym_d",
+        "sym_eng"
+      ],
+      "tone": 1,
+      "tts_text": "燈",
+      "audio_key": "syllable_deng1"
+    }
+  ],
   "stages": {
     "find_car": {
       "rounds": [
@@ -180,6 +227,46 @@
             "car_tricycle",
             "car_bus_blue",
             "car_ambulance_anan"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_ba",
+          "word": "w_bashi",
+          "initial_car": "sym_b",
+          "final_car": "sym_a"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_che",
+          "initial_car": "sym_ch",
+          "final_car": "sym_e",
+          "distractors": [
+            "sym_a"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_hua",
+          "word": "w_huayuan",
+          "initial_car": "sym_h",
+          "final_car": "cmp_ua",
+          "distractors": [
+            "sym_e"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_deng",
+          "word": "w_chedeng",
+          "initial_car": "sym_d",
+          "final_car": "sym_eng",
+          "distractors": [
+            "sym_a"
           ]
         }
       ]
