@@ -17,6 +17,8 @@ final class AppModel {
     var lessonStore: LessonStore?
     let narrator = Narrator()
     private(set) var pronunciation: (any PronunciationProvider)?
+    /// 這次上課是否已在完成頁寫入進度，避免按鈕離開時再寫一次。
+    private var didPersistCelebration = false
 
     init(progress: ProgressStore = ProgressStore()) {
         self.progress = progress
@@ -73,6 +75,7 @@ final class AppModel {
     func openLesson(_ lesson: ZhuyinLesson) {
         guard let course, let level = activeLevel else { return }
         activeLesson = lesson
+        didPersistCelebration = false
         lessonStore = LessonStore(
             course: course,
             level: level,
@@ -83,22 +86,33 @@ final class AppModel {
         )
     }
 
+    /// 完成頁一出現就寫入進度。同一堂課這次上課只寫一次。
+    func persistCelebrationIfNeeded() {
+        guard !didPersistCelebration,
+              let course, let lesson = activeLesson, let store = lessonStore,
+              store.phase == .celebrate else { return }
+        progress.completeLesson(lesson, stars: store.starsEarned, course: course)
+        didPersistCelebration = true
+    }
+
     func closeLesson() {
+        persistCelebrationIfNeeded()
         activeLesson = nil
         lessonStore = nil
         startActivity = 0
+        didPersistCelebration = false
     }
 
     func closeLevel() {
+        persistCelebrationIfNeeded()
         activeLesson = nil
         lessonStore = nil
         activeLevel = nil
         startActivity = 0
+        didPersistCelebration = false
     }
 
-    func finishLesson(stars: Int) {
-        guard let course, let lesson = activeLesson else { return }
-        progress.completeLesson(lesson, stars: stars, course: course)
+    func finishLesson() {
         closeLesson()
     }
 }
@@ -204,6 +218,7 @@ struct LessonListView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("lesson.\(index)")
+                        .accessibilityValue(model.progress.isCompleted(lesson.id) ? "已完成" : "未完成")
                     }
                 }
                 .padding(20)
