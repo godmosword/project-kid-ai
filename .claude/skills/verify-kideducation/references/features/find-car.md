@@ -6,6 +6,7 @@
 
 - `cold-launch`：打開 App 就看到找車車，沒有地圖。
 - `wrong-then-right`：點錯可重試，點對出現下一步。
+- `play-again`：完成頁按「再玩一次」回到第 1 題。
 - `complete-hold-exit`：完成頁長按 X 離開後回到找車車，進度已寫入。
 
 ## How to get to it (user POV)
@@ -17,6 +18,7 @@
 - `record --flow find-car-launch`：冷啟動看到找車車。
 - `record --flow find-car-wrong-then-right`：點錯再點對。
 - `record --flow find-car-complete-hold-exit`：打完 4 題、完成頁長按離開。
+- `record --flow find-car-play-again`：完成頁按「再玩一次」，回到第 1 題。
 
 ## Gotchas
 

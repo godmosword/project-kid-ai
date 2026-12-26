@@ -38,6 +38,7 @@
 |---|---|---|
 | [find-car](./find-car.md) | `cold-launch`：從主畫面打開 App → 找車車 | 可證明：`record --flow find-car-launch` |
 | find-car | `wrong-then-right`：點錯再點對 | 可證明：`record --flow find-car-wrong-then-right` |
+| find-car | `play-again`：完成頁按再玩一次 → 第 1 題 | 可證明：`record --flow find-car-play-again` |
 | [progress](./progress.md) | 完成頁長按離開仍保留進度 | 可證明：`record --flow find-car-complete-hold-exit` |
 | [system-states](./system-states.md) | 進背景遮罩 | needs-flow |
 | [map](./map.md)、[zhuyin-map](./zhuyin-map.md)、[unit-flow](./unit-flow.md)、[listen-pick](./listen-pick.md)、[tone](./tone.md)、[spell-drag](./spell-drag.md)、[choice-question](./choice-question.md)、[drag](./drag.md)、[review-and-sticker](./review-and-sticker.md)、[observer-menu](./observer-menu.md) | 舊 L1–L4 入口 | verified-unreachable（入口已改成車車流程，畫面暫留） |
