@@ -1,5 +1,7 @@
 # 拖曳
 
+> PR-1 起入口已改成車車流程。本檔描述的舊 L3／L4 拖曳活動孩子走不到（verified-unreachable）：`RootView` 不再建立 `LessonView`。程式暫留，待之後清理 PR 刪除。
+
 沿用既有三模式拖曳：排序（拼讀）、配對、分組。注音卡以大字顯示，沒有例字圖時仍是大方塊。
 
 ## Sub-features
@@ -9,12 +11,11 @@
 
 ## How to get to it (user POV)
 
-- L3／L4 課程中的拖曳活動：分組在 L3「三拼練習」的最後一個活動，配對在 L4「綜合闖關」的最後一個活動。
+- 目前沒有入口（舊路徑：L3／L4 課程中的拖曳活動——分組在 L3「三拼練習」的最後一個活動，配對在 L4「綜合闖關」的最後一個活動）。
 
 ## Driving it with control-kideducation
 
-- `record --flow drag-order`。引擎規則由單元測試覆蓋（`app/KidEducationTests/DragEngineTests.swift`）。
-- 配對與分組：needs-flow。`Flows.swift` 只有 `drag-order`，而 `launch` 沒有 `--lesson`，所以自動化目前進不到這兩個畫面（2026-12-25 確認）。
+- verified-unreachable（2026-12-26 確認）。舊的 `record --flow drag-order` 已不存在，配對與分組也沒有流程；引擎規則仍由單元測試覆蓋（`app/KidEducationTests/DragEngineTests.swift`）。
 
 ## Gotchas
 
