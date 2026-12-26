@@ -17,7 +17,9 @@ final class AppModel {
     var activeLesson: ZhuyinLesson?
     var startActivity = 0
     var lessonStore: LessonStore?
+    /// 一階與二階同時只有一個有值。
     var gameStore: GameStore?
+    var mergeStore: MergeStore?
     let narrator: any LineSpeaker
     private(set) var pronunciation: (any PronunciationProvider)?
     /// 這次完成頁是否已寫入進度，避免按鈕離開時再寫一次。
@@ -33,7 +35,8 @@ final class AppModel {
             course = loaded
             let loadedEpisodes = try ContentLoader.bundledEpisodes(catalog: loaded.catalog)
             episodes = loadedEpisodes
-            pronunciation = injected ?? PronunciationFactory.make(catalog: loaded.catalog, words: loadedEpisodes.wordSpeech)
+            pronunciation = injected ?? PronunciationFactory.make(catalog: loaded.catalog, words: loadedEpisodes.wordSpeech,
+                                                                     syllables: loadedEpisodes.syllableSpeech)
             progress.refreshLevels(course: loaded)
             startFindCar()
         } catch {
@@ -46,6 +49,7 @@ final class AppModel {
 
     #if DEBUG
     /// 驗證用啟動參數：`-resetProgress`、`-openEpisode`、`-openStage`、`-round`。
+    /// `-openStage merge_cars` 直接開二階，`-round` 是該階的題號（0 起算）。
     /// 舊的 `-openUnit`／`-openLesson`／`-beat`／`-unlockAll` 仍留在 Debug binary，但入口已改成車車流程。
     private func openFromLaunchArguments() {
         let arguments = ProcessInfo.processInfo.arguments
@@ -62,6 +66,7 @@ final class AppModel {
         if arguments.contains("-openEpisode") || arguments.contains("-round") || arguments.contains("-resetProgress") {
             startFindCar(episodeID: episodeID, startRound: round)
         }
+        if value("-openStage") == "merge_cars" { startMergeCars(episodeID: episodeID, startRound: round) }
         // 保留舊參數名稱，讓驗證 skill 仍能辨識 Debug build。
         _ = intValue("-openUnit")
         _ = intValue("-openLesson")
@@ -83,6 +88,7 @@ final class AppModel {
         activeLesson = nil
         activeLevel = nil
         didPersistCelebration = false
+        closeGames()
         gameStore = GameStore(
             episode: episode,
             catalog: course.catalog,
@@ -92,8 +98,33 @@ final class AppModel {
         )
     }
 
+    /// 這一集有沒有二階；沒有就不顯示「玩合體」。
+    var canPlayMergeCars: Bool { (gameStore?.episode ?? mergeStore?.episode)?.mergeCars != nil }
+
+    private func startMergeCars(episodeID: String? = nil, startRound: Int = 0) {
+        guard let course, let id = episodeID ?? gameStore?.episode.episodeID ?? mergeStore?.episode.episodeID,
+              let episode = episodes?.episode(id: id),
+              let store = MergeStore(episode: episode, catalog: course.catalog, pronunciation: pronunciation,
+                                     speaker: narrator, startRound: startRound) else { return }
+        didPersistCelebration = false
+        closeGames()
+        mergeStore = store
+    }
+
+    private func closeGames() {
+        gameStore?.close()
+        mergeStore?.close()
+        gameStore = nil
+        mergeStore = nil
+    }
+
     /// 完成頁一出現就寫入進度。同一局這次只寫一次。
     func persistCelebrationIfNeeded() {
+        if !didPersistCelebration, let store = mergeStore, store.phase == .celebrate {
+            progress.completeStage(store.progressID, stars: store.starsEarned)
+            didPersistCelebration = true
+            return
+        }
         if !didPersistCelebration, let store = gameStore, store.phase == .celebrate {
             progress.completeStage(store.progressID, stars: store.starsEarned)
             didPersistCelebration = true
@@ -108,19 +139,25 @@ final class AppModel {
 
     func finishGame() {
         persistCelebrationIfNeeded()
-        restartGame()
+        restartFindCar()
     }
 
     func exitGame() {
         persistCelebrationIfNeeded()
-        restartGame()
+        restartFindCar()
     }
 
-    /// 畫面還在時換新的一局。`GameView` 是同一個畫面，`onAppear` 不會再跑，所以在這裡開始念第一題。
-    /// 兩局共用語音，要先停舊的再開始新的，新的第一句才不會被切斷。
-    private func restartGame() {
-        gameStore?.pause()
-        startFindCar()
+    /// 進二階，或從二階完成頁再玩一次。
+    func playMergeCars() {
+        persistCelebrationIfNeeded()
+        startMergeCars()
+        mergeStore?.start()
+    }
+
+    /// 換新的一局時畫面可能是同一個，`onAppear` 不會再跑，所以在這裡開始念第一題（`start()` 重複呼叫無妨）。
+    /// 兩局共用語音，`startFindCar` 會先關掉舊的，新的第一句才不會被切斷。
+    private func restartFindCar() {
+        startFindCar(episodeID: gameStore?.episode.episodeID ?? mergeStore?.episode.episodeID)
         gameStore?.start()
     }
 

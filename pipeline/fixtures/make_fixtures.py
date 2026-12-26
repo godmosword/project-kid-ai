@@ -112,6 +112,24 @@ def main() -> None:
     extra_episode["ep-06.json"]["unexpected"] = True
     write_case("invalid", "episode_unknown_field", extra_episode, ["R-CLOSED", "R-EP-REF"])
 
+    def merge_case(name: str, codes: list[str], change) -> None:
+        files = deepcopy(base)
+        episode = files["ep-06.json"]
+        change(episode, episode["stages"]["merge_cars"]["rounds"])
+        write_case("invalid", f"merge_{name}", files, codes)
+
+    merge_case("missing_syllable", ["R-EP-REF"], lambda ep, rounds: rounds[0].update(syllable="syl_missing"))
+    merge_case("initial_not_initial", ["R-EP-MERGE"], lambda ep, rounds: rounds[0].update(initial_car="sym_o"))
+    merge_case("final_is_initial", ["R-EP-MERGE"], lambda ep, rounds: rounds[0].update(final_car="sym_p"))
+    merge_case("parts_mismatch", ["R-EP-SPELL"], lambda ep, rounds: ep["syllables"][0].update(zhuyin="ㄅㄜ"))
+    merge_case("cars_mismatch", ["R-EP-SPELL"], lambda ep, rounds: rounds[0].update(final_car="sym_e"))
+    merge_case("tts_glyph", ["R-EP-TTS"], lambda ep, rounds: ep["syllables"][0].update(tts_text="ㄅㄚ"))
+    merge_case("duplicate_round", ["R-DUP-ID"], lambda ep, rounds: rounds[1].update(id="m1"))
+    merge_case("first_has_distractor", ["R-EP-MERGE"], lambda ep, rounds: rounds[0].update(distractors=["sym_e"]))
+    merge_case("missing_distractor", ["R-EP-MERGE"], lambda ep, rounds: rounds[1].pop("distractors"))
+    merge_case("distractor_is_answer", ["R-EP-MERGE"], lambda ep, rounds: rounds[1].update(distractors=["sym_e"]))
+    merge_case("unknown_distractor", ["R-EP-REF"], lambda ep, rounds: rounds[1].update(distractors=["sym_missing"]))
+
     print("wrote fixtures")
 
 

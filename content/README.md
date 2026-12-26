@@ -4,7 +4,7 @@
 
 - `schema/` — JSON Schema（`common`、`zhuyin_symbols`、`zhuyin_level`、`episode`、`episode_index`）
 - `zhuyin/` — 37 符號定義表與 L1–L4 課程
-- `episodes/` — 車車小遊戲單集內容（PR-1 先有 ep-6 的 `find_car`）
+- `episodes/` — 車車小遊戲單集內容（目前只有 ep-6：一階 `find_car`、二階 `merge_cars`）
 
 ## 驗證
 
@@ -47,5 +47,7 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 | R-EP-REF | 車車小遊戲引用了不存在的角色、詞、符號或集數 |
 | R-EP-OPTIONS | 一階選項不是 2–3 個，或正解車不在選項裡 |
 | R-EP-INITIAL | 開頭音題的干擾車和正解開頭音相同 |
-| R-EP-TTS | 詞的 `tts_text` 缺少，或只是注音字形 |
+| R-EP-TTS | 詞或音節的 `tts_text` 缺少，或只是注音字形 |
+| R-EP-SPELL | 音節的 `parts` 和 `zhuyin` 不一致，或二階兩台車合起來不等於音節 |
+| R-EP-MERGE | 二階車的種類不對（左聲母、右韻母），或干擾車數量不對、和正解相同（第 1 題 0 台，之後每題 1 台） |
 | R-EP-IMAGE | 圖 key 不是 `car_*` 或 `prop_*` |

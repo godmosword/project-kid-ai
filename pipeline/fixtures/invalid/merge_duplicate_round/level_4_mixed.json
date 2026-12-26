@@ -1,0 +1,157 @@
+{
+  "kind": "zhuyin_level",
+  "schema_version": "1.0.0",
+  "level": 4,
+  "level_id": "lvl4_mixed",
+  "title": "聽音詞彙與闖關",
+  "unlock_requires": [
+    "lvl3_spelling"
+  ],
+  "lessons": [
+    {
+      "id": "lvl4_lesson_01",
+      "title": "聽音選詞",
+      "required": true,
+      "activities": [
+        {
+          "type": "listen_pick",
+          "id": "act_word_baba",
+          "audio": {
+            "kind": "word",
+            "id": "word_ba4ba5",
+            "text": "爸爸"
+          },
+          "options": [
+            "word_ba4ba5",
+            "word_ma1ma5",
+            "word_ge1ge5"
+          ],
+          "answer": "word_ba4ba5",
+          "option_labels": {
+            "word_ba4ba5": "爸爸",
+            "word_ma1ma5": "媽媽",
+            "word_ge1ge5": "哥哥"
+          }
+        },
+        {
+          "type": "listen_pick",
+          "id": "act_word_mama",
+          "audio": {
+            "kind": "word",
+            "id": "word_ma1ma5",
+            "text": "媽媽"
+          },
+          "options": [
+            "word_ma1ma5",
+            "word_ba4ba5",
+            "word_yi2yi5"
+          ],
+          "answer": "word_ma1ma5",
+          "option_labels": {
+            "word_ma1ma5": "媽媽",
+            "word_ba4ba5": "爸爸",
+            "word_yi2yi5": "阿姨"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lvl4_lesson_02",
+      "title": "綜合闖關",
+      "required": true,
+      "activities": [
+        {
+          "type": "listen_pick",
+          "id": "act_mix_pick_m",
+          "audio": {
+            "kind": "symbol",
+            "id": "sym_m"
+          },
+          "options": [
+            "sym_m",
+            "sym_f",
+            "sym_n"
+          ],
+          "answer": "sym_m"
+        },
+        {
+          "type": "tone_pick",
+          "id": "act_mix_tone_3",
+          "audio": {
+            "kind": "tone",
+            "id": "tone_3"
+          },
+          "options": [
+            "tone_2",
+            "tone_3",
+            "tone_4"
+          ],
+          "answer": "tone_3"
+        },
+        {
+          "type": "spell_drag",
+          "id": "act_mix_ba1",
+          "prompt": "再排一次八",
+          "audio": {
+            "kind": "syllable",
+            "id": "syllable_ba1"
+          },
+          "drag_mode": "order",
+          "items": [
+            {
+              "id": "sym_b",
+              "label": "ㄅ"
+            },
+            {
+              "id": "sym_a",
+              "label": "ㄚ"
+            },
+            {
+              "id": "sym_d",
+              "label": "ㄉ"
+            }
+          ],
+          "correct_order": [
+            "sym_b",
+            "sym_a"
+          ],
+          "tone": 1,
+          "parts": [
+            "sym_b",
+            "sym_a"
+          ]
+        },
+        {
+          "type": "match_drag",
+          "id": "act_mix_match",
+          "prompt": "符號配例字",
+          "drag_mode": "match",
+          "items": [
+            {
+              "id": "sym_b",
+              "label": "ㄅ"
+            },
+            {
+              "id": "sym_m",
+              "label": "ㄇ"
+            }
+          ],
+          "targets": [
+            {
+              "id": "ex_baba",
+              "label": "爸爸"
+            },
+            {
+              "id": "ex_mama",
+              "label": "媽媽"
+            }
+          ],
+          "pairs": {
+            "sym_b": "ex_baba",
+            "sym_m": "ex_mama"
+          }
+        }
+      ]
+    }
+  ]
+}

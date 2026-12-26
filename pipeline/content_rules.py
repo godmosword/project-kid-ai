@@ -327,6 +327,75 @@ def check_episode(doc: dict, catalog: dict | None) -> list[Issue]:
                         break
         elif round_.get("spoken_prefix"):
             issues.append(Issue("R-CLOSED", f"{path}.spoken_prefix", "唸詞題目不得出現 spoken_prefix"))
+    issues += _check_syllables(doc.get("syllables") or [], catalog)
+    issues += _check_merge_cars(doc, catalog)
+    return issues
+
+
+def _catalog_parts(catalog: dict | None) -> tuple[dict[str, dict], dict[str, list[str]]]:
+    """符號 id → 符號；結合韻 id → 拆開的符號 id。id 重複另有 R-DUP-ID，這裡以先出現的為準。"""
+    symbols = {item.get("id"): item for item in reversed((catalog or {}).get("symbols") or [])}
+    compounds = {item.get("id"): item.get("parts") or [] for item in (catalog or {}).get("compounds") or []}
+    return symbols, compounds
+
+
+def _check_syllables(syllables: list[dict], catalog: dict | None) -> list[Issue]:
+    issues = _dup_ids(syllables, "$.syllables")
+    symbols, _ = _catalog_parts(catalog)
+    for index, syllable in enumerate(syllables):
+        path = f"$.syllables[{index}]"
+        zhuyin = syllable.get("zhuyin") or ""
+        parts = syllable.get("parts") or []
+        missing = [part for part in parts if part not in symbols]
+        if catalog is not None and missing:
+            issues.append(Issue("R-EP-REF", f"{path}.parts", f"符號不存在：{'、'.join(missing)}"))
+        elif catalog is not None and "".join(symbols[part].get("symbol") or "" for part in parts) != zhuyin:
+            issues.append(Issue("R-EP-SPELL", f"{path}.parts", f"拼法和 {zhuyin} 不一致"))
+        tts = syllable.get("tts_text") or ""
+        if not tts or tts == zhuyin or all(char in ZHUYIN_GLYPHS for char in tts):
+            issues.append(Issue("R-EP-TTS", f"{path}.tts_text", "音節的 tts_text 不得只是注音字形"))
+        audio_key = syllable.get("audio_key") or ""
+        if not AUDIO_KEY.match(audio_key) or not audio_key.startswith("syllable_"):
+            issues.append(Issue("R-AUDIO-KEY", f"{path}.audio_key", f"音檔 key 格式不對：{audio_key}"))
+    return issues
+
+
+def _check_merge_cars(doc: dict, catalog: dict | None) -> list[Issue]:
+    """二階：第 1 題當教學、沒有干擾車；之後每題剛好一台干擾韻母車。"""
+    rounds = ((doc.get("stages") or {}).get("merge_cars") or {}).get("rounds") or []
+    issues = _dup_ids(rounds, "$.stages.merge_cars.rounds")
+    symbols, compounds = _catalog_parts(catalog)
+    syllables = {item.get("id"): item for item in doc.get("syllables") or []}
+    words = {item.get("id") for item in doc.get("words") or []}
+
+    def is_final(car: str) -> bool:
+        return car in compounds or (symbols.get(car) or {}).get("group") in ("medial", "final")
+
+    for index, round_ in enumerate(rounds):
+        path = f"$.stages.merge_cars.rounds[{index}]"
+        syllable = syllables.get(round_.get("syllable"))
+        if syllable is None:
+            issues.append(Issue("R-EP-REF", f"{path}.syllable", f"找不到音節：{round_.get('syllable')}"))
+        if "word" in round_ and round_["word"] not in words:
+            issues.append(Issue("R-EP-REF", f"{path}.word", f"找不到詞：{round_['word']}"))
+        distractors = round_.get("distractors") or []
+        if len(distractors) != (0 if index == 0 else 1):
+            issues.append(Issue("R-EP-MERGE", f"{path}.distractors", "第 1 題不放干擾車，之後每題剛好一台"))
+        initial, final = round_.get("initial_car"), round_.get("final_car")
+        if final in distractors:
+            issues.append(Issue("R-EP-MERGE", f"{path}.distractors", "干擾車不得和正解相同"))
+        if catalog is None:
+            continue
+        missing = [car for car in [initial, final, *distractors] if car not in symbols and car not in compounds]
+        if missing:
+            issues.append(Issue("R-EP-REF", path, f"車上的符號不存在：{'、'.join(map(str, missing))}"))
+            continue
+        if (symbols.get(initial) or {}).get("group") != "initial":
+            issues.append(Issue("R-EP-MERGE", f"{path}.initial_car", "左邊的車必須是聲母"))
+        elif not all(is_final(car) for car in [final, *distractors]):
+            issues.append(Issue("R-EP-MERGE", f"{path}.final_car", "右邊的車必須是介音、韻母或結合韻"))
+        elif syllable is not None and [initial, *compounds.get(final, [final])] != (syllable.get("parts") or []):
+            issues.append(Issue("R-EP-SPELL", path, "兩台車合起來和音節不一致"))
     return issues
 
 

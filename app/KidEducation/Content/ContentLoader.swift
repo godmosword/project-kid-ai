@@ -196,6 +196,8 @@ enum EpisodeContractCheck {
         let symbolIDs = Set(catalog.symbols.map(\.id))
         for episode in catalogEpisodes.episodes {
             try verify(episode, symbolIDs: symbolIDs, fail: fail)
+            try verifySyllables(episode, catalog: catalog, fail: fail)
+            try verifyMergeCars(episode, catalog: catalog, fail: fail)
         }
     }
 
@@ -239,6 +241,47 @@ enum EpisodeContractCheck {
                     }
                 }
             }
+        }
+    }
+
+    private static func verifySyllables(_ episode: Episode, catalog: ZhuyinCatalog, fail: (String) -> ContentError) throws {
+        guard Set(episode.syllables.map(\.id)).count == episode.syllables.count else {
+            throw fail("\(episode.episodeID) 的音節 id 重複")
+        }
+        for syllable in episode.syllables {
+            let glyphs = try syllable.parts.map { part -> String in
+                guard let symbol = catalog.symbol(id: part) else { throw fail("\(syllable.id) 的符號不存在：\(part)") }
+                return symbol.symbol
+            }
+            guard glyphs.joined() == syllable.zhuyin else { throw fail("\(syllable.id) 的拼法和注音不一致") }
+            guard !syllable.ttsText.isEmpty, !syllable.ttsText.allSatisfy({ catalogGlyphs.contains(String($0)) }) else {
+                throw fail("\(syllable.id) 的 tts_text 不得只是注音字形")
+            }
+            guard syllable.audioKey.hasPrefix("syllable_") else { throw fail("\(syllable.id) 的 audio_key 必須是 syllable_ 開頭") }
+        }
+    }
+
+    /// 二階：第 1 題當教學、沒有干擾車；之後每題剛好一台干擾韻母車。
+    private static func verifyMergeCars(_ episode: Episode, catalog: ZhuyinCatalog, fail: (String) -> ContentError) throws {
+        guard let stage = episode.mergeCars else { return }
+        guard (4...6).contains(stage.rounds.count) else { throw fail("\(episode.episodeID) 的二階必須是 4–6 題") }
+        guard Set(stage.rounds.map(\.id)).count == stage.rounds.count else { throw fail("\(episode.episodeID) 的二階題目 id 重複") }
+        /// 韻母車拆成符號 id；不是介音、韻母或結合韻就回傳 nil。
+        func finalParts(_ car: String) -> [String]? {
+            if let compound = catalog.compound(id: car) { return compound.parts }
+            guard let symbol = catalog.symbol(id: car), symbol.group != .initial else { return nil }
+            return [car]
+        }
+        for (index, round) in stage.rounds.enumerated() {
+            guard let syllable = episode.syllable(id: round.syllable) else { throw fail("\(round.id) 的音節不存在") }
+            if let word = round.word, episode.word(id: word) == nil { throw fail("\(round.id) 的詞不存在") }
+            guard catalog.symbol(id: round.initialCar)?.group == .initial else { throw fail("\(round.id) 左邊的車必須是聲母") }
+            guard let parts = finalParts(round.finalCar), round.distractors.allSatisfy({ finalParts($0) != nil }) else {
+                throw fail("\(round.id) 右邊的車必須是介音、韻母或結合韻")
+            }
+            guard [round.initialCar] + parts == syllable.parts else { throw fail("\(round.id) 兩台車合起來和音節不一致") }
+            guard round.distractors.count == (index == 0 ? 0 : 1) else { throw fail("\(round.id) 的干擾車數量不對") }
+            guard !round.distractors.contains(round.finalCar) else { throw fail("\(round.id) 的干擾車和正解相同") }
         }
     }
 

@@ -3,7 +3,7 @@ import Testing
 @testable import KidEducation
 
 @MainActor
-private final class ImmediateSpeaker: LineSpeaker {
+final class ImmediateSpeaker: LineSpeaker {
     func speak(_ lines: [SpeechLine], userInitiated: Bool, progress: @escaping (SpeechProgress) -> Void) async {
         lines.indices.forEach { progress(.line($0)) }
     }
@@ -69,6 +69,23 @@ struct GameStoreTests {
         #expect(store.wrongAttempts == 0)
     }
 
+    @Test("玩合體只在第 1 題還沒點過車時出現")
+    func untouchedOnlyBeforeFirstTap() async throws {
+        let store = try makeStore()
+        store.start()
+        #expect(store.isUntouched)
+        try await waitUntilUnlocked(store)
+        let answer = try #require(store.episode.answerCharacterID(for: store.round))
+        store.select(try #require(store.round.options.first { $0 != answer }))
+        #expect(!store.isUntouched)
+        try await waitUntilUnlocked(store)
+        store.select(answer)
+        store.advance()
+        #expect(store.roundIndex == 1)
+        #expect(!store.isUntouched)
+        #expect(try !makeStore(startRound: 1).isUntouched)
+    }
+
     @Test("錯過仍完成至少 1 顆星")
     func starsDropAfterMisses() async throws {
         let store = try makeStore()
@@ -97,7 +114,7 @@ struct GameStoreTests {
 
 /// 把念詞、停止照順序記下來，用來確認新的一局沒有被舊的一局切斷。
 @MainActor
-private final class RecordingPronunciation: PronunciationProvider {
+final class RecordingPronunciation: PronunciationProvider {
     enum Event: Equatable {
         case play(PronunciationItem)
         case stop

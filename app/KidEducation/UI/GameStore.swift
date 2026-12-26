@@ -27,6 +27,9 @@ final class GameStore {
     private let pronunciation: (any PronunciationProvider)?
     private let speaker: any LineSpeaker
     private var playToken = 0
+    private var started = false
+    private var closed = false
+    private var tapped = false
 
     init(episode: Episode, catalog: ZhuyinCatalog,
          pronunciation: (any PronunciationProvider)?, speaker: any LineSpeaker,
@@ -42,6 +45,9 @@ final class GameStore {
     var roundCount: Int { rounds.count }
     var round: FindCarRound { rounds[roundIndex] }
     var progressID: String { "\(episode.episodeID).\(stageID)" }
+
+    /// 作答畫面的「玩合體」只在第 1 題還沒點過車時出現，避免玩到一半誤觸。
+    var isUntouched: Bool { phase == .play && roundIndex == 0 && !tapped }
 
     var canAdvance: Bool { phase == .play && outcome != nil }
 
@@ -65,7 +71,10 @@ final class GameStore {
         }
     }
 
+    /// 每一局只生效一次：換局時由 `AppModel` 呼叫，冷啟動時由畫面出現呼叫。
     func start() {
+        guard !started, !closed else { return }
+        started = true
         enterRound(playAudio: true)
     }
 
@@ -75,6 +84,7 @@ final class GameStore {
 
     func select(_ id: String) {
         guard phase == .play, outcome == nil, !inputLocked else { return }
+        tapped = true
         selected = id
         if id == episode.answerCharacterID(for: round) {
             outcome = .success(selected: id)
@@ -99,7 +109,14 @@ final class GameStore {
         }
     }
 
+    /// 換到別的局：停語音一次，之後這局不再碰共用的語音。舊畫面可能比新畫面晚消失。
+    func close() {
+        pause()
+        closed = true
+    }
+
     func pause() {
+        guard !closed else { return }
         playToken += 1
         pronunciation?.stop()
         speaker.stop()
@@ -108,7 +125,7 @@ final class GameStore {
     }
 
     func resume() {
-        if phase != .celebrate { playPrompt() }
+        if !closed, phase != .celebrate { playPrompt() }
     }
 
     private func enterRound(playAudio: Bool) {
@@ -135,6 +152,7 @@ final class GameStore {
         isPlaying = true
         inputLocked = true
         Task {
+            guard token == playToken else { return }
             switch round.prompt {
             case .word:
                 if let word = episode.word(id: round.target) {
@@ -163,6 +181,7 @@ final class GameStore {
         isPlaying = true
         inputLocked = true
         Task {
+            guard token == playToken else { return }
             await speaker.speak([SpeechLine(text: "再試一次", role: .narrator)], userInitiated: false) { _ in }
             guard token == playToken else { return }
             await speaker.speak([SpeechLine(text: spokenPrompt, role: .pronunciation)], userInitiated: true) { _ in }
@@ -180,6 +199,7 @@ final class GameStore {
         isPlaying = true
         inputLocked = true
         Task {
+            guard token == playToken else { return }
             await speaker.speak([SpeechLine(text: text, role: .narrator)], userInitiated: false) { _ in }
             guard token == playToken else { return }
             isPlaying = false

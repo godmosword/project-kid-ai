@@ -26,7 +26,7 @@ C=.claude/skills/verify-kideducation/control-kideducation   # 在 repo 根目錄
   ```
 - 啟動參數（**只在 Debug build**，只能用來準備前置狀態，不能當證明本身）：
   - 冷啟動會直接進入 ep-6 一階「聽聲音找車車」。
-  - UI 測試的 `Flow.launch(round:)` 可送 `-round` 跳到某一題；證明冷啟動路徑時不要帶這個參數。
+  - UI 測試的 `Flow.launch(stage:round:)` 可送 `-openStage merge_cars` 直接開二階、送 `-round` 跳到某一題；證明冷啟動路徑時不要帶這個參數。
   - 舊的 `$C launch --unit`／`--beat`／`--unlock-all`／`--events` 不再改變入口。
 - 準備好的判斷：`$C doctor` 回傳 `"ok": true`。App 本身沒有就緒訊號；要等畫面上看得到的最終狀態（見各功能檔），不要用固定秒數當證明。
 - 結束：見 Cleanup。
@@ -64,7 +64,7 @@ $C build --for-testing && $C install && $C doctor      # doctor 的 ui-tests 要
 $C drive --flow find-car-wrong-then-right              # 只跑、不截圖：回報通過或失敗（連跑 3 次抓不穩定）
 ```
 
-可用的流程：`find-car-launch`、`find-car-wrong-then-right`、`find-car-complete-hold-exit`、`find-car-play-again`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
+可用的流程：`find-car-launch`、`find-car-wrong-then-right`、`find-car-complete-hold-exit`、`find-car-play-again`、`merge-cars-from-find-car`、`merge-cars-wrong-then-right`、`merge-cars-complete-hold-exit`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
 
 **2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開，直接進入找車車）。舊的 `--unit`／`--unlock-all`／`--beat`／`--events` 不再改變入口。**不得**用啟動參數冒充點擊的證明：它們跳過了孩子實際的操作。
 

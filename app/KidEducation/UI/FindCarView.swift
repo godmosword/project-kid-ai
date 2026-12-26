@@ -3,6 +3,8 @@ import SwiftUI
 /// 一階：聽聲音找車車。2–3 張超大卡，只點擊。
 struct FindCarView: View {
     let store: GameStore
+    /// 有值時在喇叭旁邊放「玩合體」；離底部的「下一個」遠一點，減少誤觸。
+    var onMerge: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -23,6 +25,10 @@ struct FindCarView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("再聽一次")
             .accessibilityIdentifier("listen.play")
+            .frame(maxWidth: .infinity)
+            .overlay(alignment: .trailing) {
+                if let onMerge { mergeButton(onMerge) }
+            }
             VStack(spacing: store.round.options.count == 3 ? 8 : 12) {
                 ForEach(store.round.options, id: \.self) { option in
                     carButton(option)
@@ -35,6 +41,22 @@ struct FindCarView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("findcar.home")
+    }
+
+    private func mergeButton(_ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 2) {
+                Image(systemName: "link").font(.title2.bold())
+                Text("玩合體").font(.headline)
+            }
+            .foregroundStyle(Theme.action)
+            .frame(width: 84, height: 72)
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
+            .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius).stroke(Theme.action, lineWidth: 2))
+        }
+        .buttonStyle(.plain)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .accessibilityIdentifier("game.toMerge")
     }
 
     private func carButton(_ id: String) -> some View {

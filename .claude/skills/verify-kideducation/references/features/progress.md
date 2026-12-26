@@ -1,6 +1,6 @@
 # 本機進度
 
-完成一局找車車會給星星與完成頁。看到完成頁時就寫入進度。進度只存在這台裝置的 UserDefaults，關掉 App 再開仍在。資料不含姓名或年齡。
+完成一局找車車或車車合體會給星星與完成頁。兩階分開記（`ep_06.find_car`、`ep_06.merge_cars`）。看到完成頁時就寫入進度。進度只存在這台裝置的 UserDefaults，關掉 App 再開仍在。資料不含姓名或年齡。
 
 ## Sub-features
 
@@ -15,8 +15,10 @@
 ## Driving it with control-kideducation
 
 - `record --flow find-car-complete-hold-exit`：打完一局、完成頁長按 X，回到找車車。
+- `record --flow merge-cars-complete-hold-exit`：二階同樣的路徑。
 
 ## Gotchas
 
 - 隱私宣告含 `NSPrivacyAccessedAPICategoryUserDefaults` 與 `CA92.1`。
 - 還沒到完成頁就長按離開，這局不算完成。
+- 完成頁的按鈕出現 0.8 秒後才生效，避免連點跳過星星。

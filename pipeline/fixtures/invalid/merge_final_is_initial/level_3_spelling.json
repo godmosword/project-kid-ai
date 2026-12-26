@@ -1,0 +1,242 @@
+{
+  "kind": "zhuyin_level",
+  "schema_version": "1.0.0",
+  "level": 3,
+  "level_id": "lvl3_spelling",
+  "title": "二拼與三拼",
+  "unlock_requires": [
+    "lvl2_tones"
+  ],
+  "lessons": [
+    {
+      "id": "lvl3_lesson_01",
+      "title": "二拼練習",
+      "required": true,
+      "activities": [
+        {
+          "type": "spell_drag",
+          "id": "act_ba1",
+          "prompt": "排出八的注音",
+          "audio": {
+            "kind": "syllable",
+            "id": "syllable_ba1"
+          },
+          "drag_mode": "order",
+          "items": [
+            {
+              "id": "sym_b",
+              "label": "ㄅ"
+            },
+            {
+              "id": "sym_a",
+              "label": "ㄚ"
+            },
+            {
+              "id": "sym_p",
+              "label": "ㄆ"
+            }
+          ],
+          "correct_order": [
+            "sym_b",
+            "sym_a"
+          ],
+          "tone": 1,
+          "parts": [
+            "sym_b",
+            "sym_a"
+          ]
+        },
+        {
+          "type": "spell_drag",
+          "id": "act_ma1",
+          "prompt": "排出媽的注音",
+          "audio": {
+            "kind": "syllable",
+            "id": "syllable_ma1"
+          },
+          "drag_mode": "order",
+          "items": [
+            {
+              "id": "sym_m",
+              "label": "ㄇ"
+            },
+            {
+              "id": "sym_a",
+              "label": "ㄚ"
+            },
+            {
+              "id": "sym_n",
+              "label": "ㄋ"
+            }
+          ],
+          "correct_order": [
+            "sym_m",
+            "sym_a"
+          ],
+          "tone": 1,
+          "parts": [
+            "sym_m",
+            "sym_a"
+          ]
+        },
+        {
+          "type": "spell_drag",
+          "id": "act_di4",
+          "prompt": "排出弟的注音",
+          "audio": {
+            "kind": "syllable",
+            "id": "syllable_di4"
+          },
+          "drag_mode": "order",
+          "items": [
+            {
+              "id": "sym_d",
+              "label": "ㄉ"
+            },
+            {
+              "id": "sym_i",
+              "label": "ㄧ"
+            },
+            {
+              "id": "sym_t",
+              "label": "ㄊ"
+            }
+          ],
+          "correct_order": [
+            "sym_d",
+            "sym_i"
+          ],
+          "tone": 4,
+          "parts": [
+            "sym_d",
+            "sym_i"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lvl3_lesson_02",
+      "title": "三拼練習",
+      "required": true,
+      "activities": [
+        {
+          "type": "spell_drag",
+          "id": "act_guo1",
+          "prompt": "排出鍋的注音",
+          "audio": {
+            "kind": "syllable",
+            "id": "syllable_guo1"
+          },
+          "drag_mode": "order",
+          "items": [
+            {
+              "id": "sym_g",
+              "label": "ㄍ"
+            },
+            {
+              "id": "sym_u",
+              "label": "ㄨ"
+            },
+            {
+              "id": "sym_o",
+              "label": "ㄛ"
+            },
+            {
+              "id": "sym_k",
+              "label": "ㄎ"
+            }
+          ],
+          "correct_order": [
+            "sym_g",
+            "sym_u",
+            "sym_o"
+          ],
+          "tone": 1,
+          "parts": [
+            "sym_g",
+            "sym_u",
+            "sym_o"
+          ]
+        },
+        {
+          "type": "spell_drag",
+          "id": "act_hua1",
+          "prompt": "排出花的注音",
+          "audio": {
+            "kind": "syllable",
+            "id": "syllable_hua1"
+          },
+          "drag_mode": "order",
+          "items": [
+            {
+              "id": "sym_h",
+              "label": "ㄏ"
+            },
+            {
+              "id": "sym_u",
+              "label": "ㄨ"
+            },
+            {
+              "id": "sym_a",
+              "label": "ㄚ"
+            },
+            {
+              "id": "sym_f",
+              "label": "ㄈ"
+            }
+          ],
+          "correct_order": [
+            "sym_h",
+            "sym_u",
+            "sym_a"
+          ],
+          "tone": 1,
+          "parts": [
+            "sym_h",
+            "sym_u",
+            "sym_a"
+          ]
+        },
+        {
+          "type": "group_drag",
+          "id": "act_group_bpm",
+          "prompt": "分成聲介韻",
+          "drag_mode": "group",
+          "items": [
+            {
+              "id": "sym_b",
+              "label": "ㄅ"
+            },
+            {
+              "id": "sym_i",
+              "label": "ㄧ"
+            },
+            {
+              "id": "sym_a",
+              "label": "ㄚ"
+            }
+          ],
+          "groups": [
+            {
+              "id": "grp_initial",
+              "label": "聲母"
+            },
+            {
+              "id": "grp_medial",
+              "label": "介音"
+            },
+            {
+              "id": "grp_final",
+              "label": "韻母"
+            }
+          ],
+          "assignments": {
+            "sym_b": "grp_initial",
+            "sym_i": "grp_medial",
+            "sym_a": "grp_final"
+          }
+        }
+      ]
+    }
+  ]
+}
