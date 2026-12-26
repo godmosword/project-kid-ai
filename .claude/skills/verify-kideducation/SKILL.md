@@ -24,7 +24,12 @@ C=.claude/skills/verify-kideducation/control-kideducation   # 在 repo 根目錄
   $C build && $C install                   # xcodegen＋xcodebuild（Debug），寫 .verify/build.json
   $C launch                                # 從主畫面打開 App（會先關掉舊的）
   ```
-- 啟動參數（**只在 Debug build**，只能用來準備前置狀態，不能當證明本身）：`$C launch --unit <0-3> --beat <n>`（直接進某單元的某關）、`--unlock-all`（地圖四個島都可進）、`--events "<操作>"`（開場後套用一串操作，例如 `place:cup_star:blank_where;check`）。單元與關卡編號見 `references/features/README.md`。
+- 啟動參數（**只在 Debug build**，只能用來準備前置狀態，不能當證明本身）：
+  - `$C launch --unit <0-3>`：打開該級的**課程列表**（`level.lessons`），不是課堂。
+  - `$C launch --unlock-all`：地圖四個島都可進。
+  - `$C launch --beat <n>`：**目前沒有作用**。App 只有在同時收到 `-openLesson` 時才會用 `-beat`（`AppModel.openFromLaunchArguments`，`app/KidEducation/UI/MapView.swift`），而 CLI 沒有 `--lesson` 旗標。2026-12-25 實測：`launch --unit 0 --beat 4` 停在該級課程列表。要直接進某一課的某個活動，只能走 UI 測試的 `Flow.launch(unit:lesson:beat:)`（送 `-openUnit`／`-openLesson`／`-beat`），見 `app/KidEducationUITests/FlowSupport.swift`。
+  - `$C launch --events "<操作>"`：**目前沒有作用**。`-events` 只有舊的 `UnitStore.debugEvents` 看得懂，而現在沒有任何程式從啟動參數填它（整個 App 只有 `AppModel.openFromLaunchArguments` 讀啟動參數）。
+  - 單元與課程編號見 `references/features/README.md`。
 - 準備好的判斷：`$C doctor` 回傳 `"ok": true`。App 本身沒有就緒訊號；要等畫面上看得到的最終狀態（見各功能檔），不要用固定秒數當證明。
 - 結束：見 Cleanup。
 
@@ -63,7 +68,7 @@ $C drive --flow map-to-unit1                           # 只跑、不截圖：�
 
 可用的流程：`map-to-unit1`、`hold-to-exit`、`listen-pick`、`tone-pick`、`drag-order`、`progress-persist`、`celebrate-hold-exit`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
 
-**2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開）、`$C launch --unit/--beat/--unlock-all/--events`。**不得**用 `--events` 或 `--beat` 冒充點擊的證明：它們跳過了孩子實際的操作。
+**2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開）、`$C launch --unit/--unlock-all`（`--beat`、`--events` 目前無作用，見 Launch）。**不得**用啟動參數冒充點擊的證明：它們跳過了孩子實際的操作。
 
 - 語音：模擬器可能沒有 zh-TW 語音，這時字會一次全部顯示（CRITICAL-9 的路徑）；影片沒有聲音。截圖與影片**證明不了語音**，只能證明畫面。
 - 旁白時間不固定：等畫面出現最終狀態，不要只睡固定秒數就宣稱完成。
@@ -83,10 +88,12 @@ $C drive --flow map-to-unit1                           # 只跑、不截圖：�
 ```bash
 RUN=$($C run new --feature listen-pick --entry listen-pick | python3 -c 'import sys,json;print(json.load(sys.stdin)["run"])')
 $C record --flow listen-pick --run $RUN                # 前置畫面 → 真實點擊 → 最終狀態
-$C snapshot --run $RUN --name listen-tree --unit 0 --beat 4   # 需要時：無障礙元素樹（JSON）
+$C snapshot --run $RUN --name lesson-list-tree --unit 0   # 需要時：無障礙元素樹（JSON）
 ```
 
 `record --flow` 不錄影：測試約每 0.5 秒截一張圖，CLI 以 4 fps 接成 ≤20 秒的**縮時影片**（MP4＋GIF），點擊前兩格用橘色框標出被點的元素，最後一格另存成 `<flow>-end.png`。流程沒通過就不留任何證據（exit 6）。
+
+`snapshot` 的畫面由啟動參數決定，所以只到得了地圖與課程列表（`--beat` 無作用，見 Launch）。目前沒有自動化方法取得課堂元素樹：`SnapshotTree` 也只套用同一組啟動參數，進不了課堂。
 
 **只打開 App 的證據（V1 的做法，例如 `map/app-launch`）：**
 
@@ -142,7 +149,7 @@ $C cleanup             # 只停本次啟動的：錄影（核對 pid 身分）�
 - **agent 只提案，不改檔、不 commit**：Claude Code 在無頭模式下不准改 `.claude/` 底下的檔案（allow 規則與 `acceptEdits` 都放不過，2026-09-29 實測）。
   - agent 把改好的完整檔案寫到 `.verify/maintain-proposed/<相對於本目錄的路徑>`（例如 `.verify/maintain-proposed/references/features/unit-flow.md`），run notes 寫到 `.verify/maintain-notes.md`。權限見 `maintain/maintain-settings.json`：只能寫 `.verify/`、git 只能 `status`、不能跑 python。
   - 只能提案 `SKILL.md` 與 `references/**/*.md`；harness（`control-kideducation`、`lib/`、`maintain/`、`tests/`）的問題寫進 run notes，另走 `/agent-plan`。不然 agent 可以改掉防護。
-  - `control-kideducation` 只能用列出的子命令。從專用 clone 執行時，不看環境變數，一律拒絕 `evidence publish`（含 dry-run）、`maintain`（wrapper 的 `run` 除外）和 `KidEducation-Maintain` 以外的模擬器；agent 的環境（`KIDEDUCATION_MAINTAIN_AGENT=1`）連 `maintain run` 也拒絕。也不能 push、不能用 `gh`。
+  - `control-kideducation` 只能用列出的子命令。從專用 clone 執行時，不看環境變數，一律拒絕 `evidence publish`（含 dry-run）、`maintain`（wrapper 的 `run` 除外）和 `KidEducation-Maintain` 以外的模擬器；agent 的環境（`KIDEDUCATION_MAINTAIN_AGENT=1`）連 `maintain run` 也拒絕。也不能 push、不能用 `gh`。失敗訊息裡的 `fix` 有時會寫 `--sim KidEducation-Maintain`；維護模式下 `--sim` 被權限擋住，照做時去掉它（已預設專用模擬器）。
 - **wrapper 的硬性防護**（`lib/kideducation_maintain.py`，不依賴模型守規矩）：
   - agent 不准動 git：有任何 commit、index 或工作樹改動（`.verify/` 除外）就是越界。
   - 提案只准 `SKILL.md` 與 `references/**/*.md`、不准 symlink、要是 UTF-8 純文字（≤200 KB）；通過才由 wrapper 套用，並用 repo 設好的 git 身分 commit。
@@ -179,5 +186,5 @@ $C maintain uninstall            # 移除 LaunchAgent 與 bootstrap；專用 clo
 - 測試：`python3 -m unittest discover .claude/skills/verify-kideducation/tests`（不需要 Xcode、模擬器或網路；`test_maintain.py` 會用本機暫存的 git repo）。
 - 需要：Xcode、XcodeGen、ffmpeg／ffprobe（`brew install ffmpeg`，產生 GIF 與驗證錄影）、已登入的 `gh`（發布證據）。
 - 功能地圖：[`references/features/`](references/features/)（每個功能一個檔，四個 H2：`Sub-features`、`How to get to it (user POV)`、`Driving it with control-kideducation`、`Gotchas`）。這裡刻意用 `references/features/`，不是 generator 預設的 `features/`，和 pstack 範例 repo 一致。
-- 設計對照：[`references/design-map.md`](references/design-map.md)（功能 → 對應設計參考與目前差異；舊 `design/midfi/` 已於轉型清場時移除，注音版設計稿待補）。
+- 設計對照：[`references/design-map.md`](references/design-map.md)（功能 → 對應設計參考與目前差異）。注音版 mid-fi 七張畫面在 `design/midfi/`（`index.html` 是總覽），色票與尺寸以 `design/tokens/kideducation.tokens.json`、`design/style-tile/index.html` 為準；核准狀態寫在 `design-map.md` 開頭。
 - 維護：用 `/maintain-verification-skill`（來源 pstack `cursor/plugins@ecc249f`，放在 `~/.claude/skills/`）保持地圖和 App 一致。只能改這個目錄；最多開一個 PR；不得自己合併。

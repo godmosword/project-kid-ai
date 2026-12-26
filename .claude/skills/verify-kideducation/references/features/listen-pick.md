@@ -10,8 +10,8 @@
 
 ## How to get to it (user POV)
 
-- L1 課程先看認讀卡，再進入聽選。
-- 驗證可用 `-openUnit 0 -openLesson 0 -beat 4` 準備到聽選畫面。
+- L1 課程先看認讀卡，再進入聽選（L1 第一課是 4 張認讀卡＋1 題聽選）。
+- 驗證時由 UI 測試的 `Flow.launch(unit: 0, lesson: 0, beat: 4)`（送出 `-openUnit 0 -openLesson 0 -beat 4`）準備到聽選畫面。
 
 ## Driving it with control-kideducation
 
@@ -20,3 +20,4 @@
 ## Gotchas
 
 - 啟動參數只準備前置，證明仍靠真實點擊。
+- `control-kideducation launch` 沒有 `--lesson`，`--beat` 目前沒有作用：`launch --unit 0 --beat 4` 只會停在該級課程列表（2026-12-25 實測），到不了聽選畫面。
