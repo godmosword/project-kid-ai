@@ -95,6 +95,80 @@ struct GameStoreTests {
     }
 }
 
+/// 把念詞、停止照順序記下來，用來確認新的一局沒有被舊的一局切斷。
+@MainActor
+private final class RecordingPronunciation: PronunciationProvider {
+    enum Event: Equatable {
+        case play(PronunciationItem)
+        case stop
+    }
+
+    var events: [Event] = []
+    var plays: [Event] { events.filter { $0 != .stop } }
+
+    func play(_ item: PronunciationItem) async { events.append(.play(item)) }
+    func stop() { events.append(.stop) }
+    func canPlay(_ item: PronunciationItem) -> Bool { true }
+}
+
+@MainActor
+@Suite("換新的一局會自動念第一題")
+struct GameRestartTests {
+    private func check(finishFirst: Bool, _ restart: (AppModel) -> Void) async throws {
+        let suite = "progress.restart.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let pronunciation = RecordingPronunciation()
+        let model = AppModel(progress: ProgressStore(defaults: defaults, key: "progress.v1"),
+                             speaker: ImmediateSpeaker(), pronunciation: pronunciation)
+        let old = try #require(model.gameStore)
+        old.start()
+        try await settle(old)
+        if finishFirst {
+            for _ in 0..<old.roundCount {
+                old.select(try #require(old.episode.answerCharacterID(for: old.round)))
+                old.advance()
+                try await settle(old)
+            }
+            #expect(old.phase == .celebrate)
+        }
+        pronunciation.events = []
+
+        restart(model)
+
+        let new = try #require(model.gameStore)
+        #expect(new !== old)
+        #expect(new.roundIndex == 0)
+        #expect(new.phase == .play)
+        try await settle(new)
+        let word = try #require(new.episode.word(id: new.round.target))
+        #expect(pronunciation.plays == [.play(.word(word.audioKey))])
+        #expect(pronunciation.events.last == .play(.word(word.audioKey)))
+    }
+
+    private func settle(_ store: GameStore) async throws {
+        for _ in 0..<100 where store.inputLocked {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(!store.inputLocked)
+    }
+
+    @Test("完成頁按再玩一次")
+    func playAgain() async throws {
+        try await check(finishFirst: true) { $0.finishGame() }
+    }
+
+    @Test("完成頁長按 X")
+    func holdExitFromCelebrate() async throws {
+        try await check(finishFirst: true) { $0.exitGame() }
+    }
+
+    @Test("玩到一半長按 X")
+    func holdExitMidGame() async throws {
+        try await check(finishFirst: false) { $0.exitGame() }
+    }
+}
+
 @MainActor
 @Suite("完成頁出現就寫入車車進度")
 struct GameProgressTests {

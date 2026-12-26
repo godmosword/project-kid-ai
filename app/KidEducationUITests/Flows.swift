@@ -50,13 +50,30 @@ final class FlowFindCarCompleteHoldExit: FlowTestCase {
         }
         Frames.end()
     }
+}
 
+/// 打完一局按「再玩一次」，回到第 1 題。
+final class FlowFindCarPlayAgain: FlowTestCase {
     @MainActor
-    private func playRound(_ app: XCUIApplication, answer: String) {
-        let option = Flow.element(app, "option.\(answer)")
-        Frames.tap(option, until: "答對後可以前進") { Flow.element(app, "unit.next").exists }
-        Frames.tap(Flow.element(app, "unit.next"))
+    func testFlow() {
+        // 從最後一題開始準備前置狀態；要證明的是「完成 → 再玩一次 → 第 1 題」。
+        let app = Flow.launch(round: 3)
+        Flow.waitHittable(Flow.element(app, "listen.play"))
+        Frames.begin()
+        playRound(app, answer: "car_tricycle")
+        Frames.tap(Flow.element(app, "game.playAgain"), until: "回到第 1 題") {
+            // 第 1 題只有救護車和巴士兩張卡
+            Flow.element(app, "option.car_ambulance_anan").exists && !Flow.element(app, "option.car_tricycle").exists
+        }
+        Frames.end()
     }
+}
+
+@MainActor
+private func playRound(_ app: XCUIApplication, answer: String) {
+    let option = Flow.element(app, "option.\(answer)")
+    Frames.tap(option, until: "答對後可以前進") { Flow.element(app, "unit.next").exists }
+    Frames.tap(Flow.element(app, "unit.next"))
 }
 
 /// `control-kideducation snapshot`：把目前畫面的無障礙元素樹寫到握手資料夾（tree.txt）。
