@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kideducation.invalid/schema/episode_index.schema.json",
+  "title": "車車小遊戲集數索引 v1",
+  "description": "列出可玩的故事集。物件封閉。",
+  "type": "object",
+  "required": ["kind", "schema_version", "episodes"],
+  "properties": {
+    "kind": { "const": "episode_index" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "episodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/id" }
+    }
+  },
+  "unevaluatedProperties": false
+}

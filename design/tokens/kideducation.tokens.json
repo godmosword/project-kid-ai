@@ -2,9 +2,10 @@
   "$description": "ㄅㄆㄇ冒險島設計 token v1（W3C Design Tokens 格式，可匯入 Figma 的 Tokens Studio 等外掛，之後也轉成 SwiftUI）。來源與規則見 docs/art/art-spec.md 第 4 節；改值時兩邊一起改，並重新驗算對比。",
   "color": {
     "$type": "color",
-    "bg": { "$value": "#FFF8EC", "$description": "兒童畫面底色（奶油色）" },
+    "bg": { "$value": "#FFFDF7", "$description": "兒童畫面底色（暖米白紙質）" },
     "surface": { "$value": "#FFFFFF", "$description": "卡片" },
-    "ink": { "$value": "#2B2B3A", "$description": "主要文字；bg 上 13.2:1" },
+    "ink": { "$value": "#2D2A26", "$description": "主要文字與注音；bg 上 14.0:1" },
+    "accent": { "$value": "#E86A33", "$description": "暖橘；bg 上約 3.16:1，只能用在很大的字或星星" },
     "ink-secondary": { "$value": "#5C5C7A", "$description": "次要文字；bg 上 6.1:1" },
     "island": {
       "recognize": { "$value": "#F5B82E", "$description": "L1 符號認讀島（黃，舊 key 保留）；配 ink 7.8:1" },

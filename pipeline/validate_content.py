@@ -18,14 +18,21 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
-from content_rules import Issue, check_course, check_level, check_strings, check_symbols
+from content_rules import (
+    Issue, check_course, check_episode, check_episode_index, check_level, check_strings, check_symbols,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 SCHEMA_DIR = CONTENT_DIR / "schema"
 FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 
-SCHEMA_FILES = {"zhuyin_symbols": "zhuyin_symbols.schema.json", "zhuyin_level": "zhuyin_level.schema.json"}
+SCHEMA_FILES = {
+    "zhuyin_symbols": "zhuyin_symbols.schema.json",
+    "zhuyin_level": "zhuyin_level.schema.json",
+    "episode": "episode.schema.json",
+    "episode_index": "episode_index.schema.json",
+}
 
 KEYWORD_CODES = {
     None: "R-CLOSED",
@@ -108,6 +115,8 @@ def validate_set(files: list[Path], validators: dict) -> dict[Path, list[Issue]]
     catalog_path = None
     levels: list[tuple[Path, dict]] = []
     known_levels: dict[str, int] = {}
+    episodes: list[tuple[Path, dict]] = []
+    index_docs: list[tuple[Path, dict]] = []
     for path in files:
         doc, issues = load_json(path)
         if doc is not None:
@@ -126,28 +135,40 @@ def validate_set(files: list[Path], validators: dict) -> dict[Path, list[Issue]]
                     levels.append((path, doc))
                     if isinstance(doc.get("level_id"), str) and isinstance(doc.get("level"), int):
                         known_levels[doc["level_id"]] = doc["level"]
+                elif not shape and kind == "episode":
+                    episodes.append((path, doc))
+                elif not shape and kind == "episode_index":
+                    index_docs.append((path, doc))
         results[path] = issues
     for path, doc in levels:
         results[path] += check_level(doc, catalog, known_levels)
-    course_issues = check_course([doc for _, doc in levels])
     if levels:
-        results[levels[0][0]] += course_issues
-    elif catalog_path is not None:
-        results[catalog_path] += course_issues
+        results[levels[0][0]] += check_course([doc for _, doc in levels])
+    elif catalog_path is not None and not episodes and not index_docs:
+        results[catalog_path] += check_course([])
+    episode_ids = {doc.get("episode_id") for _, doc in episodes if isinstance(doc.get("episode_id"), str)}
+    for path, doc in episodes:
+        results[path] += check_episode(doc, catalog)
+    for path, doc in index_docs:
+        results[path] += check_episode_index(doc, episode_ids)
     return results
 
 
 def content_files() -> list[Path]:
+    files: list[Path] = []
     zhuyin = CONTENT_DIR / "zhuyin"
-    if not zhuyin.exists():
-        return []
-    return sorted(path for path in zhuyin.glob("*.json"))
+    if zhuyin.exists():
+        files.extend(sorted(path for path in zhuyin.glob("*.json")))
+    episodes = CONTENT_DIR / "episodes"
+    if episodes.exists():
+        files.extend(sorted(path for path in episodes.glob("*.json")))
+    return files
 
 
 def run_content(validators: dict) -> int:
     files = content_files()
     if not files:
-        print("content/zhuyin 沒有內容檔")
+        print("content/ 沒有內容檔")
         return 1
     failed = False
     for path, issues in validate_set(files, validators).items():
@@ -164,7 +185,7 @@ def run_content(validators: dict) -> int:
 def run_fixtures(validators: dict) -> int:
     failed = False
     for case in sorted(p for p in FIXTURES_DIR.glob("*/*") if p.is_dir()):
-        files = sorted(p for p in case.glob("*.json") if p.name != "expected.json")
+        files = sorted(p for p in case.rglob("*.json") if p.name != "expected.json")
         found = sorted({issue.code for issues in validate_set(files, validators).values() for issue in issues})
         expected_file = case / "expected.json"
         expected = sorted(json.loads(expected_file.read_text(encoding="utf-8"))["codes"]) if expected_file.exists() else []

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Verify ㄅㄆㄇ冒險島
 
-ㄅㄆㄇ冒險島是給 3–8 歲孩子的 SwiftUI 注音學習 App（地圖 → L1–L4 課堂）。這個 skill 用 `control-kideducation` 在**專用模擬器**上操作它並留下證據。證據會公開，**永遠不得有兒童資料**。
+ㄅㄆㄇ冒險島是給 3–8 歲孩子的 SwiftUI App。PR-1 入口是冷啟動直接進入 ep-6〈安安救護車〉的一階「聽聲音找車車」。這個 skill 用 `control-kideducation` 在**專用模擬器**上操作它並留下證據。證據會公開，**永遠不得有兒童資料**。
 
 `control-kideducation --help` 列出所有命令、旗標和範例；每個命令輸出 JSON，失敗時附 `fix`（修法）與固定的結束碼：0 成功｜2 用法錯｜3 環境不對｜4 拒絕危險操作｜5 外部命令失敗｜6 證據不合格｜7 舊 build。
 
@@ -25,11 +25,9 @@ C=.claude/skills/verify-kideducation/control-kideducation   # 在 repo 根目錄
   $C launch                                # 從主畫面打開 App（會先關掉舊的）
   ```
 - 啟動參數（**只在 Debug build**，只能用來準備前置狀態，不能當證明本身）：
-  - `$C launch --unit <0-3>`：打開該級的**課程列表**（`level.lessons`），不是課堂。
-  - `$C launch --unlock-all`：地圖四個島都可進。
-  - `$C launch --beat <n>`：**目前沒有作用**。App 只有在同時收到 `-openLesson` 時才會用 `-beat`（`AppModel.openFromLaunchArguments`，`app/KidEducation/UI/MapView.swift`），而 CLI 沒有 `--lesson` 旗標。2026-12-25 實測：`launch --unit 0 --beat 4` 停在該級課程列表。要直接進某一課的某個活動，只能走 UI 測試的 `Flow.launch(unit:lesson:beat:)`（送 `-openUnit`／`-openLesson`／`-beat`），見 `app/KidEducationUITests/FlowSupport.swift`。
-  - `$C launch --events "<操作>"`：**目前沒有作用**。`-events` 只有舊的 `UnitStore.debugEvents` 看得懂，而現在沒有任何程式從啟動參數填它（整個 App 只有 `AppModel.openFromLaunchArguments` 讀啟動參數）。
-  - 單元與課程編號見 `references/features/README.md`。
+  - 冷啟動會直接進入 ep-6 一階「聽聲音找車車」。
+  - UI 測試的 `Flow.launch(round:)` 可送 `-round` 跳到某一題；證明冷啟動路徑時不要帶這個參數。
+  - 舊的 `$C launch --unit`／`--beat`／`--unlock-all`／`--events` 不再改變入口。
 - 準備好的判斷：`$C doctor` 回傳 `"ok": true`。App 本身沒有就緒訊號；要等畫面上看得到的最終狀態（見各功能檔），不要用固定秒數當證明。
 - 結束：見 Cleanup。
 
@@ -63,12 +61,12 @@ C=.claude/skills/verify-kideducation/control-kideducation   # 在 repo 根目錄
 
 ```bash
 $C build --for-testing && $C install && $C doctor      # doctor 的 ui-tests 要是「和目前原始碼一致」
-$C drive --flow map-to-unit1                           # 只跑、不截圖：回報通過或失敗（連跑 3 次抓不穩定）
+$C drive --flow find-car-wrong-then-right              # 只跑、不截圖：回報通過或失敗（連跑 3 次抓不穩定）
 ```
 
-可用的流程：`map-to-unit1`、`hold-to-exit`、`listen-pick`、`tone-pick`、`drag-order`、`progress-persist`、`celebrate-hold-exit`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
+可用的流程：`find-car-launch`、`find-car-wrong-then-right`、`find-car-complete-hold-exit`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
 
-**2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開）、`$C launch --unit/--unlock-all`（`--beat`、`--events` 目前無作用，見 Launch）。**不得**用啟動參數冒充點擊的證明：它們跳過了孩子實際的操作。
+**2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開，直接進入找車車）。舊的 `--unit`／`--unlock-all`／`--beat`／`--events` 不再改變入口。**不得**用啟動參數冒充點擊的證明：它們跳過了孩子實際的操作。
 
 - 語音：模擬器可能沒有 zh-TW 語音，這時字會一次全部顯示（CRITICAL-9 的路徑）；影片沒有聲音。截圖與影片**證明不了語音**，只能證明畫面。
 - 旁白時間不固定：等畫面出現最終狀態，不要只睡固定秒數就宣稱完成。
@@ -86,9 +84,9 @@ $C drive --flow map-to-unit1                           # 只跑、不截圖：�
 **真實點擊的證據（首選）：**
 
 ```bash
-RUN=$($C run new --feature listen-pick --entry listen-pick | python3 -c 'import sys,json;print(json.load(sys.stdin)["run"])')
-$C record --flow listen-pick --run $RUN                # 前置畫面 → 真實點擊 → 最終狀態
-$C snapshot --run $RUN --name lesson-list-tree --unit 0   # 需要時：無障礙元素樹（JSON）
+RUN=$($C run new --feature find-car --entry cold-launch | python3 -c 'import sys,json;print(json.load(sys.stdin)["run"])')
+$C record --flow find-car-wrong-then-right --run $RUN  # 前置畫面 → 真實點擊 → 最終狀態
+$C snapshot --run $RUN --name findcar-tree            # 需要時：無障礙元素樹（JSON）
 ```
 
 `record --flow` 不錄影：測試約每 0.5 秒截一張圖，CLI 以 4 fps 接成 ≤20 秒的**縮時影片**（MP4＋GIF），點擊前兩格用橘色框標出被點的元素，最後一格另存成 `<flow>-end.png`。流程沒通過就不留任何證據（exit 6）。

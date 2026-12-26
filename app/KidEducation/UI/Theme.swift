@@ -2,9 +2,11 @@ import SwiftUI
 
 /// 對應 design/tokens/kideducation.tokens.json（改值時兩邊一起改）。
 enum Theme {
-    static let bg = Color(hex: 0xFFF8EC)
+    static let bg = Color(hex: 0xFFFDF7)
     static let surface = Color.white
-    static let ink = Color(hex: 0x2B2B3A)
+    static let ink = Color(hex: 0x2D2A26)
+    /// 暖橘對比只有約 3.16:1，只能用在很大的字。
+    static let accent = Color(hex: 0xE86A33)
     static let inkSecondary = Color(hex: 0x5C5C7A)
     static let action = Color(hex: 0x1A7A4B)
     static let neutralRetry = Color(hex: 0xE9E4DA)

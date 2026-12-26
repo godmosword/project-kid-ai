@@ -7,7 +7,15 @@ enum RepoContent {
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         .appendingPathComponent("content/zhuyin")
 
+    static let episodesDirectory = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent("content/episodes")
+
     static func course() throws -> ZhuyinCourse { try ContentLoader.loadCourse(directory: directory) }
+
+    static func episodes() throws -> EpisodeCatalog {
+        try ContentLoader.loadEpisodes(directory: episodesDirectory, catalog: try course().catalog)
+    }
 }
 
 @Suite("注音課程資料")

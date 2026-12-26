@@ -44,8 +44,9 @@ protocol PronunciationProvider: AnyObject {
 
 enum PronunciationFactory {
     @MainActor
-    static func make(catalog: ZhuyinCatalog, kind: PronunciationProviderKind = PronunciationSettings.provider) -> any PronunciationProvider {
-        let speech = ZhuyinSpeechText(catalog: catalog)
+    static func make(catalog: ZhuyinCatalog, words: [String: String] = [:],
+                     kind: PronunciationProviderKind = PronunciationSettings.provider) -> any PronunciationProvider {
+        let speech = ZhuyinSpeechText(catalog: catalog, words: words)
         let system = SystemTTSProvider(speech: speech)
         switch kind {
         case .systemTTS:

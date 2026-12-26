@@ -20,6 +20,10 @@ targets:
       - path: ../content/zhuyin
         type: folder
         buildPhase: resources
+      # 車車小遊戲內容：打包成 App 內的 episodes/
+      - path: ../content/episodes
+        type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.godmosword.kideducation

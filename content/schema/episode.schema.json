@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kideducation.invalid/schema/episode.schema.json",
+  "title": "車車小遊戲單集內容 v1",
+  "description": "一集故事後的聽聲音找車車題庫。物件封閉。PR-1 只要求 find_car。",
+  "type": "object",
+  "required": ["kind", "schema_version", "episode_id", "source_slug", "title", "cover_image", "characters", "words", "stages"],
+  "properties": {
+    "kind": { "const": "episode" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/semver" },
+    "episode_id": { "$ref": "common.schema.json#/$defs/id" },
+    "source_slug": { "type": "string", "pattern": "^ep-[0-9]+$", "maxLength": 16 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "cover_image": { "$ref": "common.schema.json#/$defs/id" },
+    "characters": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/character" }
+    },
+    "words": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/word" }
+    },
+    "syllables": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/syllable" }
+    },
+    "stages": { "$ref": "#/$defs/stages" }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "character": {
+      "type": "object",
+      "required": ["id", "name", "vehicle_word", "image"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "vehicle_word": { "$ref": "common.schema.json#/$defs/id" },
+        "image": { "$ref": "common.schema.json#/$defs/id" }
+      },
+      "unevaluatedProperties": false
+    },
+    "word": {
+      "type": "object",
+      "required": ["id", "text", "zhuyin", "initial", "tts_text", "audio_key", "image"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 6 },
+        "zhuyin": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "initial": { "$ref": "common.schema.json#/$defs/id" },
+        "tts_text": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "audio_key": { "$ref": "common.schema.json#/$defs/id" },
+        "image": { "$ref": "common.schema.json#/$defs/id" }
+      },
+      "unevaluatedProperties": false
+    },
+    "syllable": {
+      "type": "object",
+      "required": ["id", "zhuyin", "parts", "tone", "tts_text", "audio_key"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "zhuyin": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "parts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        },
+        "tone": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "tts_text": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "audio_key": { "$ref": "common.schema.json#/$defs/id" }
+      },
+      "unevaluatedProperties": false
+    },
+    "stages": {
+      "type": "object",
+      "required": ["find_car"],
+      "properties": {
+        "find_car": { "$ref": "#/$defs/findCarStage" },
+        "merge_cars": { "$ref": "#/$defs/mergeStage" },
+        "tone_road": { "$ref": "#/$defs/toneStage" }
+      },
+      "unevaluatedProperties": false
+    },
+    "findCarStage": {
+      "type": "object",
+      "required": ["rounds"],
+      "properties": {
+        "rounds": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/findCarRound" }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "findCarRound": {
+      "type": "object",
+      "required": ["id", "prompt", "target", "options"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "prompt": { "enum": ["word", "initial"] },
+        "target": { "$ref": "common.schema.json#/$defs/id" },
+        "spoken_prefix": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "mergeStage": {
+      "type": "object",
+      "required": ["rounds"],
+      "properties": {
+        "rounds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/mergeRound" }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "mergeRound": {
+      "type": "object",
+      "required": ["id", "syllable", "initial_car", "final_car"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "syllable": { "$ref": "common.schema.json#/$defs/id" },
+        "initial_car": { "$ref": "common.schema.json#/$defs/id" },
+        "final_car": { "$ref": "common.schema.json#/$defs/id" },
+        "distractors": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "toneStage": {
+      "type": "object",
+      "required": ["rounds"],
+      "properties": {
+        "rounds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/toneRound" }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "toneRound": {
+      "type": "object",
+      "required": ["id", "syllable", "tone", "options"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "syllable": { "$ref": "common.schema.json#/$defs/id" },
+        "tone": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "type": "integer", "minimum": 1, "maximum": 4 }
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

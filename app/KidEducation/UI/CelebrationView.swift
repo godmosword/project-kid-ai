@@ -1,15 +1,19 @@
 import SwiftUI
 
-/// 完成一課：星星與正向鼓勵，再回地圖或課程列表。
+/// 完成一局：本集車車、星星與正向鼓勵。點點不再出現。
 struct CelebrationView: View {
     let stars: Int
     let title: String
+    var cheerText = "這一局完成了"
+    var carID: String = "car_ambulance_anan"
+    var plate: String = "救護車"
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
 
     var body: some View {
         VStack(spacing: 16) {
-            DianDian(pose: .cheer, size: 128)
+            CarPlaceholderView(characterID: carID, plate: plate, highlighted: true)
+                .frame(height: 140)
                 .scaleEffect(appeared && !reduceMotion ? 1 : 0.85)
                 .animation(reduceMotion ? nil : .spring(duration: 0.45), value: appeared)
                 .accessibilityHidden(true)
@@ -21,7 +25,7 @@ struct CelebrationView: View {
                 ForEach(0..<3, id: \.self) { index in
                     Image(systemName: index < stars ? "star.fill" : "star")
                         .font(.system(size: 44))
-                        .foregroundStyle(index < stars ? Theme.islands[0] : Theme.cardStroke)
+                        .foregroundStyle(index < stars ? Theme.accent : Theme.cardStroke)
                         .scaleEffect(appeared && !reduceMotion ? 1 : 0.6)
                         .animation(reduceMotion ? nil : .spring(duration: 0.45).delay(Double(index) * 0.08), value: appeared)
                 }
@@ -30,8 +34,8 @@ struct CelebrationView: View {
             .accessibilityIdentifier("lesson.stars")
             Text(title)
                 .font(.title2.bold())
-                .foregroundStyle(Theme.inkSecondary)
-            SpeechBubble(text: "這一課完成了", showMascot: false)
+                .foregroundStyle(Theme.ink)
+            SpeechBubble(text: cheerText, showMascot: false)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)

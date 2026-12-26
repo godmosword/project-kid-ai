@@ -6,15 +6,11 @@ import XCTest
 enum Flow {
     static let timeout: TimeInterval = 30
 
-    /// 啟動 App；`unit`／`lesson`／`beat` 對應 Debug 的 `-openUnit`／`-openLesson`／`-beat`（0 起算）。
-    /// 每次都 `-resetProgress`，避免上一輪進度影響地圖解鎖。
-    static func launch(unit: Int? = nil, lesson: Int? = nil, beat: Int? = nil, unlockAll: Bool = false) -> XCUIApplication {
+    /// 啟動 App。每次都 `-resetProgress`。`round` 對應 Debug 的 `-round`（0 起算），只用來準備前置狀態。
+    static func launch(round: Int? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         var arguments = ["-resetProgress"]
-        if unlockAll { arguments.append("-unlockAll") }
-        if let unit { arguments += ["-openUnit", "\(unit)"] }
-        if let lesson { arguments += ["-openLesson", "\(lesson)"] }
-        if let beat { arguments += ["-beat", "\(beat)"] }
+        if let round { arguments += ["-round", "\(round)"] }
         app.launchArguments = arguments
         app.launch()
         return app

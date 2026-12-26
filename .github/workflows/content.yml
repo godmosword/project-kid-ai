@@ -23,7 +23,7 @@ jobs:
       - name: 安裝固定版本的驗證套件
         run: pip install -r pipeline/requirements.txt
 
-      - name: 驗證 content/zhuyin 課程
+      - name: 驗證 content/zhuyin 與 content/episodes
         run: python pipeline/validate_content.py
 
       - name: 正反例必須和產生器一致

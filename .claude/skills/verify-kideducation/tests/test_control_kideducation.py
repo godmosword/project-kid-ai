@@ -359,24 +359,24 @@ class FlowTests(Base):
         (self.repo / "app").mkdir(exist_ok=True)
 
     def test_drive_requires_built_runner(self):
-        code, out = self.call("drive", "--flow", "map-to-unit1")
+        code, out = self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(code, ck.EXIT_STALE)
         self.assertIn("build --for-testing", out["fix"])
 
     def test_drive_passes_and_fails(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done", "exit": "0"}
-        code, out = self.call("drive", "--flow", "map-to-unit1")
+        code, out = self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(code, 0, out)
-        self.assertTrue(any("-only-testing:KidEducationUITests/FlowMapToUnit1" in " ".join(c) for c in self.runner.calls))
+        self.assertTrue(any("-only-testing:KidEducationUITests/FlowFindCarWrongThenRight" in " ".join(c) for c in self.runner.calls))
         self.runner.handshake_files = {"failed": "failed", "exit": "65"}
-        code, _ = self.call("drive", "--flow", "map-to-unit1")
+        code, _ = self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(code, ck.EXIT_EVIDENCE)
 
     def test_new_flows_run_their_own_test_class(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done", "exit": "0"}
-        for flow, test_class in {"hold-to-exit": "FlowHoldToExit"}.items():
+        for flow, test_class in {"find-car-complete-hold-exit": "FlowFindCarCompleteHoldExit"}.items():
             code, out = self.call("drive", "--flow", flow)
             self.assertEqual(code, 0, out)
             self.assertTrue(any(f"-only-testing:KidEducationUITests/{test_class}" in " ".join(c) for c in self.runner.calls), flow)
@@ -389,13 +389,13 @@ class FlowTests(Base):
     def test_done_but_xcodebuild_failed_is_not_passed(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done", "exit": "65"}  # 測試寫了 done，xcodebuild 自己結束卻是非 0
-        code, _ = self.call("drive", "--flow", "map-to-unit1")
+        code, _ = self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(code, ck.EXIT_EVIDENCE)
 
     def test_xcresult_stays_out_of_the_repo(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done", "exit": "0"}
-        code, out = self.call("drive", "--flow", "map-to-unit1")
+        code, out = self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(code, 0, out)
         self.assertTrue(out["xcresult"].startswith("/tmp/kideducation-xcresult/"), out["xcresult"])
         self.assertNotIn(str(self.repo), out["xcresult"])
@@ -403,10 +403,10 @@ class FlowTests(Base):
         self.assertEqual(list(self.repo.rglob("*.xcresult")), [])
         summary = {"passed": True, "commit": SHA, "time": FIXED_NOW.isoformat()}
         self.assertEqual(out["summary"], summary)
-        saved = self.repo / ".verify" / "summaries" / "20260926-213005-drive-map-to-unit1.json"
+        saved = self.repo / ".verify" / "summaries" / "20260926-213005-drive-find-car-wrong-then-right.json"
         self.assertEqual(json.loads(saved.read_text()), summary)
         shell = next(c for c in self.runner.calls if c[:2] == ["/bin/sh", "-c"])
-        self.assertIn("-resultBundlePath /tmp/kideducation-xcresult/20260926-213005-drive-map-to-unit1.xcresult", shell[2])
+        self.assertIn("-resultBundlePath /tmp/kideducation-xcresult/20260926-213005-drive-find-car-wrong-then-right.xcresult", shell[2])
         self.assertNotIn(".verify/_xcresult", shell[2])
 
     def test_xcresult_same_second_gets_new_path_and_old_bundles_are_pruned(self):
@@ -427,25 +427,25 @@ class FlowTests(Base):
     def test_failed_flow_keeps_summary_not_the_bundle(self):
         self.fresh_runner()
         self.runner.handshake_files = {"failed": "failed", "exit": "65"}
-        code, out = self.call("drive", "--flow", "map-to-unit1")
+        code, out = self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(code, ck.EXIT_EVIDENCE)
         self.assertIn("/tmp/kideducation-xcresult/", out["fix"])
         self.assertNotIn(str(self.repo), out["fix"])
-        saved = json.loads((self.repo / ".verify" / "summaries" / "20260926-213005-drive-map-to-unit1.json").read_text())
+        saved = json.loads((self.repo / ".verify" / "summaries" / "20260926-213005-drive-find-car-wrong-then-right.json").read_text())
         self.assertEqual(saved, {"passed": False, "commit": SHA, "time": FIXED_NOW.isoformat()})
         self.assertEqual(list(self.repo.rglob("*.xcresult")), [])
 
     def test_tests_run_under_caffeinate(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done", "exit": "0"}
-        self.call("drive", "--flow", "map-to-unit1")
+        self.call("drive", "--flow", "find-car-wrong-then-right")
         shell = next(c for c in self.runner.calls if c[:2] == ["/bin/sh", "-c"])
         self.assertTrue(shell[2].startswith("caffeinate -i xcodebuild"), "測試期間 Mac 不能睡著")
 
     def test_hung_xcodebuild_after_done_still_passes_and_resets_simulator(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done"}  # 測試通過，但 xcodebuild 卡在收尾（沒有 exit）
-        code, out = self.call("drive", "--flow", "map-to-unit1")
+        code, out = self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(code, 0, out)
         self.assertTrue(out["xcodebuild_hung"])
         self.assertTrue(self.runner.ran("shutdown") and self.runner.ran("boot"), "卡住後要重開模擬器")
@@ -453,7 +453,7 @@ class FlowTests(Base):
     def test_tests_skip_simulator_diagnostics(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done", "exit": "0"}
-        self.call("drive", "--flow", "map-to-unit1")
+        self.call("drive", "--flow", "find-car-wrong-then-right")
         shell = next(c for c in self.runner.calls if c[:2] == ["/bin/sh", "-c"])
         self.assertIn("-collect-test-diagnostics never", shell[2],
                       "收尾的 simctl diagnose 每次 100MB 以上、跑 10 分鐘以上，會拖垮整台 Mac")
@@ -461,14 +461,14 @@ class FlowTests(Base):
     def test_hung_xcodebuild_stops_only_its_own_leftover_diagnostics(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done"}
-        bundle = "/tmp/kideducation-xcresult/20260926-213005-drive-map-to-unit1.xcresult"
+        bundle = "/tmp/kideducation-xcresult/20260926-213005-drive-find-car-wrong-then-right.xcresult"
         self.runner.ps_all = "\n".join([
             f"  5151 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Resources/bin/simctl diagnose -b "
             f"--output={bundle}/Staging/1_Test/Diagnostics/simctl_diagnostics --udid={UDID}",
             "  6161 simctl diagnose -b --output=/tmp/kideducation-xcresult/20260926-000000-other.xcresult/Staging",
             "  7171 /usr/bin/log collect --output /tmp/elsewhere",
             "garbage line"])
-        code, out = self.call("drive", "--flow", "map-to-unit1")
+        code, out = self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(code, 0, out)
         stopped = [pid for pid, _ in self.killed]
         self.assertIn(5151, stopped, "這次 xcresult 的 diagnose 要停掉")
@@ -478,21 +478,21 @@ class FlowTests(Base):
     def test_finished_xcodebuild_leaves_other_processes_alone(self):
         self.fresh_runner()
         self.runner.handshake_files = {"done": "done", "exit": "0"}
-        self.runner.ps_all = "  5151 simctl diagnose --output=/tmp/kideducation-xcresult/20260926-213005-drive-map-to-unit1.xcresult"
-        self.call("drive", "--flow", "map-to-unit1")
+        self.runner.ps_all = "  5151 simctl diagnose --output=/tmp/kideducation-xcresult/20260926-213005-drive-find-car-wrong-then-right.xcresult"
+        self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(self.killed, [])
         self.assertEqual(self.runner.ran("ps", "-axo"), [], "正常結束不必掃程序")
 
     def test_stale_runner_is_rejected(self):
         self.fresh_runner()
         (self.repo / ck.RUNNER_REL / "KidEducationUITests-Runner").write_bytes(b"changed")
-        code, _ = self.call("drive", "--flow", "map-to-unit1")
+        code, _ = self.call("drive", "--flow", "find-car-wrong-then-right")
         self.assertEqual(code, ck.EXIT_STALE)
 
     def test_record_flow_timeout_points_to_simulator_reset(self):
         self.fresh_runner()
         run_id, run_dir = self.make_run(files={}, review=False)
-        code, out = self.call("record", "--flow", "map-to-unit1", "--run", run_id)
+        code, out = self.call("record", "--flow", "find-car-wrong-then-right", "--run", run_id)
         self.assertEqual(code, ck.EXIT_EXTERNAL)
         self.assertIn("重開模擬器", out["error"])
         self.assertTrue(self.runner.ran("shutdown"), "卡住後要重開模擬器")
@@ -503,7 +503,7 @@ class FlowTests(Base):
         self.fresh_runner()
         run_id, run_dir = self.make_run(files={}, review=False)
         self.runner.handshake_files = {"frame-001.png": "x", "failed": "failed", "exit": "65"}
-        code, _ = self.call("record", "--flow", "map-to-unit1", "--run", run_id)
+        code, _ = self.call("record", "--flow", "find-car-wrong-then-right", "--run", run_id)
         self.assertEqual(code, ck.EXIT_EVIDENCE)
         self.assertEqual(json.loads((run_dir / "manifest.json").read_text())["files"], [], "失敗的流程不留證據")
 
@@ -511,7 +511,7 @@ class FlowTests(Base):
         self.fresh_runner()
         run_id, _ = self.make_run(files={}, review=False)
         self.runner.handshake_files = {"done": "done", "exit": "0"}
-        self.call("record", "--flow", "map-to-unit1", "--run", run_id)
+        self.call("record", "--flow", "find-car-wrong-then-right", "--run", run_id)
         self.assertEqual(self.runner.ran("recordVideo"), [], "UI 測試執行期間不能錄影（xcodebuild 會卡住）")
 
     def test_tap_filter_marks_tapped_frames(self):
